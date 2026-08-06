@@ -146,19 +146,16 @@ export default async function Home() {
                 prevLabel={t.gallery.prev}
                 nextLabel={t.gallery.next}
                 tileSources={[
-                  ...[1, 2, 3, 4, 5, 6].map((n, i) => ({
+                  // rząd 1 — przemieszane kolory (terracotta nie obok siebie)
+                  ...[1, 13, 2, 5, 7, 14, 3, 8, 15].map((n) => ({
                     src: `/kafele-${n}.png`,
-                    alt: t.gallery.photoAlts[i] ?? `${t.gallery.title} ${n}`,
+                    alt: `${t.gallery.title} ${n}`,
                   })),
-                  {},
-                  {},
-                  {},
-                  ...[7, 8, 9, 10, 11, 12].map((n, i) => ({
+                  // rząd 2
+                  ...[4, 11, 9, 6, 10, 12, 16].map((n) => ({
                     src: `/kafele-${n}.png`,
-                    alt:
-                      t.gallery.photoAlts[i + 6] ?? `${t.gallery.title} ${n}`,
+                    alt: `${t.gallery.title} ${n}`,
                   })),
-                  {},
                   {},
                   {},
                 ]}
