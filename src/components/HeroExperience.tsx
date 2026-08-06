@@ -16,10 +16,10 @@ export function HeroExperience({ imageAlt }: HeroExperienceProps) {
         role="img"
         aria-label={imageAlt}
         style={{
-          backgroundImage: "url(/hero-pattern.png?v=full2)",
+          backgroundImage: "url(/hero-pattern.png?v=left3)",
           backgroundRepeat: "repeat-x",
-          backgroundSize: "auto 100%",
-          backgroundPosition: "0 0",
+          backgroundSize: "auto 200%",
+          backgroundPosition: "left top",
         }}
       />
       <div
@@ -27,7 +27,6 @@ export function HeroExperience({ imageAlt }: HeroExperienceProps) {
         style={{ backgroundColor: "#63564F" }}
         aria-hidden
       />
-      <div className="paper-texture absolute inset-0 z-[1]" aria-hidden />
     </div>
   );
 }

@@ -8,8 +8,9 @@ type OfferTileGridProps = {
 };
 
 const CREAM = "/offer-collage-v3.png";
-const COLS = 3;
+const COLS = 6;
 const ROWS = 4;
+const TOTAL = COLS * ROWS;
 
 /** Special tiles: collapsed + expanded pair. Index 8 = prawy rząd, drugi od dołu. */
 const SPECIAL: Record<
@@ -66,10 +67,10 @@ export function OfferTileGrid({ imageAlt }: OfferTileGridProps) {
 
   return (
     <div
-      className="grid w-full grid-cols-3 gap-1.5 self-start overflow-visible [--offer-gap:0.375rem] md:gap-2 md:[--offer-gap:0.5rem]"
+      className="grid w-full grid-cols-6 gap-1.5 self-start overflow-visible [--offer-gap:0.375rem] md:gap-2 md:[--offer-gap:0.5rem]"
       aria-label={imageAlt}
     >
-      {Array.from({ length: 12 }, (_, i) => {
+      {Array.from({ length: TOTAL }, (_, i) => {
         const special = SPECIAL[i];
         const isExpanded = expandedIndex === i;
         const isCovered =
@@ -79,7 +80,7 @@ export function OfferTileGrid({ imageAlt }: OfferTileGridProps) {
         return (
           <div
             key={i}
-            className={`relative aspect-square transition-opacity duration-500 ${
+            className={`relative aspect-[100/50] transition-opacity duration-500 ${
               isCovered ? "pointer-events-none opacity-0" : "opacity-100"
             }`}
           >
@@ -108,7 +109,7 @@ export function OfferTileGrid({ imageAlt }: OfferTileGridProps) {
                     src={special.collapsed}
                     alt=""
                     fill
-                    sizes="(max-width: 768px) 66vw, 33vw"
+                    sizes="(max-width: 768px) 33vw, 16vw"
                     className={`object-contain transition-opacity duration-500 ${
                       isExpanded ? "opacity-0" : "opacity-100"
                     }`}
@@ -118,7 +119,7 @@ export function OfferTileGrid({ imageAlt }: OfferTileGridProps) {
                     src={special.expanded}
                     alt={special.alt}
                     fill
-                    sizes="(max-width: 768px) 66vw, 33vw"
+                    sizes="(max-width: 768px) 33vw, 16vw"
                     className={`object-contain transition-opacity duration-500 ${
                       isExpanded ? "opacity-100" : "opacity-0"
                     }`}
@@ -129,7 +130,7 @@ export function OfferTileGrid({ imageAlt }: OfferTileGridProps) {
                   src={CREAM}
                   alt=""
                   fill
-                  sizes="(max-width: 768px) 66vw, 33vw"
+                  sizes="(max-width: 768px) 33vw, 16vw"
                   className="object-contain"
                   aria-hidden
                 />
