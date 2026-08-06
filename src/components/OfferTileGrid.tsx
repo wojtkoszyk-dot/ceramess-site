@@ -14,12 +14,6 @@ type OfferTileGridProps = {
 };
 
 const CREAM = "/offer-collage-v3.png";
-<<<<<<< HEAD
-=======
-const COLS = 6;
-const ROWS = 4;
-const TOTAL = COLS * ROWS;
->>>>>>> ce847cb7fa4ca5c599c59048419e72c82bbf5cbc
 
 /** Special tiles: collapsed + expanded pair (logical indices in one copy). */
 const SPECIAL: Record<
@@ -88,7 +82,6 @@ export function OfferTileGrid({
     expandedIndex === null ? null : expandBlock(expandedIndex, trackCols);
   const coveredSet = new Set(active?.covered ?? []);
 
-<<<<<<< HEAD
   const normalize = useCallback(
     (o: number) => {
       if (o < cols) return o + cols;
@@ -151,25 +144,6 @@ export function OfferTileGrid({
             aria-label={special?.alt}
             className={`absolute inset-y-0 overflow-hidden border-0 bg-transparent p-0 outline-none will-change-[width] focus-visible:ring-2 focus-visible:ring-accent ${
               isExpanded ? "z-20" : "z-10 hover:brightness-[0.98]"
-=======
-  return (
-    <div
-      className="grid w-full grid-cols-6 gap-1.5 self-start overflow-visible [--offer-gap:0.375rem] md:gap-2 md:[--offer-gap:0.5rem]"
-      aria-label={imageAlt}
-    >
-      {Array.from({ length: TOTAL }, (_, i) => {
-        const special = SPECIAL[i];
-        const isExpanded = expandedIndex === i;
-        const isCovered =
-          expandedIndex !== null && coveredSet.has(i) && !isExpanded;
-        const block = expandBlock(i);
-
-        return (
-          <div
-            key={i}
-            className={`relative aspect-[100/50] transition-opacity duration-500 ${
-              isCovered ? "pointer-events-none opacity-0" : "opacity-100"
->>>>>>> ce847cb7fa4ca5c599c59048419e72c82bbf5cbc
             }`}
             style={{
               [block.originX]: 0,
@@ -178,69 +152,16 @@ export function OfferTileGrid({
               transition: "width 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
             }}
           >
-<<<<<<< HEAD
             {special ? (
               <>
-=======
-            <button
-              type="button"
-              onClick={() =>
-                setExpandedIndex((prev) => (prev === i ? null : i))
-              }
-              aria-expanded={isExpanded}
-              aria-label={special?.alt}
-              className={`absolute overflow-hidden rounded-[6px] border-0 bg-transparent p-0 outline-none will-change-[width,height] focus-visible:ring-2 focus-visible:ring-accent ${
-                isExpanded ? "z-20" : "z-10 hover:brightness-[0.98]"
-              }`}
-              style={{
-                [block.originX]: 0,
-                [block.originY]: 0,
-                width: isExpanded ? "calc(200% + var(--offer-gap))" : "100%",
-                height: isExpanded ? "calc(200% + var(--offer-gap))" : "100%",
-                transition:
-                  "width 0.55s cubic-bezier(0.22, 1, 0.36, 1), height 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
-              }}
-            >
-              {special ? (
-                <>
-                  <Image
-                    src={special.collapsed}
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 33vw, 16vw"
-                    className={`object-contain transition-opacity duration-500 ${
-                      isExpanded ? "opacity-0" : "opacity-100"
-                    }`}
-                    aria-hidden
-                  />
-                  <Image
-                    src={special.expanded}
-                    alt={special.alt}
-                    fill
-                    sizes="(max-width: 768px) 33vw, 16vw"
-                    className={`object-contain transition-opacity duration-500 ${
-                      isExpanded ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-                </>
-              ) : (
->>>>>>> ce847cb7fa4ca5c599c59048419e72c82bbf5cbc
                 <Image
                   src={special.collapsed}
                   alt=""
                   fill
                   sizes="(max-width: 768px) 33vw, 16vw"
-<<<<<<< HEAD
-<<<<<<< HEAD
                   className={`object-cover transition-opacity duration-500 ${
                     isExpanded ? "opacity-0" : "opacity-100"
                   }`}
-=======
-                  className="object-cover"
->>>>>>> ce847cb7fa4ca5c599c59048419e72c82bbf5cbc
-=======
-                  className="object-contain"
->>>>>>> parent of ce847cb (update)
                   aria-hidden
                 />
                 <Image

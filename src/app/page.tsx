@@ -31,42 +31,35 @@ export default async function Home() {
         <section id="hero" className="relative min-h-[100svh]">
           <HeroExperience imageAlt={t.hero.imageAlt} />
 
-          <div className="absolute inset-x-0 bottom-0 top-1/2 z-10 overflow-hidden">
-<<<<<<< Updated upstream
-            <div className="mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-10 md:justify-center md:px-10 md:pb-0 md:pt-0">
-=======
-            <div className="mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-10 md:justify-center md:px-10 md:pb-0">
->>>>>>> Stashed changes
-              <div className="max-w-2xl">
-                <p className="section-label font-mulish animate-fade-up mb-3 !font-extralight !text-[#F3F1E9] [&::before]:!bg-[#F3F1E9] md:mb-4">
-                  {t.hero.label}
-                </p>
-                <h1 className="animate-fade-up-delay-1 font-display text-[2.5rem] font-bold leading-[1.05] md:text-5xl lg:text-6xl">
-                  <span className="text-[#F3F1E9]">{t.hero.titleLine1}</span>
-                  <br />
-                  <span className="text-[#F3F1E9]">{t.hero.titleLine2}</span>
-                  <br />
-                  <span className="text-accent">{t.hero.titleLine3}</span>
-                </h1>
-                <p className="animate-fade-up-delay-2 mt-3 max-w-sm text-sm text-[#F3F1E9] md:mt-4 md:max-w-none md:whitespace-nowrap">
-                  {t.hero.subtitleLine1}
-                  <br className="md:hidden" />
-                  <span className="hidden md:inline"> </span>
-                  {t.hero.subtitleLine2}
-                </p>
-              </div>
+          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-10 pt-20 md:px-10 md:pb-14">
+            <div className="max-w-2xl">
+              <p className="section-label font-mulish animate-fade-up mb-4 !font-extralight">
+                {t.hero.label}
+              </p>
+              <h1 className="animate-fade-up-delay-1 font-display text-[2.5rem] font-bold text-dark/80 md:text-6xl lg:text-7xl">
+                {t.hero.titleLine1}
+                <br />
+                {t.hero.titleLine2}
+                <br />
+                <span className="text-accent">{t.hero.titleLine3}</span>
+              </h1>
+              <p className="animate-fade-up-delay-2 mt-4 max-w-sm text-sm text-stone">
+                {t.hero.subtitleLine1}
+                <br />
+                {t.hero.subtitleLine2}
+              </p>
+            </div>
 
-              <div className="animate-fade-up-delay-2 mt-6 flex flex-wrap gap-2.5 md:mt-8">
-                <a href="#galeria" className="btn-accent">
-                  {t.hero.ctaTiles}
-                </a>
-                <a
-                  href="#kontakt"
-                  className="inline-flex h-11 items-center justify-center rounded-full border border-stone/35 bg-white/50 px-6 font-display text-xs font-medium text-dark backdrop-blur-sm transition-colors hover:border-transparent hover:text-[#F3F1E9]"
-                >
-                  {t.hero.ctaWrite}
-                </a>
-              </div>
+            <div className="animate-fade-up-delay-2 mt-8 flex flex-wrap gap-2.5">
+              <a href="#galeria" className="btn-accent">
+                {t.hero.ctaTiles}
+              </a>
+              <a
+                href="#kontakt"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-stone/35 bg-white/50 px-6 font-display text-xs font-medium text-dark backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
+              >
+                {t.hero.ctaWrite}
+              </a>
             </div>
           </div>
         </section>
