@@ -32,7 +32,11 @@ export default async function Home() {
           <HeroExperience imageAlt={t.hero.imageAlt} />
 
           <div className="absolute inset-x-0 bottom-0 top-1/2 z-10 overflow-hidden">
+<<<<<<< Updated upstream
             <div className="mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-10 md:justify-center md:px-10 md:pb-0 md:pt-0">
+=======
+            <div className="mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-10 md:justify-center md:px-10 md:pb-0">
+>>>>>>> Stashed changes
               <div className="max-w-2xl">
                 <p className="section-label font-mulish animate-fade-up mb-3 !font-extralight !text-[#F3F1E9] [&::before]:!bg-[#F3F1E9] md:mb-4">
                   {t.hero.label}
