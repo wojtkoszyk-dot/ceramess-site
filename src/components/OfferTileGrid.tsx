@@ -80,7 +80,7 @@ export function OfferTileGrid({ imageAlt }: OfferTileGridProps) {
         return (
           <div
             key={i}
-            className={`relative aspect-[100/50] transition-opacity duration-500 ${
+            className={`relative aspect-[50/100] transition-opacity duration-500 ${
               isCovered ? "pointer-events-none opacity-0" : "opacity-100"
             }`}
           >
@@ -91,7 +91,7 @@ export function OfferTileGrid({ imageAlt }: OfferTileGridProps) {
               }
               aria-expanded={isExpanded}
               aria-label={special?.alt}
-              className={`absolute overflow-hidden rounded-[6px] border-0 bg-transparent p-0 outline-none will-change-[width,height] focus-visible:ring-2 focus-visible:ring-accent ${
+              className={`absolute overflow-hidden border-0 bg-transparent p-0 outline-none will-change-[width,height] focus-visible:ring-2 focus-visible:ring-accent ${
                 isExpanded ? "z-20" : "z-10 hover:brightness-[0.98]"
               }`}
               style={{
@@ -110,7 +110,7 @@ export function OfferTileGrid({ imageAlt }: OfferTileGridProps) {
                     alt=""
                     fill
                     sizes="(max-width: 768px) 33vw, 16vw"
-                    className={`object-contain transition-opacity duration-500 ${
+                    className={`object-cover transition-opacity duration-500 ${
                       isExpanded ? "opacity-0" : "opacity-100"
                     }`}
                     aria-hidden
@@ -120,7 +120,7 @@ export function OfferTileGrid({ imageAlt }: OfferTileGridProps) {
                     alt={special.alt}
                     fill
                     sizes="(max-width: 768px) 33vw, 16vw"
-                    className={`object-contain transition-opacity duration-500 ${
+                    className={`object-cover transition-opacity duration-500 ${
                       isExpanded ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -131,7 +131,7 @@ export function OfferTileGrid({ imageAlt }: OfferTileGridProps) {
                   alt=""
                   fill
                   sizes="(max-width: 768px) 33vw, 16vw"
-                  className="object-contain"
+                  className="object-cover"
                   aria-hidden
                 />
               )}
