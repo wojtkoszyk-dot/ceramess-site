@@ -32,11 +32,12 @@ export function Header({ locale, nav }: HeaderProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b border-stone/10 bg-[#F3F1E9] text-dark transition-shadow duration-500 ease-out ${
+      className={`fixed inset-x-0 top-0 z-50 bg-[#ebebe1] text-dark transition-shadow duration-500 ease-out ${
         scrolled ? "shadow-[0_8px_32px_-12px_rgba(30,30,30,0.08)]" : ""
       }`}
     >
-      <div className="mx-auto flex h-12 max-w-7xl items-center justify-between px-5 md:h-14 md:px-10">
+      <div className="paper-texture absolute inset-0" aria-hidden />
+      <div className="relative z-10 mx-auto flex h-12 max-w-7xl items-center justify-between px-5 md:h-14 md:px-10">
         <Link href="/#hero" className="shrink-0">
           <Image
             src="/logo-v4.png"
@@ -89,8 +90,9 @@ export function Header({ locale, nav }: HeaderProps) {
       </div>
 
       {open && (
-        <nav className="border-t border-stone/10 bg-[#F3F1E9] px-5 py-4 md:hidden">
-          <ul className="flex flex-col gap-0.5">
+        <nav className="relative border-t border-stone/10 bg-[#ebebe1] px-5 py-4 md:hidden">
+          <div className="paper-texture absolute inset-0" aria-hidden />
+          <ul className="relative z-10 flex flex-col gap-0.5">
             {[...links, { href: "#kontakt", label: nav.contact }].map((link) => (
               <li key={link.href}>
                 <a

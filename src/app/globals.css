@@ -36,15 +36,6 @@ html {
     animation: none;
     opacity: 1;
   }
-
-  .hero-drift,
-  .hero-sheen::before {
-    animation: none;
-  }
-
-  .hero-sheen {
-    display: none;
-  }
 }
 
 body {
@@ -183,63 +174,14 @@ h3 {
   opacity: 0;
 }
 
-/* Hero — wolny drift tła */
-.hero-drift {
-  will-change: transform;
-  animation: hero-drift 22s ease-in-out infinite alternate;
-  transform-origin: 40% 40%;
-}
-
-@keyframes hero-drift {
-  from {
-    transform: scale(1.02) translate(0.6%, -0.3%);
-  }
-  to {
-    transform: scale(1.07) translate(-1.4%, 1%);
-  }
-}
-
-/* Refleks światła — pas przesuwany transformem (lepiej widoczny niż background-position) */
-.hero-sheen {
+/* Tekstura papieru — nad tłem, pod treścią */
+.paper-texture {
   pointer-events: none;
-  overflow: hidden;
-}
-
-.hero-sheen::before {
-  content: "";
-  position: absolute;
-  top: -10%;
-  bottom: -10%;
-  left: -40%;
-  width: 45%;
-  background: linear-gradient(
-    100deg,
-    transparent 0%,
-    rgb(255 255 255 / 0.08) 35%,
-    rgb(255 255 255 / 0.45) 50%,
-    rgb(255 255 255 / 0.08) 65%,
-    transparent 100%
-  );
-  filter: blur(8px);
-  will-change: transform;
-  animation: hero-sheen 7s ease-in-out infinite;
-}
-
-@keyframes hero-sheen {
-  0% {
-    transform: translateX(0);
-    opacity: 0.35;
-  }
-  20% {
-    opacity: 0.9;
-  }
-  80% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateX(280%);
-    opacity: 0.35;
-  }
+  background-image: url(/paper-texture.png);
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: 0.55;
+  z-index: 1;
 }
 
 /* Ścieżka procesu — linia + kropki */
