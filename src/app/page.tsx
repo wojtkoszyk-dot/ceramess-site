@@ -141,10 +141,27 @@ export default async function Home() {
               <OfferTileGrid
                 imageAlt={t.gallery.title}
                 rows={2}
-                cols={10}
+                cols={9}
                 visibleCols={6}
                 prevLabel={t.gallery.prev}
                 nextLabel={t.gallery.next}
+                tileSources={[
+                  ...[1, 2, 3, 4, 5, 6].map((n, i) => ({
+                    src: `/kafele-${n}.png`,
+                    alt: t.gallery.photoAlts[i] ?? `${t.gallery.title} ${n}`,
+                  })),
+                  {},
+                  {},
+                  {},
+                  ...[7, 8, 9, 10, 11, 12].map((n, i) => ({
+                    src: `/kafele-${n}.png`,
+                    alt:
+                      t.gallery.photoAlts[i + 6] ?? `${t.gallery.title} ${n}`,
+                  })),
+                  {},
+                  {},
+                  {},
+                ]}
               />
             </div>
           </div>

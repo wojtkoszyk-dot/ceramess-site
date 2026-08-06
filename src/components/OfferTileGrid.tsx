@@ -11,6 +11,8 @@ type OfferTileGridProps = {
   visibleCols?: number;
   prevLabel?: string;
   nextLabel?: string;
+  /** Optional custom tile images (one per cell, logical order). */
+  tileSources?: Array<{ src?: string; alt?: string }>;
 };
 
 const CREAM = "/offer-collage-v3.png";
@@ -66,12 +68,14 @@ export function OfferTileGrid({
   visibleCols,
   prevLabel = "Poprzednie",
   nextLabel = "Następne",
+  tileSources,
 }: OfferTileGridProps) {
   const shown = visibleCols ?? cols;
   const isCarousel = shown < cols;
   const copies = isCarousel ? 3 : 1;
   const trackCols = cols * copies;
   const total = cols * rows;
+  const useCustom = Boolean(tileSources?.length);
 
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [offset, setOffset] = useState(isCarousel ? cols : 0);
@@ -118,11 +122,13 @@ export function OfferTileGrid({
   const tiles = Array.from({ length: copies }, (_, copy) =>
     Array.from({ length: total }, (_, i) => {
       const ti = trackIndex(copy, i, cols, trackCols);
-      const special = SPECIAL[i];
+      const custom = useCustom ? tileSources![i] : undefined;
+      const special = useCustom ? undefined : SPECIAL[i];
       const isExpanded = expandedIndex === ti;
       const isCovered =
         expandedIndex !== null && coveredSet.has(ti) && !isExpanded;
       const block = expandBlock(ti, trackCols);
+      const label = custom?.alt ?? special?.alt;
 
       return (
         <div
@@ -141,7 +147,7 @@ export function OfferTileGrid({
               setExpandedIndex((prev) => (prev === ti ? null : ti))
             }
             aria-expanded={isExpanded}
-            aria-label={special?.alt}
+            aria-label={label}
             className={`absolute inset-y-0 overflow-hidden border-0 bg-transparent p-0 outline-none will-change-[width] focus-visible:ring-2 focus-visible:ring-accent ${
               isExpanded ? "z-20" : "z-10 hover:brightness-[0.98]"
             }`}
@@ -176,12 +182,11 @@ export function OfferTileGrid({
               </>
             ) : (
               <Image
-                src={CREAM}
-                alt=""
+                src={custom?.src ?? CREAM}
+                alt={custom?.alt ?? ""}
                 fill
                 sizes="(max-width: 768px) 33vw, 16vw"
                 className="object-cover"
-                aria-hidden
               />
             )}
           </button>
@@ -219,22 +224,48 @@ export function OfferTileGrid({
     <div className="relative">
       <div className="overflow-hidden">{grid}</div>
 
-      <div className="mt-6 flex items-center justify-center gap-3">
+      <div className="mt-6 flex items-center justify-center gap-8">
         <button
           type="button"
           aria-label={prevLabel}
           onClick={() => go(-1)}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-dark shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
+          className="p-1 text-stone transition-colors hover:text-dark"
         >
-          ←
+          <svg
+            width="16"
+            height="10"
+            viewBox="0 0 16 10"
+            fill="none"
+            aria-hidden
+          >
+            <path
+              d="M15.5 5H0.5M0.5 5L4.5 1M0.5 5L4.5 9"
+              stroke="currentColor"
+              strokeWidth="0.75"
+              strokeLinecap="square"
+            />
+          </svg>
         </button>
         <button
           type="button"
           aria-label={nextLabel}
           onClick={() => go(1)}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-dark shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
+          className="p-1 text-stone transition-colors hover:text-dark"
         >
-          →
+          <svg
+            width="16"
+            height="10"
+            viewBox="0 0 16 10"
+            fill="none"
+            aria-hidden
+          >
+            <path
+              d="M0.5 5H15.5M15.5 5L11.5 1M15.5 5L11.5 9"
+              stroke="currentColor"
+              strokeWidth="0.75"
+              strokeLinecap="square"
+            />
+          </svg>
         </button>
       </div>
     </div>
