@@ -3,7 +3,6 @@ import { Header } from "@/components/Header";
 import { HeroExperience } from "@/components/HeroExperience";
 import { OfferMore } from "@/components/OfferMore";
 import { OfferTileGrid } from "@/components/OfferTileGrid";
-import { PhotoCarousel } from "@/components/PhotoCarousel";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { getLocale } from "@/i18n/get-locale";
@@ -139,8 +138,11 @@ export default async function Home() {
             </div>
 
             <div className="mt-10">
-              <PhotoCarousel
-                photoAlts={t.gallery.photoAlts}
+              <OfferTileGrid
+                imageAlt={t.gallery.title}
+                rows={2}
+                cols={10}
+                visibleCols={6}
                 prevLabel={t.gallery.prev}
                 nextLabel={t.gallery.next}
               />
