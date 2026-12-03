@@ -57,7 +57,7 @@ export const pl: Dictionary = {
       "Kafel — dom i pionowe belki",
       "Kafel — pasy jak markiza",
     ],
-    firstImageAlt: "Różowo-biały kafel z sercem",
+    firstImageAlt: "Surowe kafle z odciskiem cera mess",
     prev: "Poprzednie zdjęcie",
     next: "Następne zdjęcie",
   },

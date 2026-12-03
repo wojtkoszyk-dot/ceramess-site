@@ -157,7 +157,7 @@ export default async function Home() {
               label={t.gallery.title}
               tiles={[
                 {
-                  src: "/manufaktura/tile-1-heart.jpg",
+                  src: "/manufaktura/tile-1-clay.jpg",
                   alt: t.gallery.firstImageAlt,
                 },
               ]}

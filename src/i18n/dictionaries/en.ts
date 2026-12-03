@@ -57,7 +57,7 @@ export const en: Dictionary = {
       "Tile — house and vertical bars",
       "Tile — awning stripes",
     ],
-    firstImageAlt: "Pink and white tile with a heart",
+    firstImageAlt: "Raw tiles stamped cera mess",
     prev: "Previous photo",
     next: "Next photo",
   },

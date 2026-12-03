@@ -60,13 +60,19 @@ export function ManufactoryGrid({ label, tiles }: ManufactoryGridProps) {
               }}
             >
               {tile ? (
-                <Image
-                  src={tile.src}
-                  alt=""
-                  fill
-                  sizes="(max-width: 768px) 50vw, 40vw"
-                  className="object-cover"
-                />
+                <>
+                  <Image
+                    src={tile.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 50vw, 40vw"
+                    className="object-cover"
+                  />
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/10 to-transparent"
+                  />
+                </>
               ) : null}
             </button>
           </div>
