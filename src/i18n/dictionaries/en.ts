@@ -41,9 +41,9 @@ export const en: Dictionary = {
     more: "more",
     less: "less",
     geometryLabel:
-      "Our geometry\n\nEverything starts with a square. Four basic forms and their inversions. Eight variants in all. Endless possibilities.",
+      "Our geometry\n\nEverything starts with a square. Four basic forms and their inversions.\nEight variants in all. Endless possibilities.",
     geometryBody:
-      "Rotate, shift, connect. Change the layout, discover new connections and create your own patterns. You decide the direction, rhythm and glaze colour.\n\nYour space. Your rules. Your design.",
+      "Rotate, shift, connect. Change the layout, discover new connections and create your own patterns.\nYou decide the direction, rhythm and glaze colour.\n\nYour space. Your rules. Your design.",
   },
   gallery: {
     label: "Tiles",

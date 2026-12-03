@@ -41,9 +41,9 @@ export const pl: Dictionary = {
     more: "więcej",
     less: "mniej",
     geometryLabel:
-      "Nasza geometria\n\nWszystko zaczyna się od kwadratu. Cztery podstawowe formy i ich inwersje. Razem osiem wariantów. Nieskończone możliwości.",
+      "Nasza geometria\n\nWszystko zaczyna się od kwadratu. Cztery podstawowe formy i ich inwersje.\nRazem osiem wariantów. Nieskończone możliwości.",
     geometryBody:
-      "Obracaj, przesuwaj, łącz. Zmieniaj układ, odkrywaj nowe połączenia i twórz własne wzory. To Ty decydujesz o kierunku, rytmie i kolorze szkliwa.\n\nTwoja przestrzeń. Twoje zasady. Twój design.",
+      "Obracaj, przesuwaj, łącz. Zmieniaj układ, odkrywaj nowe połączenia i twórz własne wzory.\nTo Ty decydujesz o kierunku, rytmie i kolorze szkliwa.\n\nTwoja przestrzeń. Twoje zasady. Twój design.",
   },
   gallery: {
     label: "Kafle",
