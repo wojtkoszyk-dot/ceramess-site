@@ -205,8 +205,10 @@ export default async function Home() {
               className="h-3.5 w-auto md:h-[1.05rem]"
             />
           </Link>
-          <p className="text-xs leading-none text-stone">
-            © {new Date().getFullYear()} · {t.footer.copyright}
+          <p className="text-center text-xs leading-normal text-stone">
+            © {new Date().getFullYear()}
+            <br />
+            {t.footer.copyright}
           </p>
         </div>
       </footer>
