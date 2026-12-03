@@ -36,18 +36,19 @@ export const en: Dictionary = {
   offer: {
     label: "Offer",
     title: "What we do",
-    body: "Tiles. From start to finish. From idea to a packed tile made for you. Our tiles are not just a wall in a bathroom or kitchen — they are art that can surround you every day. A premium, individual, one-of-a-kind product that stays flexible. Every project is made individually. Small format, large-scale installation, a single accent or an entire wall. The scale is up to you.",
-    imageAlt: "Minimalism, geometry, simplicity — Ceramess collage",
+    body: "Tiles. From an idea to a finished form.\n\nWe make original tiles that bring together geometry, design and art. They can become part of a wall, a detail in an interior, a larger installation or a picture of their own. We don't give them a single use. You decide what they become in your space.",
+    imageAlt: "Ceramess geometric tiles",
     more: "more",
     less: "less",
-    geometryLabel: "Our geometry:",
+    geometryLabel:
+      "Our geometry\n\nEverything starts with a square. Four basic forms and their inversions. Eight variants in all. Endless possibilities.",
     geometryBody:
-      "This is the starting point. The visual language we build patterns from. Detail meets minimalism, and the whole stays simple, timeless, and premium.",
+      "Rotate, shift, connect. Change the layout, discover new connections and create your own patterns. You decide the direction, rhythm and glaze colour.\n\nYour space. Your rules. Your design.",
   },
   gallery: {
     label: "Tiles",
     title: "Manufactory",
-    body: "Tiles are made with care. That is why every piece has its own character. Less production. More craft.",
+    body: "Every tile is made by hand, with care for form and detail. We do not make mass series. We make things that have their own character.\n\nLess production. More craft.",
     photoAlts: [
       "Tile — lines and house form",
       "Tile — black houses with windows",
@@ -56,37 +57,42 @@ export const en: Dictionary = {
       "Tile — house and vertical bars",
       "Tile — awning stripes",
     ],
+    firstImageAlt: "Pink and white tile with a heart",
     prev: "Previous photo",
     next: "Next photo",
   },
   process: {
     label: "Process",
-    title: "Behind the Tile",
+    title: "Behind the Tiles",
     body: "See how we work. From idea to finished tile. Every stage matters.",
     steps: [
       {
         num: "01",
-        keyword: "Sketch",
-        desc: "Design based on our starting geometry",
+        keyword: "Idea",
+        desc: "We start from your idea.",
       },
       {
         num: "02",
-        keyword: "Form",
-        desc: "Clay. Shape. Firing. Glaze. Everything done by hand.",
+        keyword: "Project",
+        desc: "Together we create the composition. You choose the geometry, the layout and the colour.",
       },
       {
         num: "03",
-        keyword: "Pattern",
-        desc: "We transfer the pattern onto tiles by hand. That makes every piece unique and gives it its own character.",
+        keyword: "Realisation",
+        desc: "By hand we make the tiles, giving your idea a real form.",
+      },
+      {
+        num: "04",
+        keyword: "Ready",
+        desc: "The tiles come to you. Now you decide what you will create with them.",
       },
     ],
-    footnote:
-      "*in the process, steps 02 and 03 overlap; depending on the function the tiles will serve, we choose the materials",
   },
   contact: {
     label: "Contact",
     title: "Got an idea?",
-    body: "Write to us. We will find something for you or design it together.",
+    body: "If your choice is more than tiles, write to us",
+    emphasis: "more than tiles",
   },
   footer: {
     copyright: "made slow",

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { HeroExperience } from "@/components/HeroExperience";
+import { GeometryComposition } from "@/components/GeometryComposition";
 import { OfferMore } from "@/components/OfferMore";
+import { ManufactoryGrid } from "@/components/ManufactoryGrid";
 import { OfferTileGrid } from "@/components/OfferTileGrid";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -17,6 +19,19 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t.meta.title,
     description: t.meta.description,
   };
+}
+
+function ContactBody({ text, emphasis }: { text: string; emphasis: string }) {
+  const index = text.indexOf(emphasis);
+  if (index === -1) return text;
+
+  return (
+    <>
+      {text.slice(0, index)}
+      <span className="font-medium">{emphasis}</span>
+      {text.slice(index + emphasis.length)}
+    </>
+  );
 }
 
 export default async function Home() {
@@ -86,24 +101,29 @@ export default async function Home() {
 
         <section id="tworzymy" className="relative bg-white py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-10">
-            <div className="grid items-start gap-10 md:grid-cols-2 md:gap-12 lg:gap-16">
-              <div>
-                <p className="section-label font-mulish !font-extralight">{t.offer.label}</p>
-                <h2 className="font-display mt-4 text-3xl font-bold text-dark md:text-5xl">
-                  {t.offer.title}
-                </h2>
-                <p className="mt-4 max-w-2xl text-sm text-stone">{t.offer.body}</p>
-
-                <OfferMore
-                  moreLabel={t.offer.more}
-                  lessLabel={t.offer.less}
-                  geometryLabel={t.offer.geometryLabel}
-                  geometryBody={t.offer.geometryBody}
-                />
-              </div>
-
-              <OfferTileGrid imageAlt={t.offer.imageAlt} />
-            </div>
+            <OfferMore
+              label={t.offer.label}
+              title={t.offer.title}
+              body={t.offer.body}
+              moreLabel={t.offer.more}
+              lessLabel={t.offer.less}
+              geometryLabel={t.offer.geometryLabel}
+              geometryBody={t.offer.geometryBody}
+              closing={<GeometryComposition imageAlt={t.offer.imageAlt} />}
+            >
+              <OfferTileGrid
+                imageAlt={t.offer.imageAlt}
+                rows={2}
+                cols={4}
+                shape="square"
+                expandable={false}
+                gapClassName="gap-[0.1875rem] [--offer-gap:0.1875rem] md:gap-1 md:[--offer-gap:0.25rem]"
+                tileSources={[5, 6, 7, 8, 1, 2, 3, 4].map((n) => ({
+                  src: `/offer-geometry/tile-${n}.png`,
+                  alt: `${t.offer.imageAlt} ${n}`,
+                }))}
+              />
+            </OfferMore>
           </div>
         </section>
 
@@ -118,10 +138,6 @@ export default async function Home() {
             </p>
 
             <ProcessSteps steps={t.process.steps} />
-
-            <p className="font-mulish mt-auto max-w-2xl pt-16 text-xs font-light leading-relaxed text-stone md:pt-24">
-              {t.process.footnote}
-            </p>
           </div>
         </section>
 
@@ -132,35 +148,20 @@ export default async function Home() {
               <h2 className="font-display mt-4 text-3xl font-bold text-dark md:text-5xl">
                 {t.gallery.title}
               </h2>
-              <p className="font-mulish mt-3 max-w-2xl text-sm font-light text-stone">
+              <p className="font-mulish mt-3 max-w-2xl whitespace-pre-line text-sm font-light text-stone">
                 {t.gallery.body}
               </p>
             </div>
 
-            <div className="mt-10">
-              <OfferTileGrid
-                imageAlt={t.gallery.title}
-                rows={2}
-                cols={9}
-                visibleCols={6}
-                prevLabel={t.gallery.prev}
-                nextLabel={t.gallery.next}
-                tileSources={[
-                  // rząd 1 — przemieszane kolory (terracotta nie obok siebie)
-                  ...[1, 13, 2, 5, 7, 14, 3, 8, 15].map((n) => ({
-                    src: `/kafele-${n}.png`,
-                    alt: `${t.gallery.title} ${n}`,
-                  })),
-                  // rząd 2
-                  ...[4, 11, 9, 6, 10, 12, 16].map((n) => ({
-                    src: `/kafele-${n}.png`,
-                    alt: `${t.gallery.title} ${n}`,
-                  })),
-                  {},
-                  {},
-                ]}
-              />
-            </div>
+            <ManufactoryGrid
+              label={t.gallery.title}
+              tiles={[
+                {
+                  src: "/manufaktura/tile-1-heart.jpg",
+                  alt: t.gallery.firstImageAlt,
+                },
+              ]}
+            />
           </div>
         </section>
 
@@ -173,7 +174,7 @@ export default async function Home() {
               {t.contact.title}
             </h2>
             <p className="font-mulish mt-3 text-sm font-light text-[#F3F1E9]/70">
-              {t.contact.body}
+              <ContactBody text={t.contact.body} emphasis={t.contact.emphasis} />
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-2.5 sm:flex-row">

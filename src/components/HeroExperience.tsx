@@ -9,12 +9,12 @@ export function HeroExperience({ imageAlt }: HeroExperienceProps) {
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
       <div className="hero-drift absolute inset-0">
         <Image
-          src="/hero-tiles-restore.jpg"
+          src="/hero-tiles-side.jpg"
           alt={imageAlt}
-          width={768}
-          height={1024}
+          width={1024}
+          height={768}
           priority
-          className="absolute inset-0 h-full w-full object-cover object-[38%_center]"
+          className="absolute inset-0 h-full w-full object-cover object-center"
           sizes="100vw"
         />
       </div>

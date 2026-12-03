@@ -36,18 +36,19 @@ export const pl: Dictionary = {
   offer: {
     label: "Oferta",
     title: "Co lecimy?",
-    body: "Kafle. Od początku do końca. Od pomysłu po gotową, zapakowaną płytkę dla Was! Nasze Kafle to nie tylko ściana w łazience czy kuchni, to sztuka, sztuka, która może Cię codziennie otaczać. To produkt premium, indywidualny, niepowtarzalny, ale też elastyczny. Każdy projekt jest tworzony indywidualnie. Mały format, wielkoformatowa instalacja, jeden akcent albo cała ściana. Skala zależy od Ciebie.",
-    imageAlt: "Minimalizm, geometria, prostota — kolaż Ceramess",
+    body: "Kafle. Od pomysłu do gotowej formy.\n\nTworzymy autorskie kafle, które łączą geometrię, design i sztukę. Mogą stać się fragmentem ściany, detalem wnętrza, większą instalacją lub samodzielnym obrazem. Nie narzucamy im jednego zastosowania. To Ty decydujesz, czym staną się w Twojej przestrzeni.",
+    imageAlt: "Geometryczne kafle Ceramess",
     more: "więcej",
     less: "mniej",
-    geometryLabel: "Nasze geometria:",
+    geometryLabel:
+      "Nasza geometria\n\nWszystko zaczyna się od kwadratu. Cztery podstawowe formy i ich inwersje. Razem osiem wariantów. Nieskończone możliwości.",
     geometryBody:
-      "To punkt wyjścia. Wizualny język, z którego budujemy wzory. Detal spotyka minimalizm, a całość pozostaje prosta, ponadczasowa i premium.",
+      "Obracaj, przesuwaj, łącz. Zmieniaj układ, odkrywaj nowe połączenia i twórz własne wzory. To Ty decydujesz o kierunku, rytmie i kolorze szkliwa.\n\nTwoja przestrzeń. Twoje zasady. Twój design.",
   },
   gallery: {
     label: "Kafle",
     title: "Manufaktura",
-    body: "Kafle powstają z uważnością. Dzięki temu każdy egzemplarz ma swój charakter. Mniej produkcji. Więcej rzemiosła.",
+    body: "Każdy kafel powstaje ręcznie, z dbałością o formę i detal. Nie tworzymy masowych serii. Tworzymy rzeczy, które mają swój charakter.\n\nMniej produkcji. Więcej rzemiosła.",
     photoAlts: [
       "Kafel — linie i bryła domu",
       "Kafel — czarne domki z oknami",
@@ -56,37 +57,42 @@ export const pl: Dictionary = {
       "Kafel — dom i pionowe belki",
       "Kafel — pasy jak markiza",
     ],
+    firstImageAlt: "Różowo-biały kafel z sercem",
     prev: "Poprzednie zdjęcie",
     next: "Następne zdjęcie",
   },
   process: {
     label: "Proces",
-    title: "Jak powstaje Twój Kafel",
+    title: "Jak powstają Twoje kafle",
     body: "Zobacz, jak pracujemy. Od pomysłu do gotowego kafla. Każdy etap ma znaczenie.",
     steps: [
       {
         num: "01",
-        keyword: "Szkic",
-        desc: "Każdy projekt zaczynamy od autorskiej geometrii, która wyznacza charakter naszej idei",
+        keyword: "Pomysł",
+        desc: "Zaczynamy od Twojego pomysłu.",
       },
       {
         num: "02",
-        keyword: "Forma",
-        desc: "Formujemy glinę, wypalamy ją i szkliwimy w naszej pracowni. Każdy etap powstaje z cierpliwością i dbałością o detal.",
+        keyword: "Projekt",
+        desc: "Wspólnie tworzymy kompozycję. Ty wybierasz geometrię, układ i kolor.",
       },
       {
         num: "03",
-        keyword: "Wzór",
-        desc: "Pattern przenosimy na kafle ręcznie. Dzięki temu każdy egzemplarz jest unikalny i ma własny charakter.",
+        keyword: "Realizacja",
+        desc: "Ręcznie tworzymy kafle, nadając Twojej idei realną formę.",
+      },
+      {
+        num: "04",
+        keyword: "Gotowe",
+        desc: "Kafle trafiają do Ciebie. Teraz Ty decydujesz, co z nimi stworzysz.",
       },
     ],
-    footnote:
-      "*w procesie kroki 02 i 03 przenikają się, w zależności od funkcji jaką będą pełnić kafle dobieramy materiały",
   },
   contact: {
     label: "Kontakt",
     title: "Masz pomysł?",
-    body: "Pisz. Znajdziemy coś dla Ciebie albo zaprojektujemy to razem.",
+    body: "Jeśli Twój wybór to więcej niż kafle, napisz do nas",
+    emphasis: "więcej niż kafle",
   },
   footer: {
     copyright: "made slow",

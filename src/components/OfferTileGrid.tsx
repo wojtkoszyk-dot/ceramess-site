@@ -12,7 +12,13 @@ type OfferTileGridProps = {
   prevLabel?: string;
   nextLabel?: string;
   /** Optional custom tile images (one per cell, logical order). */
-  tileSources?: Array<{ src?: string; alt?: string }>;
+  tileSources?: Array<{ src?: string; alt?: string; turn?: 0 | 90 | 180 | 270 }>;
+  /** Cell shape. Portrait matches the manufactory tiles. */
+  shape?: "portrait" | "square";
+  /** Click-to-expand. Off for a static geometry grid. */
+  expandable?: boolean;
+  /** Gap classes. Defaults keep the manufactory spacing. */
+  gapClassName?: string;
 };
 
 const CREAM = "/offer-collage-v3.png";
@@ -69,6 +75,9 @@ export function OfferTileGrid({
   prevLabel = "Poprzednie",
   nextLabel = "Następne",
   tileSources,
+  shape = "portrait",
+  expandable = true,
+  gapClassName = "gap-1.5 [--offer-gap:0.375rem] md:gap-2 md:[--offer-gap:0.5rem]",
 }: OfferTileGridProps) {
   const shown = visibleCols ?? cols;
   const isCarousel = shown < cols;
@@ -124,72 +133,87 @@ export function OfferTileGrid({
       const ti = trackIndex(copy, i, cols, trackCols);
       const custom = useCustom ? tileSources![i] : undefined;
       const special = useCustom ? undefined : SPECIAL[i];
-      const isExpanded = expandedIndex === ti;
+      const isExpanded = expandable && expandedIndex === ti;
       const isCovered =
-        expandedIndex !== null && coveredSet.has(ti) && !isExpanded;
+        expandable &&
+        expandedIndex !== null &&
+        coveredSet.has(ti) &&
+        !isExpanded;
       const block = expandBlock(ti, trackCols);
       const label = custom?.alt ?? special?.alt;
+      const image = special ? (
+        <>
+          <Image
+            src={special.collapsed}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 33vw, 16vw"
+            className={`object-cover transition-opacity duration-500 ${
+              isExpanded ? "opacity-0" : "opacity-100"
+            }`}
+            aria-hidden
+          />
+          <Image
+            src={special.expanded}
+            alt={special.alt}
+            fill
+            sizes="(max-width: 768px) 33vw, 16vw"
+            className={`object-cover transition-opacity duration-500 ${
+              isExpanded ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        </>
+      ) : (
+        <Image
+          src={custom?.src ?? CREAM}
+          alt={custom?.alt ?? ""}
+          fill
+          sizes={
+            shape === "square"
+              ? "(max-width: 768px) 25vw, 12vw"
+              : "(max-width: 768px) 33vw, 16vw"
+          }
+          className="object-cover"
+          style={
+            custom?.turn ? { transform: `rotate(${custom.turn}deg)` } : undefined
+          }
+        />
+      );
 
       return (
         <div
           key={`${copy}-${i}`}
-          className={`relative aspect-[1/2] transition-opacity duration-500 ${
-            isCovered ? "pointer-events-none opacity-0" : "opacity-100"
-          }`}
+          className={`relative transition-opacity duration-500 ${
+            shape === "square" ? "aspect-square" : "aspect-[1/2]"
+          } ${isCovered ? "pointer-events-none opacity-0" : "opacity-100"}`}
           style={{
             gridColumn: copy * cols + (i % cols) + 1,
             gridRow: Math.floor(i / cols) + 1,
           }}
         >
-          <button
-            type="button"
-            onClick={() =>
-              setExpandedIndex((prev) => (prev === ti ? null : ti))
-            }
-            aria-expanded={isExpanded}
-            aria-label={label}
-            className={`absolute inset-y-0 overflow-hidden border-0 bg-transparent p-0 outline-none will-change-[width] focus-visible:ring-2 focus-visible:ring-accent ${
-              isExpanded ? "z-20" : "z-10 hover:brightness-[0.98]"
-            }`}
-            style={{
-              [block.originX]: 0,
-              width: isExpanded ? "calc(200% + var(--offer-gap))" : "100%",
-              height: "100%",
-              transition: "width 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
-          >
-            {special ? (
-              <>
-                <Image
-                  src={special.collapsed}
-                  alt=""
-                  fill
-                  sizes="(max-width: 768px) 33vw, 16vw"
-                  className={`object-cover transition-opacity duration-500 ${
-                    isExpanded ? "opacity-0" : "opacity-100"
-                  }`}
-                  aria-hidden
-                />
-                <Image
-                  src={special.expanded}
-                  alt={special.alt}
-                  fill
-                  sizes="(max-width: 768px) 33vw, 16vw"
-                  className={`object-cover transition-opacity duration-500 ${
-                    isExpanded ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              </>
-            ) : (
-              <Image
-                src={custom?.src ?? CREAM}
-                alt={custom?.alt ?? ""}
-                fill
-                sizes="(max-width: 768px) 33vw, 16vw"
-                className="object-cover"
-              />
-            )}
-          </button>
+          {expandable ? (
+            <button
+              type="button"
+              onClick={() =>
+                setExpandedIndex((prev) => (prev === ti ? null : ti))
+              }
+              aria-expanded={isExpanded}
+              aria-label={label}
+              className={`absolute inset-y-0 overflow-hidden border-0 bg-transparent p-0 outline-none will-change-[width] focus-visible:ring-2 focus-visible:ring-accent ${
+                isExpanded ? "z-20" : "z-10 hover:brightness-[0.98]"
+              }`}
+              style={{
+                [block.originX]: 0,
+                width: isExpanded ? "calc(200% + var(--offer-gap))" : "100%",
+                height: "100%",
+                transition: "width 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
+              }}
+            >
+              {image}
+            </button>
+          ) : (
+            <div className="absolute inset-0 overflow-hidden">{image}</div>
+          )}
         </div>
       );
     })
@@ -197,7 +221,7 @@ export function OfferTileGrid({
 
   const grid = (
     <div
-      className={`grid gap-1.5 self-start overflow-visible [--offer-gap:0.375rem] md:gap-2 md:[--offer-gap:0.5rem] ${
+      className={`grid self-start overflow-visible ${gapClassName} ${
         isCarousel && animate
           ? "transition-transform duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
           : ""

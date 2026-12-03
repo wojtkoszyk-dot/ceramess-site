@@ -45,6 +45,7 @@ export type Dictionary = {
     title: string;
     body: string;
     photoAlts: string[];
+    firstImageAlt: string;
     prev: string;
     next: string;
   };
@@ -56,13 +57,13 @@ export type Dictionary = {
       num: string;
       keyword: string;
       desc: string;
-    }>;
-    footnote: string;
+    }    >;
   };
   contact: {
     label: string;
     title: string;
     body: string;
+    emphasis: string;
   };
   footer: {
     copyright: string;

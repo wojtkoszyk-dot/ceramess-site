@@ -12,7 +12,7 @@ const unbounded = Unbounded({
 const mulish = Mulish({
   variable: "--font-mulish",
   subsets: ["latin", "latin-ext"],
-  weight: ["200", "300", "700"],
+  weight: ["200", "300", "500", "700"],
 });
 
 export const metadata: Metadata = {
