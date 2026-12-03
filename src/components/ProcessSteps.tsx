@@ -6,7 +6,7 @@ type ProcessStepsProps = {
 
 export function ProcessSteps({ steps }: ProcessStepsProps) {
   return (
-    <ol className="mt-14 flex w-full flex-col gap-16 lg:mt-16 lg:flex-row lg:items-start lg:gap-10">
+    <ol className="mt-14 flex w-full flex-col gap-20 lg:mt-16 lg:flex-row lg:items-start lg:gap-14">
       {steps.map((step) => (
         <li key={step.num} className="text-center lg:flex-1">
           <span className="font-display block text-5xl font-bold leading-none text-accent lg:text-[3.25rem]">
