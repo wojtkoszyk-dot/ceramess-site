@@ -2,9 +2,9 @@ import type { Dictionary } from "../types";
 
 export const en: Dictionary = {
   meta: {
-    title: "Ceramess — hand-painted ceramics",
+    title: "Ceramess - handmade tiles",
     description:
-      "Two artists. Hand-painted tiles and decorations. Zero mass production.",
+      "If your choice is more than tiles, come and see. Your space. Your rules. Your design.",
   },
   nav: {
     about: "About",

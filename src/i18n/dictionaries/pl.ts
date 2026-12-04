@@ -2,9 +2,9 @@ import type { Dictionary } from "../types";
 
 export const pl: Dictionary = {
   meta: {
-    title: "Ceramess — ręcznie malowana ceramika",
+    title: "Ceramess - ręcznie tworzone kafle",
     description:
-      "Dwie artystki. Ręcznie malowane płytki i dekoracje. Zero masówki.",
+      "Jeśli Twój wybór to więcej niż kafle, sprawdź nas. Twoja przestrzeń. Twoje zasady. Twój design.",
   },
   nav: {
     about: "O nas",

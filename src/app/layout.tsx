@@ -16,8 +16,9 @@ const mulish = Mulish({
 });
 
 export const metadata: Metadata = {
-  title: "Ceramess — ręcznie malowana ceramika",
-  description: "Dwie artystki. Ręcznie malowane płytki i dekoracje. Zero masówki.",
+  title: "Ceramess - ręcznie tworzone kafle",
+  description:
+    "Jeśli Twój wybór to więcej niż kafle, sprawdź nas. Twoja przestrzeń. Twoje zasady. Twój design.",
 };
 
 export default async function RootLayout({

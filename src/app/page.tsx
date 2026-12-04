@@ -197,7 +197,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-stone/15 bg-white py-8">
+      <footer className="border-t border-stone/15 bg-[#F3F1E9] py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1.5 px-5 md:px-10">
           <Link href="/" className="flex shrink-0 items-center">
             <Image
