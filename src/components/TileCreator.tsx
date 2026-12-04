@@ -64,16 +64,13 @@ function fill(cols: number, rows: number): Cell[] {
 }
 
 function resize(prev: Cell[], prevCols: number, cols: number, rows: number): Cell[] {
-  const prevRows = Math.ceil(prev.length / prevCols);
+  const prevRows = prevCols > 0 ? Math.ceil(prev.length / prevCols) : 0;
   const next: Cell[] = [];
 
   for (let row = 0; row < rows; row += 1) {
     for (let col = 0; col < cols; col += 1) {
-      if (row < prevRows && col < prevCols) {
-        next.push(prev[row * prevCols + col]);
-      } else {
-        next.push({ id: ((row * cols + col) % TILES.length) + 1, turn: 0 });
-      }
+      const kept = row < prevRows && col < prevCols ? prev[row * prevCols + col] : undefined;
+      next.push(kept ?? { id: ((row * cols + col) % TILES.length) + 1, turn: 0 });
     }
   }
 
@@ -343,12 +340,14 @@ export function TileCreator({
     const nextCols = parseCount(colsText);
     const nextRows = parseCount(rowsText);
     if (nextCols == null || nextRows == null) return;
-    if (nextCols === shapeRef.current.cols && nextRows === shapeRef.current.rows) return;
+    const prevCols = shapeRef.current.cols;
+    const prevRows = shapeRef.current.rows;
+    if (nextCols === prevCols && nextRows === prevRows) return;
 
-    setCells((current) => resize(current, shapeRef.current.cols, nextCols, nextRows));
     shapeRef.current = { cols: nextCols, rows: nextRows };
     setCols(nextCols);
     setRows(nextRows);
+    setCells((current) => resize(current, prevCols, nextCols, nextRows));
   }, [colsText, rowsText]);
 
   useEffect(() => {
@@ -672,26 +671,31 @@ export function TileCreator({
           maxWidth: `${cols * 9.25}rem`,
         }}
       >
-        {cells.map((cell, index) => cell ? (
+        {cells.map((cell, index) => (
           <button
             key={index}
             type="button"
             data-cell={index}
-            aria-label={`${imageAlt} ${cell.id}`}
-            onPointerDown={(event) => beginDrag(event, { kind: "grid", index }, cell.id, cell.turn)}
+            aria-label={cell ? `${imageAlt} ${cell.id}` : undefined}
+            onPointerDown={(event) => {
+              if (!cell) return;
+              beginDrag(event, { kind: "grid", index }, cell.id, cell.turn);
+            }}
             className={`aspect-square cursor-grab touch-none overflow-hidden border-0 bg-[#F3F1E9] p-0 active:cursor-grabbing ${
               over === index ? "ring-2 ring-accent ring-inset" : ""
             } ${draggingIndex === index ? "opacity-40" : ""}`}
           >
-            <img
-              src={projectSrc(cell.id)}
-              alt=""
-              draggable={false}
-              className="h-full w-full object-cover transition-transform duration-200 ease-out"
-              style={{ transform: `rotate(${cell.turn}deg)` }}
-            />
+            {cell ? (
+              <img
+                src={projectSrc(cell.id)}
+                alt=""
+                draggable={false}
+                className="h-full w-full object-cover transition-transform duration-200 ease-out"
+                style={{ transform: `rotate(${cell.turn}deg)` }}
+              />
+            ) : null}
           </button>
-        ) : null)}
+        ))}
       </div>
 
       <div className="mt-10 flex flex-wrap items-center gap-2.5">

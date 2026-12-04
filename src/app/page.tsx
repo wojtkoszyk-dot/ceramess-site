@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { HeroExperience } from "@/components/HeroExperience";
-import { GeometryComposition } from "@/components/GeometryComposition";
 import { OfferMore } from "@/components/OfferMore";
-import { ManufactoryGrid } from "@/components/ManufactoryGrid";
 import { OfferTileGrid } from "@/components/OfferTileGrid";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -42,7 +40,7 @@ export default async function Home() {
     <>
       <Header locale={locale} nav={t.nav} />
 
-      <main className="overflow-x-hidden">
+      <main data-page="home" className="overflow-x-hidden">
         <section id="hero" className="relative min-h-[100svh]">
           <HeroExperience imageAlt={t.hero.imageAlt} />
 
@@ -66,9 +64,9 @@ export default async function Home() {
             </div>
 
             <div className="animate-fade-up-delay-2 mt-8 flex flex-wrap gap-2.5">
-              <a href="#galeria" className="btn-accent">
+              <Link href="/kreator" className="btn-accent">
                 {t.hero.ctaTiles}
-              </a>
+              </Link>
               <a
                 href="#kontakt"
                 className="inline-flex h-11 items-center justify-center rounded-full border border-stone/35 bg-white/50 px-6 font-display text-xs font-medium text-dark backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
@@ -105,11 +103,8 @@ export default async function Home() {
               label={t.offer.label}
               title={t.offer.title}
               body={t.offer.body}
-              moreLabel={t.offer.more}
-              lessLabel={t.offer.less}
               geometryLabel={t.offer.geometryLabel}
               geometryBody={t.offer.geometryBody}
-              closing={<GeometryComposition imageAlt={t.offer.imageAlt} />}
             >
               <OfferTileGrid
                 imageAlt={t.offer.imageAlt}
@@ -141,30 +136,6 @@ export default async function Home() {
             </p>
 
             <ProcessSteps steps={t.process.steps} />
-          </div>
-        </section>
-
-        <section id="galeria" className="relative bg-white py-16 md:py-24">
-          <div className="mx-auto max-w-7xl px-5 md:px-10">
-            <div>
-              <p className="section-label font-mulish !font-extralight">{t.gallery.label}</p>
-              <h2 className="font-display mt-4 text-3xl font-bold text-dark md:text-5xl">
-                {t.gallery.title}
-              </h2>
-              <p className="font-mulish mt-3 max-w-2xl whitespace-pre-line text-sm font-light text-stone">
-                {t.gallery.body}
-              </p>
-            </div>
-
-            <ManufactoryGrid
-              label={t.gallery.title}
-              tiles={[
-                {
-                  src: "/manufaktura/tile-1-clay.jpg",
-                  alt: t.gallery.firstImageAlt,
-                },
-              ]}
-            />
           </div>
         </section>
 

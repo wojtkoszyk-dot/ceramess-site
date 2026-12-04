@@ -23,7 +23,7 @@ export const en: Dictionary = {
     titleLine3: "Ceramics.",
     subtitleLine1: "Minimalism meets geometry. Handmade.",
     subtitleLine2: "Zero mass production.",
-    ctaTiles: "Tiles",
+    ctaTiles: "Creator",
     ctaWrite: "Write us",
     imageAlt: "Hand-painted ceramic tiles arranged as a mosaic",
   },
@@ -42,10 +42,10 @@ export const en: Dictionary = {
     more: "more",
     less: "less",
     geometryLabel:
-      "Our geometry\n\nEverything starts with a square. Four basic forms and their inversions.\nEight variants in all. Endless possibilities.",
+      "Our geometry\n\nEverything starts with a square. Four basic forms and their inversions.\nOpen the creator and decide. Endless possibilities.",
     geometryBody:
-      "Rotate, shift, connect. Change the layout, discover new connections and create your own patterns.\nYou decide the direction, rhythm and glaze colour.\n\nYour space. Your rules. Your design.",
-    creator: "Creator",
+      "Your space. Your rules. Your design.",
+    creator: "Start your project",
   },
   gallery: {
     label: "Tiles",
@@ -86,7 +86,7 @@ export const en: Dictionary = {
       {
         num: "04",
         keyword: "Ready",
-        desc: "The tiles come to you. Now you decide what you will create with them.",
+        desc: "The tiles come to you.\nNow you decide what you will create with them.",
       },
     ],
   },

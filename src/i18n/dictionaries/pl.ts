@@ -23,7 +23,7 @@ export const pl: Dictionary = {
     titleLine3: "Ceramika.",
     subtitleLine1: "Połączenie minimalizmu z geometrią. Ręcznie.",
     subtitleLine2: "Zero masówki.",
-    ctaTiles: "Kafle",
+    ctaTiles: "Kreator",
     ctaWrite: "Napisz",
     imageAlt: "Ręcznie malowane płytki ceramiczne w układzie mozaiki",
   },
@@ -42,10 +42,10 @@ export const pl: Dictionary = {
     more: "więcej",
     less: "mniej",
     geometryLabel:
-      "Nasza geometria\n\nWszystko zaczyna się od kwadratu. Cztery podstawowe formy i ich inwersje.\nRazem osiem wariantów. Nieskończone możliwości.",
+      "Nasza geometria\n\nWszystko zaczyna się od kwadratu. Cztery podstawowe formy i ich inwersje.\nOtwórz kreator i decyduj. Nieskończone możliwości.",
     geometryBody:
-      "Obracaj, przesuwaj, łącz. Zmieniaj układ, odkrywaj nowe połączenia i twórz własne wzory.\nTo Ty decydujesz o kierunku, rytmie i kolorze szkliwa.\n\nTwoja przestrzeń. Twoje zasady. Twój design.",
-    creator: "Kreator",
+      "Twoja przestrzeń. Twoje zasady. Twój design.",
+    creator: "Rozpocznij swój projekt",
   },
   gallery: {
     label: "Kafle",
@@ -86,7 +86,7 @@ export const pl: Dictionary = {
       {
         num: "04",
         keyword: "Gotowe",
-        desc: "Kafle trafiają do Ciebie. Teraz Ty decydujesz, co z nimi stworzysz.",
+        desc: "Kafle trafiają do Ciebie.\nTeraz Ty decydujesz, co z nimi stworzysz.",
       },
     ],
   },

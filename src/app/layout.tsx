@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Mulish, Unbounded } from "next/font/google";
+import { CreatorTransition } from "@/components/CreatorTransition";
 import { getLocale } from "@/i18n/get-locale";
 import "./globals.css";
 
@@ -30,7 +31,10 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className={`${unbounded.variable} ${mulish.variable}`}>
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased">
+        <CreatorTransition />
+        {children}
+      </body>
     </html>
   );
 }

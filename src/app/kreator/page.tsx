@@ -24,7 +24,7 @@ export default async function KreatorPage() {
     <>
       <Header locale={locale} nav={t.nav} />
 
-      <main className="min-h-[100svh] bg-white">
+      <main data-page="kreator" className="min-h-[100svh] bg-white">
         <section className="mx-auto max-w-7xl px-5 pt-28 pb-16 md:px-10 md:pt-32 md:pb-24">
           <p className="section-label font-mulish !font-extralight">{t.nav.creator}</p>
           <h1 className="font-display mt-4 text-3xl font-bold text-dark md:text-5xl">

@@ -429,3 +429,56 @@ h3 {
   background: #fff;
   cursor: pointer;
 }
+
+html[data-nav="forward"]::view-transition-old(root) {
+  animation: 420ms cubic-bezier(0.4, 0, 1, 1) both creator-leave-forward;
+}
+
+html[data-nav="forward"]::view-transition-new(root) {
+  animation: 620ms cubic-bezier(0.22, 1, 0.36, 1) both creator-enter-forward;
+}
+
+html[data-nav="back"]::view-transition-old(root) {
+  animation: 420ms cubic-bezier(0.4, 0, 1, 1) both creator-leave-back;
+}
+
+html[data-nav="back"]::view-transition-new(root) {
+  animation: 620ms cubic-bezier(0.22, 1, 0.36, 1) both creator-enter-back;
+}
+
+@keyframes creator-leave-forward {
+  to {
+    opacity: 0;
+    translate: 0 -24px;
+  }
+}
+
+@keyframes creator-enter-forward {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes creator-leave-back {
+  to {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes creator-enter-back {
+  from {
+    opacity: 0;
+    translate: 0 -28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-nav="forward"]::view-transition-old(root),
+  html[data-nav="forward"]::view-transition-new(root),
+  html[data-nav="back"]::view-transition-old(root),
+  html[data-nav="back"]::view-transition-new(root) {
+    animation: none;
+  }
+}
