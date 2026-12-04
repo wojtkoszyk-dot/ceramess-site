@@ -9,6 +9,7 @@ export type Dictionary = {
     manufactory: string;
     process: string;
     contact: string;
+    creator: string;
     openMenu: string;
     closeMenu: string;
   };
@@ -39,6 +40,7 @@ export type Dictionary = {
     less: string;
     geometryLabel: string;
     geometryBody: string;
+    creator: string;
   };
   gallery: {
     label: string;
@@ -67,5 +69,24 @@ export type Dictionary = {
   };
   footer: {
     copyright: string;
+  };
+  creatorPage: {
+    title: string;
+    sizeLabel: string;
+    sizeSmall: string;
+    sizeLarge: string;
+    gridSize: string;
+    across: string;
+    down: string;
+    color: string;
+    design: string;
+    hint: string;
+    yours: string;
+    save: string;
+    clear: string;
+    pdfSize: string;
+    pdfGlaze: string;
+    pdfDown: string;
+    pdfAcross: string;
   };
 };

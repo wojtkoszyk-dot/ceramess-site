@@ -368,3 +368,64 @@ h3 {
     padding-top: 6rem;
   }
 }
+
+.creator-hue {
+  -webkit-appearance: none;
+  appearance: none !important;
+  width: 100%;
+  height: 1.15rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.creator-hue::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #1e1e1e 0%,
+    #c4493a 18%,
+    #d1a24a 36%,
+    #3e8f5a 54%,
+    #3c6fbe 72%,
+    #7a49a8 88%,
+    #c4493a 100%
+  );
+}
+
+.creator-hue::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: -0.325rem;
+  border: 2px solid #1e1e1e;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.creator-hue::-moz-range-track {
+  height: 0.5rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #1e1e1e 0%,
+    #c4493a 18%,
+    #d1a24a 36%,
+    #3e8f5a 54%,
+    #3c6fbe 72%,
+    #7a49a8 88%,
+    #c4493a 100%
+  );
+}
+
+.creator-hue::-moz-range-thumb {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid #1e1e1e;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}

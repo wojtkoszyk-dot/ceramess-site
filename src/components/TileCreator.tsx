@@ -1,0 +1,730 @@
+"use client";
+
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+
+type Turn = 0 | 90 | 180 | 270;
+
+type Cell = {
+  id: number;
+  turn: Turn;
+};
+
+type DragSource = { kind: "grid"; index: number } | { kind: "palette"; id: number };
+
+type DragState = {
+  pointerId: number;
+  source: DragSource;
+  id: number;
+  turn: Turn;
+  x: number;
+  y: number;
+  moved: boolean;
+};
+
+type TileSize = 5 | 10;
+
+type TileCreatorProps = {
+  sizeLabel: string;
+  sizeSmall: string;
+  sizeLarge: string;
+  gridSize: string;
+  across: string;
+  down: string;
+  color: string;
+  design: string;
+  hint: string;
+  yours: string;
+  save: string;
+  clear: string;
+  pdfSize: string;
+  pdfGlaze: string;
+  pdfDown: string;
+  pdfAcross: string;
+  imageAlt: string;
+};
+
+const TILES = [1, 2, 3, 4, 5, 6, 7, 8];
+const GLAZES = ["/kreator/szkliwo-1.jpg", "/kreator/szkliwo-2.jpg", "/kreator/szkliwo-3.jpg", "", "", ""];
+const MIN_COUNT = 1;
+const MAX_COUNT = 16;
+const CREAM = [240, 238, 226] as const;
+const BLACK = [30, 30, 30] as const;
+const AXIS = {
+  x: BLACK[0] - CREAM[0],
+  y: BLACK[1] - CREAM[1],
+  z: BLACK[2] - CREAM[2],
+};
+const AXIS_LEN2 = AXIS.x * AXIS.x + AXIS.y * AXIS.y + AXIS.z * AXIS.z;
+
+function fill(cols: number, rows: number): Cell[] {
+  return Array.from({ length: cols * rows }, (_, index) => ({
+    id: (index % TILES.length) + 1,
+    turn: 0 as Turn,
+  }));
+}
+
+function resize(prev: Cell[], prevCols: number, cols: number, rows: number): Cell[] {
+  const prevRows = Math.ceil(prev.length / prevCols);
+  const next: Cell[] = [];
+
+  for (let row = 0; row < rows; row += 1) {
+    for (let col = 0; col < cols; col += 1) {
+      if (row < prevRows && col < prevCols) {
+        next.push(prev[row * prevCols + col]);
+      } else {
+        next.push({ id: ((row * cols + col) % TILES.length) + 1, turn: 0 });
+      }
+    }
+  }
+
+  return next;
+}
+
+function parseCount(value: string) {
+  if (!/^\d+$/.test(value)) return null;
+  const count = Number(value);
+  if (count < MIN_COUNT || count > MAX_COUNT) return null;
+  return count;
+}
+
+function CountField({
+  label,
+  value,
+  current,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  current: number;
+  onChange: (value: string) => void;
+}) {
+  const count = parseCount(value) ?? current;
+
+  function step(delta: number) {
+    onChange(String(Math.min(MAX_COUNT, Math.max(MIN_COUNT, count + delta))));
+  }
+
+  return (
+    <label className="flex items-center gap-3">
+      <span className="w-16 font-mulish text-sm font-light text-stone">{label}</span>
+      <div className="flex h-9 w-28 items-center rounded-full border border-stone/25 bg-white focus-within:border-accent">
+        <button
+          type="button"
+          aria-label={`${label} −`}
+          disabled={count <= MIN_COUNT}
+          onClick={() => step(-1)}
+          className="h-full w-8 cursor-pointer rounded-l-full border-0 bg-transparent font-display text-base text-dark disabled:cursor-default disabled:text-stone/30"
+        >
+          −
+        </button>
+        <input
+          type="number"
+          inputMode="numeric"
+          min={MIN_COUNT}
+          max={MAX_COUNT}
+          value={value}
+          aria-label={label}
+          onChange={(event) => onChange(event.target.value)}
+          onBlur={() => {
+            if (parseCount(value) == null) onChange(String(current));
+          }}
+          className="h-full w-full [appearance:textfield] border-0 bg-transparent text-center font-display text-sm text-dark outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+        />
+        <button
+          type="button"
+          aria-label={`${label} +`}
+          disabled={count >= MAX_COUNT}
+          onClick={() => step(1)}
+          className="h-full w-8 cursor-pointer rounded-r-full border-0 bg-transparent font-display text-base text-dark disabled:cursor-default disabled:text-stone/30"
+        >
+          +
+        </button>
+      </div>
+    </label>
+  );
+}
+
+function darkness(red: number, green: number, blue: number) {
+  const t =
+    ((red - CREAM[0]) * AXIS.x + (green - CREAM[1]) * AXIS.y + (blue - CREAM[2]) * AXIS.z) /
+    AXIS_LEN2;
+  return Math.min(1, Math.max(0, t));
+}
+
+async function loadOriginals() {
+  const originals: ImageData[] = [];
+
+  for (const id of TILES) {
+    const image = new Image();
+    image.src = `/offer-geometry/tile-${id}.png`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) continue;
+    context.drawImage(image, 0, 0);
+    originals.push(context.getImageData(0, 0, canvas.width, canvas.height));
+  }
+
+  return originals;
+}
+
+async function loadImageData(src: string) {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return null;
+  context.drawImage(image, 0, 0);
+  return context.getImageData(0, 0, canvas.width, canvas.height);
+}
+
+function recolorWithGlaze(originals: ImageData[], glaze: ImageData) {
+  const glazeCanvas = document.createElement("canvas");
+  glazeCanvas.width = glaze.width;
+  glazeCanvas.height = glaze.height;
+  const glazeContext = glazeCanvas.getContext("2d");
+  if (!glazeContext) return originals.map(() => "");
+  glazeContext.putImageData(glaze, 0, 0);
+
+  return originals.map((source) => {
+    const sourceCanvas = document.createElement("canvas");
+    sourceCanvas.width = source.width;
+    sourceCanvas.height = source.height;
+    const sourceContext = sourceCanvas.getContext("2d");
+    if (!sourceContext) return "";
+    sourceContext.putImageData(source, 0, 0);
+
+    const size = 640;
+    const maskCanvas = document.createElement("canvas");
+    maskCanvas.width = size;
+    maskCanvas.height = size;
+    const maskContext = maskCanvas.getContext("2d", { willReadFrequently: true });
+    if (!maskContext) return "";
+    maskContext.imageSmoothingEnabled = true;
+    maskContext.imageSmoothingQuality = "high";
+    maskContext.drawImage(sourceCanvas, 0, 0, size, size);
+    const mask = maskContext.getImageData(0, 0, size, size).data;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) return "";
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = "high";
+    context.drawImage(glazeCanvas, 0, 0, size, size);
+    const colored = context.getImageData(0, 0, size, size);
+    const pixels = colored.data;
+
+    for (let index = 0; index < pixels.length; index += 4) {
+      const mix = darkness(mask[index], mask[index + 1], mask[index + 2]);
+      pixels[index] = CREAM[0] + mix * (pixels[index] - CREAM[0]);
+      pixels[index + 1] = CREAM[1] + mix * (pixels[index + 1] - CREAM[1]);
+      pixels[index + 2] = CREAM[2] + mix * (pixels[index + 2] - CREAM[2]);
+    }
+
+    context.putImageData(colored, 0, 0);
+    return canvas.toDataURL("image/jpeg", 0.92);
+  });
+}
+
+function loadImage(src: string) {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error(src));
+    image.src = src;
+  });
+}
+
+function pdfFromJpeg(jpeg: Uint8Array, width: number, height: number) {
+  const encoder = new TextEncoder();
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  const offsets: number[] = [];
+
+  function push(bytes: Uint8Array) {
+    chunks.push(bytes);
+    length += bytes.length;
+  }
+
+  function pushText(text: string) {
+    push(encoder.encode(text));
+  }
+
+  function object(body: string) {
+    offsets.push(length);
+    pushText(body);
+  }
+
+  const content = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q\n";
+  pushText("%PDF-1.4\n");
+  object("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  object("2 0 obj\n<< /Type /Pages /Count 1 /Kids [3 0 R] >>\nendobj\n");
+  object(
+    "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 4 0 R /Resources << /XObject << /Im0 5 0 R >> >> >>\nendobj\n",
+  );
+  object(`4 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
+  offsets.push(length);
+  pushText(
+    `5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,
+  );
+  push(jpeg);
+  pushText("\nendstream\nendobj\n");
+
+  const xref = length;
+  pushText("xref\n0 6\n0000000000 65535 f \n");
+  for (const offset of offsets) pushText(`${String(offset).padStart(10, "0")} 00000 n \n`);
+  pushText(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+
+  return new Blob(chunks as BlobPart[], { type: "application/pdf" });
+}
+
+function downloadPdf(blob: Blob) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "ceramess-projekt.pdf";
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function cellAtPoint(x: number, y: number) {
+  for (const element of document.elementsFromPoint(x, y)) {
+    if (!(element instanceof Element)) continue;
+    const cell = element.closest<HTMLElement>("[data-cell]");
+    if (cell?.dataset.cell) return Number(cell.dataset.cell);
+  }
+  return null;
+}
+
+export function TileCreator({
+  sizeLabel,
+  sizeSmall,
+  sizeLarge,
+  gridSize,
+  across,
+  down,
+  color,
+  design,
+  hint,
+  yours,
+  save,
+  clear,
+  pdfSize,
+  pdfGlaze,
+  pdfDown,
+  pdfAcross,
+  imageAlt,
+}: TileCreatorProps) {
+  const [tileSize, setTileSize] = useState<TileSize>(5);
+  const [colsText, setColsText] = useState("5");
+  const [rowsText, setRowsText] = useState("3");
+  const [cols, setCols] = useState(5);
+  const [rows, setRows] = useState(3);
+  const [cells, setCells] = useState<Cell[]>(() => fill(5, 3));
+  const [glazeId, setGlazeId] = useState(1);
+  const [saving, setSaving] = useState(false);
+  const [colored, setColored] = useState<string[]>([]);
+  const [ghost, setGhost] = useState<{ id: number; turn: Turn; x: number; y: number } | null>(null);
+  const [over, setOver] = useState<number | null>(null);
+  const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
+  const shapeRef = useRef({ cols: 5, rows: 3 });
+  const originalsRef = useRef<ImageData[] | null>(null);
+  const dragRef = useRef<DragState | null>(null);
+  const jobRef = useRef(0);
+
+  useEffect(() => {
+    const nextCols = parseCount(colsText);
+    const nextRows = parseCount(rowsText);
+    if (nextCols == null || nextRows == null) return;
+    if (nextCols === shapeRef.current.cols && nextRows === shapeRef.current.rows) return;
+
+    setCells((current) => resize(current, shapeRef.current.cols, nextCols, nextRows));
+    shapeRef.current = { cols: nextCols, rows: nextRows };
+    setCols(nextCols);
+    setRows(nextRows);
+  }, [colsText, rowsText]);
+
+  useEffect(() => {
+    const src = GLAZES[glazeId - 1];
+    if (!src) {
+      setColored([]);
+      return;
+    }
+
+    const job = ++jobRef.current;
+    let cancel = false;
+
+    (async () => {
+      if (!originalsRef.current) originalsRef.current = await loadOriginals();
+      const glaze = await loadImageData(src);
+      if (cancel || job !== jobRef.current || !originalsRef.current || !glaze) return;
+      setColored(recolorWithGlaze(originalsRef.current, glaze));
+    })();
+
+    return () => {
+      cancel = true;
+    };
+  }, [glazeId]);
+
+  function projectSrc(id: number) {
+    if (colored.length < TILES.length) return `/offer-geometry/tile-${id}.png`;
+    return colored[id - 1];
+  }
+
+  async function saveProject() {
+    if (saving) return;
+    setSaving(true);
+
+    try {
+      await document.fonts.ready;
+      const titleFont = getComputedStyle(document.querySelector("h1") ?? document.body).fontFamily;
+      const textFont = getComputedStyle(document.body).fontFamily;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1240;
+      canvas.height = 1754;
+      const context = canvas.getContext("2d");
+      if (!context) return;
+
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.textBaseline = "top";
+
+      const margin = 88;
+      context.fillStyle = "#1e1e1e";
+      context.font = `600 52px ${titleFont}`;
+      context.fillText(yours, margin, 96);
+
+      const facts: [string, string][] = [
+        [pdfSize, tileSize === 10 ? sizeLarge : sizeSmall],
+        [pdfGlaze, String(glazeId)],
+        [pdfDown, String(rows)],
+        [pdfAcross, String(cols)],
+      ];
+      context.font = `300 28px ${textFont}`;
+      const labelWidth = Math.max(...facts.map(([label]) => context.measureText(label).width));
+      const valueX = margin + labelWidth + 40;
+      let textY = 188;
+
+      facts.forEach(([label, value]) => {
+        context.fillStyle = "#63564f";
+        context.font = `300 28px ${textFont}`;
+        context.fillText(label, margin, textY);
+        context.fillStyle = "#1e1e1e";
+        context.font = `500 28px ${textFont}`;
+        context.fillText(value, valueX, textY);
+        textY += 46;
+      });
+
+      const glazeSrc = GLAZES[glazeId - 1];
+      const images = new Map<number, HTMLImageElement>();
+      await Promise.all(
+        [...new Set(cells.map((cell) => cell.id))].map(async (id) => {
+          images.set(id, await loadImage(projectSrc(id)));
+        }),
+      );
+      const glazeImage = glazeSrc ? await loadImage(glazeSrc) : null;
+      if (glazeImage) {
+        const swatch = 34;
+        const numberWidth = context.measureText(String(glazeId)).width;
+        context.drawImage(glazeImage, valueX + numberWidth + 16, 188 + 46 - 2, swatch, swatch);
+      }
+
+      const gap = 8;
+      const top = textY + 28;
+      const availableWidth = canvas.width - margin * 2;
+      const availableHeight = canvas.height - top - margin;
+      const cellSize = Math.floor(
+        Math.min(
+          (availableWidth - gap * (cols - 1)) / cols,
+          (availableHeight - gap * (rows - 1)) / rows,
+        ),
+      );
+      const gridWidth = cellSize * cols + gap * (cols - 1);
+      const originX = margin + (availableWidth - gridWidth) / 2;
+
+      cells.forEach((cell, index) => {
+        const column = index % cols;
+        const row = Math.floor(index / cols);
+        const x = originX + column * (cellSize + gap);
+        const y = top + row * (cellSize + gap);
+        const image = images.get(cell.id);
+        if (!image) return;
+        context.save();
+        context.translate(x + cellSize / 2, y + cellSize / 2);
+        context.rotate((cell.turn * Math.PI) / 180);
+        context.drawImage(image, -cellSize / 2, -cellSize / 2, cellSize, cellSize);
+        context.restore();
+      });
+
+      const jpeg = await new Promise<Uint8Array>((resolve, reject) => {
+        canvas.toBlob(async (blob) => {
+          if (!blob) {
+            reject(new Error("jpeg"));
+            return;
+          }
+          resolve(new Uint8Array(await blob.arrayBuffer()));
+        }, "image/jpeg", 0.92);
+      });
+      const blob = pdfFromJpeg(jpeg, canvas.width, canvas.height);
+      const file = new File([blob], "ceramess-projekt.pdf", { type: "application/pdf" });
+      const mobile = window.matchMedia("(pointer: coarse)").matches;
+      if (mobile && navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file] });
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+        }
+      }
+      downloadPdf(blob);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function resetProject() {
+    shapeRef.current = { cols: 5, rows: 3 };
+    setTileSize(5);
+    setColsText("5");
+    setRowsText("3");
+    setCols(5);
+    setRows(3);
+    setCells(fill(5, 3));
+    setGlazeId(1);
+    setGhost(null);
+    setOver(null);
+    setDraggingIndex(null);
+  }
+
+  function beginDrag(event: ReactPointerEvent<HTMLElement>, source: DragSource, id: number, turn: Turn) {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    dragRef.current = {
+      pointerId: event.pointerId,
+      source,
+      id,
+      turn,
+      x: event.clientX,
+      y: event.clientY,
+      moved: false,
+    };
+  }
+
+  useEffect(() => {
+    function finish(event: PointerEvent) {
+      const drag = dragRef.current;
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      dragRef.current = null;
+      const index = cellAtPoint(event.clientX, event.clientY);
+      const moved = drag.moved || Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 6;
+
+      if (moved && index != null) {
+        setCells((current) => {
+          if (index < 0 || index >= current.length) return current;
+          const next = current.slice();
+          if (drag.source.kind === "grid") {
+            if (index === drag.source.index) return current;
+            const held = next[drag.source.index];
+            next[drag.source.index] = next[index];
+            next[index] = held;
+            return next;
+          }
+          next[index] = { id: drag.source.id, turn: 0 };
+          return next;
+        });
+      } else if (!moved && drag.source.kind === "grid") {
+        setCells((current) =>
+          current.map((cell, cellIndex) =>
+            cellIndex === drag.source.index
+              ? { ...cell, turn: ((cell.turn + 90) % 360) as Turn }
+              : cell,
+          ),
+        );
+      }
+
+      setGhost(null);
+      setOver(null);
+      setDraggingIndex(null);
+    }
+
+    function move(event: PointerEvent) {
+      const drag = dragRef.current;
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 6) {
+        drag.moved = true;
+        setDraggingIndex(drag.source.kind === "grid" ? drag.source.index : null);
+      }
+      if (!drag.moved) return;
+      setGhost({ id: drag.id, turn: drag.turn, x: event.clientX, y: event.clientY });
+      setOver(cellAtPoint(event.clientX, event.clientY));
+    }
+
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+    };
+  }, []);
+
+  return (
+    <div className="mt-6 select-none">
+      <p className="font-mulish text-sm font-light text-stone">{sizeLabel}</p>
+      <div className="mt-4 flex flex-wrap gap-2.5">
+        {(
+          [
+            [5, sizeSmall],
+            [10, sizeLarge],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={tileSize === value}
+            onClick={() => setTileSize(value)}
+            className={
+              tileSize === value
+                ? "btn-accent cursor-pointer border-0"
+                : "inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-stone/35 bg-white px-6 font-display text-xs font-medium text-dark transition-colors hover:border-accent hover:text-accent"
+            }
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-14">
+        <p className="font-mulish text-sm font-light text-stone">{gridSize}</p>
+        <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:gap-10">
+          <CountField
+            label={down}
+            value={rowsText}
+            current={rows}
+            onChange={setRowsText}
+          />
+          <CountField
+            label={across}
+            value={colsText}
+            current={cols}
+            onChange={setColsText}
+          />
+        </div>
+      </div>
+
+      <div className="mt-14">
+        <p className="font-mulish text-sm font-light text-stone">{color}</p>
+        <div className="mt-4 flex flex-wrap gap-1">
+          {GLAZES.map((src, index) => {
+            const id = index + 1;
+            const selected = glazeId === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={selected}
+                aria-label={`${color} ${id}`}
+                onClick={() => setGlazeId(id)}
+                className={`size-8 cursor-pointer overflow-hidden border-0 bg-[#F3F1E9] p-0 sm:size-9 ${
+                  selected ? "ring-2 ring-accent ring-offset-2 ring-offset-white" : ""
+                }`}
+              >
+                {src ? <img src={src} alt="" className="h-full w-full object-cover" /> : null}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-14">
+        <p className="font-mulish text-sm font-light text-stone">{design}</p>
+        <p className="font-mulish mt-4 max-w-xl text-sm font-light leading-relaxed text-stone">{hint}</p>
+      </div>
+
+      <div className="mx-auto mt-8 grid w-52 grid-cols-4 gap-2.5 sm:w-64">
+        {TILES.map((id) => (
+          <button
+            key={id}
+            type="button"
+            aria-label={`${imageAlt} ${id}`}
+            onPointerDown={(event) => beginDrag(event, { kind: "palette", id }, id, 0)}
+            className="aspect-square cursor-grab touch-none overflow-hidden border-0 bg-[#F3F1E9] p-0 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:cursor-grabbing active:shadow-sm"
+          >
+            <img src={projectSrc(id)} alt="" draggable={false} className="pointer-events-none h-full w-full object-cover" />
+          </button>
+        ))}
+      </div>
+
+      <p className="font-mulish mt-10 text-sm font-light text-stone">{yours}</p>
+      <div
+        className="mt-4 grid gap-1"
+        style={{
+          gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+          width: "100%",
+          maxWidth: `${cols * 9.25}rem`,
+        }}
+      >
+        {cells.map((cell, index) => cell ? (
+          <button
+            key={index}
+            type="button"
+            data-cell={index}
+            aria-label={`${imageAlt} ${cell.id}`}
+            onPointerDown={(event) => beginDrag(event, { kind: "grid", index }, cell.id, cell.turn)}
+            className={`aspect-square cursor-grab touch-none overflow-hidden border-0 bg-[#F3F1E9] p-0 active:cursor-grabbing ${
+              over === index ? "ring-2 ring-accent ring-inset" : ""
+            } ${draggingIndex === index ? "opacity-40" : ""}`}
+          >
+            <img
+              src={projectSrc(cell.id)}
+              alt=""
+              draggable={false}
+              className="h-full w-full object-cover transition-transform duration-200 ease-out"
+              style={{ transform: `rotate(${cell.turn}deg)` }}
+            />
+          </button>
+        ) : null)}
+      </div>
+
+      <div className="mt-10 flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full border-0 bg-accent px-5 font-display text-[0.7rem] font-medium text-white transition hover:-translate-y-px hover:bg-[#3f5f9e] disabled:cursor-default disabled:opacity-60"
+          onClick={saveProject}
+          disabled={saving}
+        >
+          {save}
+        </button>
+        <button
+          type="button"
+          className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-stone/35 bg-white/50 px-6 font-display text-xs font-medium text-dark backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
+          onClick={resetProject}
+        >
+          {clear}
+        </button>
+      </div>
+
+      {ghost ? (
+        <img
+          src={projectSrc(ghost.id)}
+          alt=""
+          draggable={false}
+          className="pointer-events-none fixed z-50 aspect-square w-24 object-cover shadow-lg"
+          style={{
+            left: ghost.x,
+            top: ghost.y,
+            transform: `translate(-50%, -50%) rotate(${ghost.turn}deg)`,
+          }}
+        />
+      ) : null}
+    </div>
+  );
+}

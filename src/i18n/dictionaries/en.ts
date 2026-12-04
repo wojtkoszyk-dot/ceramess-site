@@ -12,6 +12,7 @@ export const en: Dictionary = {
     manufactory: "Tiles",
     process: "Process",
     contact: "Contact",
+    creator: "Creator",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
@@ -44,6 +45,7 @@ export const en: Dictionary = {
       "Our geometry\n\nEverything starts with a square. Four basic forms and their inversions.\nEight variants in all. Endless possibilities.",
     geometryBody:
       "Rotate, shift, connect. Change the layout, discover new connections and create your own patterns.\nYou decide the direction, rhythm and glaze colour.\n\nYour space. Your rules. Your design.",
+    creator: "Creator",
   },
   gallery: {
     label: "Tiles",
@@ -96,5 +98,24 @@ export const en: Dictionary = {
   },
   footer: {
     copyright: "made slow",
+  },
+  creatorPage: {
+    title: "Create your own project",
+    sizeLabel: "Choose the tile size",
+    sizeSmall: "5x5cm",
+    sizeLarge: "10x10cm",
+    gridSize: "Set the grid size",
+    across: "Horizontal",
+    down: "Vertical",
+    color: "Choose the glaze",
+    design: "Design",
+    hint: "Drag a tile to move it or replace one. Click a tile in the grid to rotate it.",
+    yours: "Your tiles",
+    save: "Save project",
+    clear: "Clear",
+    pdfSize: "Tile size",
+    pdfGlaze: "Glaze colour",
+    pdfDown: "Vertical count",
+    pdfAcross: "Horizontal count",
   },
 };

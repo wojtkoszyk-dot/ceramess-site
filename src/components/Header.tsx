@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
@@ -15,12 +16,14 @@ type HeaderProps = {
 export function Header({ locale, nav }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   const links = [
-    { href: "#o-nas", label: nav.about },
-    { href: "#tworzymy", label: nav.vibe },
-    { href: "#proces", label: nav.process },
-    { href: "#galeria", label: nav.manufactory },
+    { href: "/#o-nas", label: nav.about },
+    { href: "/#tworzymy", label: nav.vibe },
+    { href: "/#proces", label: nav.process },
+    { href: "/#galeria", label: nav.manufactory },
+    { href: "/kreator", label: nav.creator },
   ];
 
   useEffect(() => {
@@ -53,13 +56,16 @@ export function Header({ locale, nav }: HeaderProps) {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-full px-3.5 py-2 text-xs text-stone transition-colors hover:bg-accent-soft hover:text-accent"
+              aria-current={pathname === link.href ? "page" : undefined}
+              className={`rounded-full px-3.5 py-2 text-xs transition-colors hover:bg-accent-soft hover:text-accent ${
+                pathname === link.href ? "text-accent" : "text-stone"
+              }`}
             >
               {link.label}
             </a>
           ))}
           <LocaleSwitcher locale={locale} />
-          <a href="#kontakt" className="btn-accent ml-2 !h-9 !px-4 !text-[0.6875rem]">
+          <a href="/#kontakt" className="btn-accent ml-2 !h-9 !px-4 !text-[0.6875rem]">
             {nav.contact}
           </a>
         </nav>
@@ -91,14 +97,16 @@ export function Header({ locale, nav }: HeaderProps) {
       {open && (
         <nav className="relative z-20 px-5 py-4 md:hidden">
           <ul className="flex flex-col gap-0.5">
-            {[...links, { href: "#kontakt", label: nav.contact }].map((link) => (
+            {[...links, { href: "/#kontakt", label: nav.contact }].map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   className={`block rounded-xl px-3 py-2.5 transition-colors ${
-                    link.href === "#kontakt"
+                    link.href === "/#kontakt"
                       ? "font-display text-sm text-accent"
-                      : "text-sm text-dark hover:text-accent"
+                      : pathname === link.href
+                        ? "text-sm text-accent"
+                        : "text-sm text-dark hover:text-accent"
                   }`}
                   onClick={() => setOpen(false)}
                 >

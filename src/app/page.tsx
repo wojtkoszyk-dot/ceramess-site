@@ -124,6 +124,9 @@ export default async function Home() {
                 }))}
               />
             </OfferMore>
+            <Link href="/kreator" className="btn-accent mt-12">
+              {t.offer.creator}
+            </Link>
           </div>
         </section>
 

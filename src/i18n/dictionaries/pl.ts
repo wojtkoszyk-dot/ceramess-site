@@ -12,6 +12,7 @@ export const pl: Dictionary = {
     manufactory: "Kafle",
     process: "Proces",
     contact: "Kontakt",
+    creator: "Kreator",
     openMenu: "Otwórz menu",
     closeMenu: "Zamknij menu",
   },
@@ -44,6 +45,7 @@ export const pl: Dictionary = {
       "Nasza geometria\n\nWszystko zaczyna się od kwadratu. Cztery podstawowe formy i ich inwersje.\nRazem osiem wariantów. Nieskończone możliwości.",
     geometryBody:
       "Obracaj, przesuwaj, łącz. Zmieniaj układ, odkrywaj nowe połączenia i twórz własne wzory.\nTo Ty decydujesz o kierunku, rytmie i kolorze szkliwa.\n\nTwoja przestrzeń. Twoje zasady. Twój design.",
+    creator: "Kreator",
   },
   gallery: {
     label: "Kafle",
@@ -96,5 +98,24 @@ export const pl: Dictionary = {
   },
   footer: {
     copyright: "made slow",
+  },
+  creatorPage: {
+    title: "Stwórz własny projekt",
+    sizeLabel: "Wybierz rozmiar kafla",
+    sizeSmall: "5x5cm",
+    sizeLarge: "10x10cm",
+    gridSize: "Ustaw wielkość siatki",
+    across: "poziom",
+    down: "pion",
+    color: "Wybierz szkliwo",
+    design: "Projektowanie",
+    hint: "Przeciągnij kafel kursorem, żeby go przestawić albo podmienić. Kliknij kafel w siatce, żeby go obrócić.",
+    yours: "Twoje kafle",
+    save: "Zapisz projekt",
+    clear: "Wyczyść",
+    pdfSize: "Wielkość kafla",
+    pdfGlaze: "Kolor szkliwa",
+    pdfDown: "Ilość w pionie",
+    pdfAcross: "Ilość w poziomie",
   },
 };
