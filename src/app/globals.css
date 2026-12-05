@@ -430,20 +430,12 @@ h3 {
   cursor: pointer;
 }
 
-html[data-nav="forward"]::view-transition-old(root) {
-  animation: 420ms cubic-bezier(0.4, 0, 1, 1) both creator-leave-forward;
+html[data-nav="forward"] main {
+  animation: 520ms cubic-bezier(0.22, 1, 0.36, 1) both creator-enter-forward;
 }
 
-html[data-nav="forward"]::view-transition-new(root) {
-  animation: 620ms cubic-bezier(0.22, 1, 0.36, 1) both creator-enter-forward;
-}
-
-html[data-nav="back"]::view-transition-old(root) {
-  animation: 420ms cubic-bezier(0.4, 0, 1, 1) both creator-leave-back;
-}
-
-html[data-nav="back"]::view-transition-new(root) {
-  animation: 620ms cubic-bezier(0.22, 1, 0.36, 1) both creator-enter-back;
+html[data-nav="back"] main {
+  animation: 520ms cubic-bezier(0.22, 1, 0.36, 1) both creator-enter-back;
 }
 
 @keyframes creator-leave-forward {
@@ -475,10 +467,8 @@ html[data-nav="back"]::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-nav="forward"]::view-transition-old(root),
-  html[data-nav="forward"]::view-transition-new(root),
-  html[data-nav="back"]::view-transition-old(root),
-  html[data-nav="back"]::view-transition-new(root) {
+  html[data-nav="forward"] main,
+  html[data-nav="back"] main {
     animation: none;
   }
 }

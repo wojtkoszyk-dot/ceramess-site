@@ -18,27 +18,17 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function waitForPage(page: PageName) {
-  return new Promise<void>((resolve) => {
-    const ready = () => document.querySelector(`main[data-page="${page}"]`);
+function reveal(direction: "forward" | "back") {
+  const html = document.documentElement;
+  const previousScroll = html.style.scrollBehavior;
+  html.dataset.nav = direction;
+  html.style.scrollBehavior = "auto";
 
-    if (ready()) {
-      resolve();
-      return;
-    }
-
-    const observer = new MutationObserver(() => {
-      if (!ready()) return;
-      observer.disconnect();
-      window.clearTimeout(timer);
-      resolve();
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-    const timer = window.setTimeout(() => {
-      observer.disconnect();
-      resolve();
-    }, 1500);
-  });
+  window.setTimeout(() => {
+    running = false;
+    delete html.dataset.nav;
+    html.style.scrollBehavior = previousScroll;
+  }, 540);
 }
 
 export function CreatorTransition() {
@@ -47,45 +37,29 @@ export function CreatorTransition() {
   useEffect(() => {
     lastPathname = window.location.pathname;
 
-    const start = (
-      direction: "forward" | "back",
-      page: PageName,
-      navigate?: () => void,
-      hash?: string,
-    ) => {
-      if (running || prefersReducedMotion() || typeof document.startViewTransition !== "function") {
-        navigate?.();
+    const start = (direction: "forward" | "back", navigate: () => void, hash: string) => {
+      if (running) return;
+      if (prefersReducedMotion()) {
+        navigate();
         return;
       }
 
       running = true;
-      const html = document.documentElement;
-      const previousScroll = html.style.scrollBehavior;
-      html.dataset.nav = direction;
-      html.style.scrollBehavior = "auto";
+      const main = document.querySelector("main");
+      const leave = direction === "forward" ? "creator-leave-forward" : "creator-leave-back";
+      if (main) {
+        main.style.animation = `${leave} 240ms cubic-bezier(0.4, 0, 1, 1) forwards`;
+      }
 
-      const transition = document.startViewTransition(async () => {
-        navigate?.();
-        await waitForPage(page);
-        if (navigate) {
+      window.setTimeout(() => {
+        navigate();
+        reveal(direction);
+        window.setTimeout(() => {
           const target = hash ? document.getElementById(hash) : null;
           if (target) target.scrollIntoView();
           else window.scrollTo(0, 0);
-        }
-      });
-
-      transition.finished.then(
-        () => {
-          running = false;
-          delete html.dataset.nav;
-          html.style.scrollBehavior = previousScroll;
-        },
-        () => {
-          running = false;
-          delete html.dataset.nav;
-          html.style.scrollBehavior = previousScroll;
-        },
-      );
+        }, 0);
+      }, main ? 220 : 0);
     };
 
     const onClick = (event: MouseEvent) => {
@@ -115,22 +89,15 @@ export function CreatorTransition() {
 
       const destination = `${url.pathname}${url.search}${url.hash}`;
       lastPathname = url.pathname;
-      start(
-        to === "kreator" ? "forward" : "back",
-        to,
-        () => {
-          router.push(destination);
-        },
-        url.hash.slice(1),
-      );
+      start(to === "kreator" ? "forward" : "back", () => router.push(destination), url.hash.slice(1));
     };
 
     const onPop = () => {
       const to = pageOf(window.location.pathname);
       const from = pageOf(lastPathname);
       lastPathname = window.location.pathname;
-      if (!from || !to || from === to) return;
-      start(to === "kreator" ? "forward" : "back", to);
+      if (!from || !to || from === to || prefersReducedMotion()) return;
+      reveal(to === "kreator" ? "forward" : "back");
     };
 
     document.addEventListener("click", onClick, true);
