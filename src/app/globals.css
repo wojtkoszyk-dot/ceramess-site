@@ -430,12 +430,17 @@ h3 {
   cursor: pointer;
 }
 
-html[data-nav="forward"] main {
-  animation: 520ms cubic-bezier(0.22, 1, 0.36, 1) both creator-enter-forward;
+html[data-nav="forward"] body > main {
+  animation: 620ms cubic-bezier(0.22, 1, 0.36, 1) both creator-enter-forward;
 }
 
-html[data-nav="back"] main {
-  animation: 520ms cubic-bezier(0.22, 1, 0.36, 1) both creator-enter-back;
+html[data-nav="back"] body > main {
+  animation: 620ms cubic-bezier(0.22, 1, 0.36, 1) both creator-enter-back;
+}
+
+[data-nav-overlay],
+[data-nav-overlay] * {
+  animation: none !important;
 }
 
 @keyframes creator-leave-forward {
@@ -467,8 +472,8 @@ html[data-nav="back"] main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-nav="forward"] main,
-  html[data-nav="back"] main {
+  html[data-nav="forward"] body > main,
+  html[data-nav="back"] body > main {
     animation: none;
   }
 }
