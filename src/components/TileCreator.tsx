@@ -539,9 +539,10 @@ export function TileCreator({
           return next;
         });
       } else if (!moved && drag.source.kind === "grid") {
+        const sourceIndex = drag.source.index;
         setCells((current) =>
           current.map((cell, cellIndex) =>
-            cellIndex === drag.source.index
+            cellIndex === sourceIndex
               ? { ...cell, turn: ((cell.turn + 90) % 360) as Turn }
               : cell,
           ),
