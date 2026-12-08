@@ -38,7 +38,7 @@ export function Header({ locale, nav }: HeaderProps) {
         scrolled ? "shadow-[0_8px_32px_-12px_rgba(30,30,30,0.08)]" : ""
       }`}
     >
-      <div className="relative z-20 mx-auto flex h-12 max-w-7xl items-center justify-between px-5 md:h-14 md:px-10">
+      <div className="relative z-20 mx-auto flex h-12 max-w-7xl items-center justify-between px-5 md:h-14 md:px-10 lg:px-16">
         <Link href="/#hero" className="relative z-30 shrink-0 isolate">
           <Image
             src="/logo-menu.png"

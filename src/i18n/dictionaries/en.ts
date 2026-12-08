@@ -61,7 +61,6 @@ export const en: Dictionary = {
     imageAlt: "Ceramess geometric tiles",
     more: "more",
     less: "less",
-    geometryLabel: "Our\ngeometry",
     geometryBody:
       "Your space. Your rules. Your design.",
     creator: "Open the creator",
@@ -111,9 +110,15 @@ export const en: Dictionary = {
   },
   contact: {
     label: "Contact",
-    title: "Got an idea?",
+    title: "Got an\nidea?",
     body: "If your choice is more than tiles, write to us",
     emphasis: "more than tiles",
+    newsletter: "Join our newsletter!",
+    newsletterBody:
+      "Every week we share a new inspiration. Join the newsletter and discover a design that will steal your heart.",
+    newsletterJoin: "Join",
+    newsletterEmail: "Email address",
+    newsletterPrivacy: "I accept the privacy policy",
   },
   footer: {
     copyright: "made slow",

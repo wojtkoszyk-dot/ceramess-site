@@ -47,7 +47,6 @@ export type Dictionary = {
     imageAlt: string;
     more: string;
     less: string;
-    geometryLabel: string;
     geometryBody: string;
     creator: string;
   };
@@ -75,6 +74,11 @@ export type Dictionary = {
     title: string;
     body: string;
     emphasis: string;
+    newsletter: string;
+    newsletterBody: string;
+    newsletterJoin: string;
+    newsletterEmail: string;
+    newsletterPrivacy: string;
   };
   footer: {
     copyright: string;

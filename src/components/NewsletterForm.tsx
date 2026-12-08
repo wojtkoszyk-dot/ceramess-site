@@ -1,0 +1,43 @@
+"use client";
+
+type NewsletterFormProps = {
+  joinLabel: string;
+  placeholder: string;
+  privacyLabel: string;
+};
+
+export function NewsletterForm({ joinLabel, placeholder, privacyLabel }: NewsletterFormProps) {
+  return (
+    <form className="mt-8" onSubmit={(event) => event.preventDefault()}>
+      <div className="flex items-center rounded-full border border-white/25 bg-white/5 py-1 pl-5 pr-1">
+        <label className="sr-only" htmlFor="newsletter-email">
+          {placeholder}
+        </label>
+        <input
+          id="newsletter-email"
+          type="email"
+          name="email"
+          required
+          autoComplete="email"
+          placeholder={placeholder}
+          className="h-10 min-w-0 flex-1 bg-transparent font-mulish text-sm font-light text-white outline-none placeholder:text-[#F3F1E9]/45"
+        />
+        <button
+          type="submit"
+          className="font-display inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-accent px-7 text-xs font-medium text-white transition-colors hover:bg-[#3f5f9e]"
+        >
+          {joinLabel}
+        </button>
+      </div>
+      <label className="mt-4 flex items-center justify-start gap-2.5 text-left">
+        <input
+          type="checkbox"
+          name="privacy"
+          required
+          className="size-4 shrink-0 accent-accent"
+        />
+        <span className="font-mulish text-sm font-light text-[#F3F1E9]/70">{privacyLabel}</span>
+      </label>
+    </form>
+  );
+}

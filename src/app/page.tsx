@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import { HeroExperience } from "@/components/HeroExperience";
 import { OfferMore } from "@/components/OfferMore";
 import { OfferTileGrid } from "@/components/OfferTileGrid";
@@ -17,6 +18,18 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t.meta.title,
     description: t.meta.description,
   };
+}
+
+function ContactTitle({ title }: { title: string }) {
+  const breakAt = title.indexOf("\n");
+  if (breakAt === -1) return title;
+
+  return (
+    <>
+      {title.slice(0, breakAt)} <br className="hidden md:block" />
+      {title.slice(breakAt + 1)}
+    </>
+  );
 }
 
 function ContactBody({ text, emphasis }: { text: string; emphasis: string }) {
@@ -41,10 +54,10 @@ export default async function Home() {
       <Header locale={locale} nav={t.nav} />
 
       <main data-page="home" className="overflow-x-hidden">
-        <section id="hero" className="relative min-h-[100svh]">
+        <section id="hero" className="relative min-h-[calc(100svh-3rem)] md:min-h-[100svh]">
           <HeroExperience imageAlt={t.hero.imageAlt} />
 
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-10 pt-20 md:px-10 md:pb-14">
+          <div className="relative z-10 mx-auto flex min-h-[calc(100svh-3rem)] max-w-7xl flex-col justify-end px-5 pb-8 pt-20 md:min-h-[100svh] md:px-10 md:pb-14 lg:px-16">
             <div className="max-w-2xl">
               <p className="section-label font-mulish animate-fade-up mb-4 !font-extralight">
                 {t.hero.label}
@@ -93,7 +106,7 @@ export default async function Home() {
         </section>
 
         <section id="o-nas" className="relative bg-[#F3F1E9] py-16 md:py-24">
-          <div className="mx-auto max-w-7xl px-5 md:px-10">
+          <div className="mx-auto max-w-7xl px-5 md:px-10 lg:px-16">
             <p className="section-label font-mulish !font-extralight">{t.about.label}</p>
             <h2 className="font-display mt-4 text-3xl font-bold text-dark md:text-5xl">
               {t.about.title}
@@ -107,7 +120,7 @@ export default async function Home() {
         </section>
 
         <section id="tworzymy" className="relative bg-white py-16 md:py-24">
-          <div className="mx-auto max-w-7xl px-5 md:px-10">
+          <div className="mx-auto max-w-7xl px-5 md:px-10 lg:px-16">
             <OfferMore
               label={t.offer.label}
               title={t.offer.title}
@@ -116,7 +129,6 @@ export default async function Home() {
               bodyAccent={t.offer.bodyAccent}
               formsNote={t.offer.formsNote}
               uses={t.offer.uses}
-              geometryLabel={t.offer.geometryLabel}
               geometryBody={t.offer.geometryBody}
             >
               <OfferTileGrid
@@ -155,7 +167,7 @@ export default async function Home() {
         </section>
 
         <section id="proces" className="bg-white py-16 md:py-24">
-          <div className="mx-auto flex max-w-7xl flex-col px-5 md:px-10">
+          <div className="mx-auto flex max-w-7xl flex-col px-5 md:px-10 lg:px-16">
             <p className="section-label font-mulish !font-extralight">{t.process.label}</p>
             <h2 className="font-display mt-4 text-3xl font-bold text-dark md:text-5xl">
               {t.process.title}
@@ -169,36 +181,97 @@ export default async function Home() {
         </section>
 
         <section id="kontakt" className="bg-dark py-16 md:py-24">
-          <div className="mx-auto max-w-7xl px-5 text-center md:px-10">
-            <p className="section-label font-mulish justify-center !font-extralight !text-[#F3F1E9]/70 [&::before]:!bg-accent">
+          <div className="mx-auto max-w-7xl px-5 text-center md:px-10 lg:px-16 md:text-left">
+            <p className="section-label font-mulish !flex w-full !justify-start !font-extralight !text-[#F3F1E9]/70 [&::before]:!bg-accent">
               {t.contact.label}
             </p>
-            <h2 className="font-display mt-4 text-3xl font-bold text-white md:text-5xl">
-              {t.contact.title}
-            </h2>
-            <p className="font-mulish mt-3 text-sm font-light text-[#F3F1E9]/70">
-              <ContactBody text={t.contact.body} emphasis={t.contact.emphasis} />
-            </p>
+            <div className="mt-4 md:mt-10 md:grid md:grid-cols-2 md:items-start md:gap-x-16">
+              <div>
+                <h2 className="font-display text-left text-3xl font-bold text-white md:text-5xl">
+                  <ContactTitle title={t.contact.title} />
+                </h2>
+                <p className="font-mulish mt-3 text-left text-sm font-light text-[#F3F1E9]/70">
+                  <ContactBody text={t.contact.body} emphasis={t.contact.emphasis} />
+                </p>
+                <div className="mt-8 flex flex-col gap-2.5 md:items-start">
+                  <a href="mailto:hello@ceramess.pl" className="btn-accent w-full gap-2 md:w-auto md:min-w-[200px]">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden
+                      className="shrink-0"
+                    >
+                      <rect
+                        x="3.5"
+                        y="5.5"
+                        width="17"
+                        height="13"
+                        rx="2"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                      />
+                      <path
+                        d="M4 7.5 12 13l8-5.5"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    {t.nav.contact}
+                  </a>
+                  <a
+                    href="https://www.instagram.com/cera_mess/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-display inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone/30 px-6 text-xs font-medium text-white transition-colors hover:border-accent hover:text-accent md:w-auto md:min-w-[200px]"
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden
+                      className="shrink-0"
+                    >
+                      <rect
+                        x="3.5"
+                        y="3.5"
+                        width="17"
+                        height="17"
+                        rx="5"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                      />
+                      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.75" />
+                      <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" />
+                    </svg>
+                    Instagram
+                  </a>
+                </div>
+              </div>
 
-            <div className="mt-8 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
-              <a href="mailto:hello@ceramess.pl" className="btn-accent min-w-[200px]">
-                {t.nav.contact}
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-display inline-flex h-11 min-w-[200px] items-center justify-center rounded-full border border-stone/30 px-6 text-xs font-medium text-white transition-colors hover:border-accent hover:text-accent"
-              >
-                Instagram
-              </a>
+              <div className="mt-12 md:mt-0">
+                <h3 className="font-display text-left text-base !font-semibold text-white md:text-2xl">
+                  {t.contact.newsletter}
+                </h3>
+                <p className="font-mulish mt-3 text-left text-sm font-light text-[#F3F1E9]/70">
+                  {t.contact.newsletterBody}
+                </p>
+                <NewsletterForm
+                  joinLabel={t.contact.newsletterJoin}
+                  placeholder={t.contact.newsletterEmail}
+                  privacyLabel={t.contact.newsletterPrivacy}
+                />
+              </div>
             </div>
           </div>
         </section>
       </main>
 
       <footer className="bg-[#F3F1E9] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1.5 px-5 md:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1.5 px-5 md:px-10 lg:px-16">
           <Link href="/" className="flex shrink-0 items-center">
             <Image
               src="/logo-footer.png"

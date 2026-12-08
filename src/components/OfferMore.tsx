@@ -32,7 +32,6 @@ type OfferMoreProps = {
   bodyAccent?: string;
   formsNote?: string;
   uses?: OfferUse[];
-  geometryLabel: string;
   geometryBody: string;
   children: ReactNode;
   closing?: ReactNode;
@@ -46,13 +45,10 @@ export function OfferMore({
   bodyAccent,
   formsNote,
   uses,
-  geometryLabel,
   geometryBody,
   children,
   closing,
 }: OfferMoreProps) {
-  const [geometryTitle] = geometryLabel.split("\n\n");
-
   return (
     <div>
       <p className="section-label font-mulish !font-extralight">{label}</p>
@@ -65,23 +61,18 @@ export function OfferMore({
       {uses && uses.length > 0 ? <OfferUseTiles uses={uses} /> : null}
       {bodyAccent ? (
         <p
-          className="font-display mt-12 max-w-2xl whitespace-pre-line text-xl font-medium text-accent md:text-3xl"
-          style={{ lineHeight: 0.94 }}
+          className="font-display mt-12 max-w-2xl whitespace-pre-line text-2xl font-medium text-accent md:text-3xl"
+          style={{ lineHeight: 1.02 }}
         >
           {bodyAccent}
         </p>
       ) : null}
       {formsNote ? (
-        <p className="font-mulish mt-4 max-w-2xl text-sm font-light text-stone">{formsNote}</p>
+        <p className="font-mulish mt-8 max-w-2xl text-sm font-light text-stone md:mt-4">{formsNote}</p>
       ) : null}
-      {geometryTitle ? (
-        <p className="mt-8 hidden font-display whitespace-pre-line text-[1.6rem] font-bold leading-[1.08] text-dark md:mt-10 md:block md:text-[2.3rem]">
-          {geometryTitle}
-        </p>
-      ) : null}
-      <div className="mt-8 w-full md:mx-auto md:w-1/3">{children}</div>
+      <div className="mt-8 w-full md:w-1/3">{children}</div>
       {geometryBody ? (
-        <p className="font-mulish mt-6 whitespace-pre-line text-sm font-light text-stone">
+        <p className="mt-6 whitespace-pre-line font-sans text-sm font-light text-stone md:font-[family-name:var(--font-unbounded)] md:text-2xl md:font-medium md:leading-[1.08] md:tracking-[-0.03em]">
           {geometryBody}
         </p>
       ) : null}

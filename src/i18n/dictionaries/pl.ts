@@ -61,7 +61,6 @@ export const pl: Dictionary = {
     imageAlt: "Geometryczne kafle Ceramess",
     more: "więcej",
     less: "mniej",
-    geometryLabel: "Nasza\ngeometria",
     geometryBody:
       "Twoja przestrzeń. Twoje zasady. Twój design.",
     creator: "Otwórz kreator",
@@ -111,9 +110,15 @@ export const pl: Dictionary = {
   },
   contact: {
     label: "Kontakt",
-    title: "Masz pomysł?",
+    title: "Masz\npomysł?",
     body: "Jeśli Twój wybór to więcej niż kafle, napisz do nas",
     emphasis: "więcej niż kafle",
+    newsletter: "Dołącz do naszego newslettera!",
+    newsletterBody:
+      "Co tydzień dzielimy się nową inspiracją. Zapisz się do newslettera i odkryj projekt, który skradnie Twoje serce.",
+    newsletterJoin: "Dołącz",
+    newsletterEmail: "Adres e-mail",
+    newsletterPrivacy: "Akceptuję politykę prywatności",
   },
   footer: {
     copyright: "made slow",

@@ -25,7 +25,7 @@ export default async function KreatorPage() {
       <Header locale={locale} nav={t.nav} />
 
       <main data-page="kreator" className="min-h-[100svh] bg-white">
-        <section className="mx-auto max-w-7xl px-5 pt-28 pb-11 md:px-10 md:pt-32 md:pb-[4.75rem]">
+        <section className="mx-auto max-w-7xl px-5 pt-28 pb-11 md:px-10 lg:px-16 md:pt-32 md:pb-[4.75rem]">
           <p className="section-label font-mulish !font-extralight">{t.nav.creator}</p>
           <h1 className="font-display mt-4 text-3xl font-bold text-dark md:text-5xl">
             {t.creatorPage.title}
@@ -55,7 +55,7 @@ export default async function KreatorPage() {
       </main>
 
       <footer className="bg-[#F3F1E9] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1.5 px-5 md:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1.5 px-5 md:px-10 lg:px-16">
           <Link href="/" className="flex shrink-0 items-center">
             <Image
               src="/logo-footer.png"
