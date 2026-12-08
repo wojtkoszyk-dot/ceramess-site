@@ -32,7 +32,6 @@ export const en: Dictionary = {
     title: "Two friends, business partners.",
     greeting: "Hi!",
     body: "Cera_mess is Ania and Patrycja, two individuals who simply love to create and share it with others. Our brand is about minimalism, simplicity, and above all passion.",
-    link: "What we do →",
   },
   offer: {
     label: "Offer",
@@ -46,7 +45,7 @@ export const en: Dictionary = {
       { label: "wall" },
       {
         label: "picture",
-        image: "/offer-uses/obraz-sciana.jpg",
+        image: "/offer-uses/obraz-wnetrze.jpg",
         imageAlt: "A framed Ceramess tile on the wall",
       },
       { label: "art" },
@@ -121,8 +120,10 @@ export const en: Dictionary = {
     down: "Vertical",
     color: "Choose the glaze",
     design: "Design",
-    hint: "Drag a tile to move it or replace one. Click a tile in the grid to rotate it.",
+    hint: "Drag a tile with the cursor to move or replace it. Clicking Your tiles lets you rotate them by 90° or use the shuffle option.",
     yours: "Your tiles",
+    shuffle: "Shuffle",
+    undo: "Undo",
     save: "Save project",
     clear: "Clear",
     pdfSize: "Tile size",

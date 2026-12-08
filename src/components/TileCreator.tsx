@@ -23,6 +23,14 @@ type DragState = {
 
 type TileSize = 5 | 10;
 
+type Step = {
+  cells: Cell[];
+  cols: number;
+  rows: number;
+  tileSize: TileSize;
+  glazeId: number;
+};
+
 type TileCreatorProps = {
   sizeLabel: string;
   sizeSmall: string;
@@ -34,6 +42,8 @@ type TileCreatorProps = {
   design: string;
   hint: string;
   yours: string;
+  shuffle: string;
+  undo: string;
   save: string;
   clear: string;
   pdfSize: string;
@@ -44,7 +54,8 @@ type TileCreatorProps = {
 };
 
 const TILES = [1, 2, 3, 4, 5, 6, 7, 8];
-const GLAZES = ["/kreator/szkliwo-1.jpg", "/kreator/szkliwo-2.jpg", "/kreator/szkliwo-3.jpg", "", "", ""];
+const BLANK_TILE = 8;
+const GLAZES = ["/kreator/szkliwo-1.jpg", "/kreator/szkliwo-2.jpg", "/kreator/szkliwo-3.jpg", "/kreator/szkliwo-4.jpg", "/kreator/szkliwo-5.jpg", "/kreator/szkliwo-6.jpg"];
 const MIN_COUNT = 1;
 const MAX_COUNT = 16;
 const CREAM = [240, 238, 226] as const;
@@ -61,6 +72,22 @@ function fill(cols: number, rows: number): Cell[] {
     id: (index % TILES.length) + 1,
     turn: 0 as Turn,
   }));
+}
+
+function sameCells(a: Cell[], b: Cell[]) {
+  if (a.length !== b.length) return false;
+  return a.every((cell, index) => cell.id === b[index].id && cell.turn === b[index].turn);
+}
+
+function shuffled(cells: Cell[]) {
+  const next = cells.map((cell) => ({ ...cell }));
+  for (let index = next.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    const held = next[index];
+    next[index] = next[swap];
+    next[swap] = held;
+  }
+  return next;
 }
 
 function resize(prev: Cell[], prevCols: number, cols: number, rows: number): Cell[] {
@@ -311,6 +338,8 @@ export function TileCreator({
   design,
   hint,
   yours,
+  shuffle,
+  undo: undoLabel,
   save,
   clear,
   pdfSize,
@@ -326,12 +355,19 @@ export function TileCreator({
   const [rows, setRows] = useState(3);
   const [cells, setCells] = useState<Cell[]>(() => fill(5, 3));
   const [glazeId, setGlazeId] = useState(1);
+  const [canUndo, setCanUndo] = useState(false);
   const [saving, setSaving] = useState(false);
   const [colored, setColored] = useState<string[]>([]);
   const [ghost, setGhost] = useState<{ id: number; turn: Turn; x: number; y: number } | null>(null);
   const [over, setOver] = useState<number | null>(null);
   const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
   const shapeRef = useRef({ cols: 5, rows: 3 });
+  const cellsRef = useRef(cells);
+  const tileSizeRef = useRef(tileSize);
+  const glazeRef = useRef(glazeId);
+  const pastRef = useRef<Step[]>([]);
+  const pushPastRef = useRef<() => void>(() => {});
+  const applyRef = useRef<(updater: (current: Cell[]) => Cell[]) => void>(() => {});
   const originalsRef = useRef<ImageData[] | null>(null);
   const dragRef = useRef<DragState | null>(null);
   const jobRef = useRef(0);
@@ -344,10 +380,13 @@ export function TileCreator({
     const prevRows = shapeRef.current.rows;
     if (nextCols === prevCols && nextRows === prevRows) return;
 
+    pushPastRef.current();
     shapeRef.current = { cols: nextCols, rows: nextRows };
+    const next = resize(cellsRef.current, prevCols, nextCols, nextRows);
+    cellsRef.current = next;
     setCols(nextCols);
     setRows(nextRows);
-    setCells((current) => resize(current, prevCols, nextCols, nextRows));
+    setCells(next);
   }, [colsText, rowsText]);
 
   useEffect(() => {
@@ -371,6 +410,75 @@ export function TileCreator({
       cancel = true;
     };
   }, [glazeId]);
+
+  cellsRef.current = cells;
+  tileSizeRef.current = tileSize;
+  glazeRef.current = glazeId;
+
+  function snapshot(): Step {
+    return {
+      cells: cellsRef.current.map((cell) => ({ ...cell })),
+      cols: shapeRef.current.cols,
+      rows: shapeRef.current.rows,
+      tileSize: tileSizeRef.current,
+      glazeId: glazeRef.current,
+    };
+  }
+
+  function pushPast() {
+    pastRef.current.push(snapshot());
+    if (pastRef.current.length > 40) pastRef.current.shift();
+    setCanUndo(true);
+  }
+
+  function restore(step: Step) {
+    cellsRef.current = step.cells.map((cell) => ({ ...cell }));
+    shapeRef.current = { cols: step.cols, rows: step.rows };
+    tileSizeRef.current = step.tileSize;
+    glazeRef.current = step.glazeId;
+    setCells(cellsRef.current);
+    setCols(step.cols);
+    setRows(step.rows);
+    setColsText(String(step.cols));
+    setRowsText(String(step.rows));
+    setTileSize(step.tileSize);
+    setGlazeId(step.glazeId);
+  }
+
+  function commitCells(next: Cell[]) {
+    if (sameCells(cellsRef.current, next)) return;
+    pushPast();
+    cellsRef.current = next;
+    setCells(next);
+  }
+
+  function undo() {
+    const step = pastRef.current.pop();
+    setCanUndo(pastRef.current.length > 0);
+    if (!step) return;
+    restore(step);
+  }
+
+  function shuffleGrid() {
+    commitCells(shuffled(cellsRef.current));
+  }
+
+  function chooseGlaze(id: number) {
+    if (id === glazeRef.current) return;
+    pushPast();
+    glazeRef.current = id;
+    setGlazeId(id);
+  }
+
+  function chooseTileSize(value: TileSize) {
+    if (value === tileSizeRef.current) return;
+    pushPast();
+    tileSizeRef.current = value;
+    setTileSize(value);
+  }
+
+  pushPastRef.current = pushPast;
+  applyRef.current = (updater) => commitCells(updater(cellsRef.current));
 
   function projectSrc(id: number) {
     if (colored.length < TILES.length) return `/offer-geometry/tile-${id}.png`;
@@ -489,14 +597,11 @@ export function TileCreator({
   }
 
   function resetProject() {
-    shapeRef.current = { cols: 5, rows: 3 };
-    setTileSize(5);
-    setColsText("5");
-    setRowsText("3");
-    setCols(5);
-    setRows(3);
-    setCells(fill(5, 3));
-    setGlazeId(1);
+    const next = cellsRef.current.map(() => ({ id: BLANK_TILE, turn: 0 as Turn }));
+    if (sameCells(cellsRef.current, next)) return;
+    pushPast();
+    cellsRef.current = next;
+    setCells(next);
     setGhost(null);
     setOver(null);
     setDraggingIndex(null);
@@ -525,7 +630,7 @@ export function TileCreator({
       const moved = drag.moved || Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 6;
 
       if (moved && index != null) {
-        setCells((current) => {
+        applyRef.current((current) => {
           if (index < 0 || index >= current.length) return current;
           const next = current.slice();
           if (drag.source.kind === "grid") {
@@ -540,7 +645,7 @@ export function TileCreator({
         });
       } else if (!moved && drag.source.kind === "grid") {
         const sourceIndex = drag.source.index;
-        setCells((current) =>
+        applyRef.current((current) =>
           current.map((cell, cellIndex) =>
             cellIndex === sourceIndex
               ? { ...cell, turn: ((cell.turn + 90) % 360) as Turn }
@@ -590,7 +695,7 @@ export function TileCreator({
             key={value}
             type="button"
             aria-pressed={tileSize === value}
-            onClick={() => setTileSize(value)}
+            onClick={() => chooseTileSize(value)}
             className={
               tileSize === value
                 ? "btn-accent cursor-pointer border-0"
@@ -632,7 +737,7 @@ export function TileCreator({
                 type="button"
                 aria-pressed={selected}
                 aria-label={`${color} ${id}`}
-                onClick={() => setGlazeId(id)}
+                onClick={() => chooseGlaze(id)}
                 className={`size-8 cursor-pointer overflow-hidden border-0 bg-[#F3F1E9] p-0 sm:size-9 ${
                   selected ? "ring-2 ring-accent ring-offset-2 ring-offset-white" : ""
                 }`}
@@ -645,7 +750,7 @@ export function TileCreator({
       </div>
 
       <div className="mt-14">
-        <p className="font-mulish text-sm font-light text-stone">{design}</p>
+        <p className="font-mulish text-sm font-bold text-stone">{design}</p>
         <p className="font-mulish mt-4 max-w-xl text-sm font-light leading-relaxed text-stone">{hint}</p>
       </div>
 
@@ -699,6 +804,89 @@ export function TileCreator({
         ))}
       </div>
 
+      <div className="mt-4 flex w-full flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          onClick={shuffleGrid}
+          className="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-stone/25 bg-transparent px-3 font-mulish text-[0.7rem] font-light text-stone transition-colors hover:border-dark hover:text-dark"
+        >
+          {shuffle}
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden
+            className="shrink-0"
+          >
+            <path
+              d="M3.3 6.7c1.1-2.6 5.2-3.2 7.7-.9"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="square"
+            />
+            <path
+              d="M9.2 4.1 11.3 5.7 9.4 7.3"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+            <path
+              d="M12.7 9.3c-1.1 2.6-5.2 3.2-7.7.9"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="square"
+            />
+            <path
+              d="M6.8 11.9 4.7 10.3 6.6 8.7"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={undo}
+          disabled={!canUndo}
+          className="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-stone/25 bg-transparent px-3 font-mulish text-[0.7rem] font-light text-stone transition-colors hover:border-dark hover:text-dark disabled:cursor-default disabled:border-stone/15 disabled:text-stone/35 disabled:hover:border-stone/15 disabled:hover:text-stone/35"
+        >
+          {undoLabel}
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden
+            className="shrink-0"
+          >
+            <path
+              d="M6.15 6.35 4.15 8.35 6.15 10.35"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+            <path
+              d="M4.45 8.35h6.05a2.7 2.7 0 1 0 0-5.4H8.1"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={resetProject}
+          className="ml-auto inline-flex h-8 cursor-pointer items-center justify-center rounded-sm border border-stone/25 bg-transparent px-3 font-mulish text-[0.7rem] font-light text-stone transition-colors hover:border-dark hover:text-dark"
+        >
+          {clear}
+        </button>
+      </div>
+
       <div className="mt-10 flex flex-wrap items-center gap-2.5">
         <button
           type="button"
@@ -707,13 +895,6 @@ export function TileCreator({
           disabled={saving}
         >
           {save}
-        </button>
-        <button
-          type="button"
-          className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-stone/35 bg-white/50 px-6 font-display text-xs font-medium text-dark backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
-          onClick={resetProject}
-        >
-          {clear}
         </button>
       </div>
 

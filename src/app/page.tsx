@@ -103,12 +103,6 @@ export default async function Home() {
               <br />
               {t.about.body}
             </p>
-            <a
-              href="#tworzymy"
-              className="font-display mt-5 inline-flex items-center gap-1.5 text-xs text-accent transition-colors hover:text-[#3f5f9e]"
-            >
-              {t.about.link}
-            </a>
           </div>
         </section>
 
@@ -203,7 +197,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-stone/15 bg-[#F3F1E9] py-8">
+      <footer className="bg-[#F3F1E9] py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1.5 px-5 md:px-10">
           <Link href="/" className="flex shrink-0 items-center">
             <Image

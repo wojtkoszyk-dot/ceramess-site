@@ -41,6 +41,8 @@ export default async function KreatorPage() {
             design={t.creatorPage.design}
             hint={t.creatorPage.hint}
             yours={t.creatorPage.yours}
+            shuffle={t.creatorPage.shuffle}
+            undo={t.creatorPage.undo}
             save={t.creatorPage.save}
             clear={t.creatorPage.clear}
             pdfSize={t.creatorPage.pdfSize}
@@ -52,7 +54,7 @@ export default async function KreatorPage() {
         </section>
       </main>
 
-      <footer className="border-t border-stone/15 bg-[#F3F1E9] py-8">
+      <footer className="bg-[#F3F1E9] py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1.5 px-5 md:px-10">
           <Link href="/" className="flex shrink-0 items-center">
             <Image

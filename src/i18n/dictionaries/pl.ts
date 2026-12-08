@@ -32,7 +32,6 @@ export const pl: Dictionary = {
     title: "Dwie przyjaciółki, partnerki w biznesie.",
     greeting: "Cześć!",
     body: "Cera_mess to Ania i Patrycja, dwie indywidualistki, które po prostu kochają tworzyć i dzielić się tym z innymi. Nasza marka to minimalizm, prostota i przede wszystkim pasja.",
-    link: "Co lecimy →",
   },
   offer: {
     label: "Oferta",
@@ -46,7 +45,7 @@ export const pl: Dictionary = {
       { label: "ściana" },
       {
         label: "obraz",
-        image: "/offer-uses/obraz-sciana.jpg",
+        image: "/offer-uses/obraz-wnetrze.jpg",
         imageAlt: "Oprawiony kafel Ceramess na ścianie",
       },
       { label: "sztuka" },
@@ -121,8 +120,10 @@ export const pl: Dictionary = {
     down: "pion",
     color: "Wybierz szkliwo",
     design: "Projektowanie",
-    hint: "Przeciągnij kafel kursorem, żeby go przestawić albo podmienić. Kliknij kafel w siatce, żeby go obrócić.",
+    hint: "Przeciągnij kafel kursorem, aby go przestawić lub podmienić. Klikając na Twoje kafle możesz je obracać o 90° lub użyć opcji pomieszaj.",
     yours: "Twoje kafle",
+    shuffle: "Pomieszaj",
+    undo: "Cofnij",
     save: "Zapisz projekt",
     clear: "Wyczyść",
     pdfSize: "Wielkość kafla",

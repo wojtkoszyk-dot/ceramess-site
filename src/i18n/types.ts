@@ -35,7 +35,6 @@ export type Dictionary = {
     title: string;
     greeting: string;
     body: string;
-    link: string;
   };
   offer: {
     label: string;
@@ -69,7 +68,7 @@ export type Dictionary = {
       num: string;
       keyword: string;
       desc: string;
-    }    >;
+    }>;
   };
   contact: {
     label: string;
@@ -92,6 +91,8 @@ export type Dictionary = {
     design: string;
     hint: string;
     yours: string;
+    shuffle: string;
+    undo: string;
     save: string;
     clear: string;
     pdfSize: string;
