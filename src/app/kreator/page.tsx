@@ -60,6 +60,7 @@ export default async function KreatorPage() {
               alt="Ceramess"
               width={179}
               height={25}
+              unoptimized
               className="h-3.5 w-auto md:h-[1.05rem]"
             />
           </Link>

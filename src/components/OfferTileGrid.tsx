@@ -1,7 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef, useState, type TransitionEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type TransitionEvent,
+} from "react";
 
 type OfferTileGridProps = {
   imageAlt: string;
@@ -17,6 +24,8 @@ type OfferTileGridProps = {
   shape?: "portrait" | "square";
   /** Click-to-expand. Off for a static geometry grid. */
   expandable?: boolean;
+  /** Click rotates a tile by 90 degrees. */
+  rotatable?: boolean;
   /** Gap classes. Defaults keep the manufactory spacing. */
   gapClassName?: string;
 };
@@ -62,6 +71,43 @@ function expandBlock(i: number, trackCols: number) {
   return { covered, originX };
 }
 
+type QuarterTurn = 0 | 90 | 180 | 270;
+
+type PlacedTile = {
+  src: string;
+  alt: string;
+  turn: QuarterTurn;
+};
+
+type OfferDrag = {
+  pointerId: number;
+  index: number;
+  src: string;
+  turn: QuarterTurn;
+  x: number;
+  y: number;
+  moved: boolean;
+};
+
+function placeTiles(
+  sources: OfferTileGridProps["tileSources"]
+): PlacedTile[] {
+  return (sources ?? []).map((tile) => ({
+    src: tile.src ?? CREAM,
+    alt: tile.alt ?? "",
+    turn: tile.turn ?? 0,
+  }));
+}
+
+function tileAtPoint(x: number, y: number) {
+  for (const element of document.elementsFromPoint(x, y)) {
+    if (!(element instanceof Element)) continue;
+    const cell = element.closest<HTMLElement>("[data-offer-tile]");
+    if (cell?.dataset.offerTile) return Number(cell.dataset.offerTile);
+  }
+  return null;
+}
+
 function trackIndex(copy: number, i: number, cols: number, trackCols: number) {
   const { col, row } = cellPos(i, cols);
   return row * trackCols + copy * cols + col;
@@ -77,6 +123,7 @@ export function OfferTileGrid({
   tileSources,
   shape = "portrait",
   expandable = true,
+  rotatable = false,
   gapClassName = "gap-1.5 [--offer-gap:0.375rem] md:gap-2 md:[--offer-gap:0.5rem]",
 }: OfferTileGridProps) {
   const shown = visibleCols ?? cols;
@@ -87,9 +134,14 @@ export function OfferTileGrid({
   const useCustom = Boolean(tileSources?.length);
 
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const [placed, setPlaced] = useState<PlacedTile[]>(() => placeTiles(tileSources));
+  const [ghost, setGhost] = useState<{ src: string; turn: QuarterTurn; x: number; y: number } | null>(null);
+  const [over, setOver] = useState<number | null>(null);
+  const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
   const [offset, setOffset] = useState(isCarousel ? cols : 0);
   const [animate, setAnimate] = useState(true);
   const jumping = useRef(false);
+  const dragRef = useRef<OfferDrag | null>(null);
 
   const active =
     expandedIndex === null ? null : expandBlock(expandedIndex, trackCols);
@@ -128,10 +180,84 @@ export function OfferTileGrid({
     });
   };
 
+  useEffect(() => {
+    if (!rotatable) return;
+
+    function finish(event: PointerEvent) {
+      const drag = dragRef.current;
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      dragRef.current = null;
+      const index = tileAtPoint(event.clientX, event.clientY);
+      const moved = drag.moved || Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 6;
+
+      if (moved && index != null && index !== drag.index) {
+        setPlaced((current) => {
+          if (index < 0 || index >= current.length) return current;
+          const next = current.slice();
+          const held = next[drag.index];
+          next[drag.index] = next[index];
+          next[index] = held;
+          return next;
+        });
+      } else if (!moved) {
+        setPlaced((current) =>
+          current.map((tile, tileIndex) =>
+            tileIndex === drag.index
+              ? { ...tile, turn: ((tile.turn + 90) % 360) as QuarterTurn }
+              : tile
+          )
+        );
+      }
+
+      setGhost(null);
+      setOver(null);
+      setDraggingIndex(null);
+    }
+
+    function move(event: PointerEvent) {
+      const drag = dragRef.current;
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 6) {
+        drag.moved = true;
+        setDraggingIndex(drag.index);
+      }
+      if (!drag.moved) return;
+      setGhost({ src: drag.src, turn: drag.turn, x: event.clientX, y: event.clientY });
+      setOver(tileAtPoint(event.clientX, event.clientY));
+    }
+
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+    };
+  }, [rotatable]);
+
+  function beginDrag(event: ReactPointerEvent<HTMLButtonElement>, index: number) {
+    if (event.button !== 0) return;
+    const tile = placed[index];
+    if (!tile) return;
+    event.preventDefault();
+    dragRef.current = {
+      pointerId: event.pointerId,
+      index,
+      src: tile.src,
+      turn: tile.turn,
+      x: event.clientX,
+      y: event.clientY,
+      moved: false,
+    };
+  }
+
   const tiles = Array.from({ length: copies }, (_, copy) =>
     Array.from({ length: total }, (_, i) => {
       const ti = trackIndex(copy, i, cols, trackCols);
-      const custom = useCustom ? tileSources![i] : undefined;
+      const placedTile = rotatable ? placed[i] : undefined;
+      const custom = placedTile ?? (useCustom ? tileSources![i] : undefined);
+      const turn = placedTile?.turn ?? 0;
       const special = useCustom ? undefined : SPECIAL[i];
       const isExpanded = expandable && expandedIndex === ti;
       const isCovered =
@@ -165,17 +291,23 @@ export function OfferTileGrid({
         </>
       ) : (
         <Image
+          key={rotatable ? custom?.src : undefined}
           src={custom?.src ?? CREAM}
-          alt={custom?.alt ?? ""}
+          alt={rotatable ? "" : (custom?.alt ?? "")}
+          draggable={false}
           fill
           sizes={
             shape === "square"
               ? "(max-width: 768px) 25vw, 12vw"
               : "(max-width: 768px) 33vw, 16vw"
           }
-          className="object-cover"
+          className={`object-cover${rotatable ? " transition-transform duration-200 ease-out" : ""}`}
           style={
-            custom?.turn ? { transform: `rotate(${custom.turn}deg)` } : undefined
+            rotatable
+              ? { transform: `rotate(${turn}deg)` }
+              : custom?.turn
+                ? { transform: `rotate(${custom.turn}deg)` }
+                : undefined
           }
         />
       );
@@ -211,8 +343,20 @@ export function OfferTileGrid({
             >
               {image}
             </button>
+          ) : rotatable ? (
+            <button
+              type="button"
+              data-offer-tile={i}
+              onPointerDown={(event) => beginDrag(event, i)}
+              aria-label={label ?? imageAlt}
+              className={`absolute inset-0 cursor-grab touch-none overflow-hidden border-0 bg-[#F3F1E9] p-0 shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-accent active:cursor-grabbing ${
+                draggingIndex === i ? "opacity-40" : ""
+              } ${over === i && draggingIndex !== i ? "ring-2 ring-accent ring-inset" : ""}`}
+            >
+              {image}
+            </button>
           ) : (
-            <div className="absolute inset-0 overflow-hidden">{image}</div>
+            <div className="absolute inset-0 overflow-hidden bg-[#F3F1E9] shadow-sm">{image}</div>
           )}
         </div>
       );
@@ -242,7 +386,28 @@ export function OfferTileGrid({
     </div>
   );
 
-  if (!isCarousel) return grid;
+  const lifted = ghost ? (
+    <img
+      src={ghost.src}
+      alt=""
+      draggable={false}
+      className="pointer-events-none fixed z-50 aspect-square w-20 object-cover shadow-lg"
+      style={{
+        left: ghost.x,
+        top: ghost.y,
+        transform: `translate(-50%, -50%) rotate(${ghost.turn}deg)`,
+      }}
+    />
+  ) : null;
+
+  if (!isCarousel) {
+    return (
+      <>
+        {grid}
+        {lifted}
+      </>
+    );
+  }
 
   return (
     <div className="relative">

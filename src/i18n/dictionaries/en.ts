@@ -36,16 +36,26 @@ export const en: Dictionary = {
   },
   offer: {
     label: "Offer",
-    title: "What we do",
-    body: "Tiles. From an idea to a finished form.\n\nWe make original tiles that bring together geometry, design and art. They can become part of a wall, a detail in an interior, a larger installation or a picture of their own. We don't give them a single use. You decide what they become in your space.",
+    title: "What we do?",
+    body: "We make original tiles. From idea to finished form. Everything starts with a square. We don't give them a single use.",
+    bodyMobileHidden: "",
+    bodyAccent: "You decide,\nwhat they become in\nyour space.",
+    uses: [
+      { label: "wall" },
+      {
+        label: "picture",
+        image: "/offer-uses/obraz-sciana.jpg",
+        imageAlt: "A framed Ceramess tile on the wall",
+      },
+      { label: "art" },
+    ],
     imageAlt: "Ceramess geometric tiles",
     more: "more",
     less: "less",
-    geometryLabel:
-      "Our geometry\n\nEverything starts with a square. Four basic forms and their inversions.\nOpen the creator and decide. Endless possibilities.",
+    geometryLabel: "Our\ngeometry",
     geometryBody:
       "Your space. Your rules. Your design.",
-    creator: "Start your project",
+    creator: "Open the creator",
   },
   gallery: {
     label: "Tiles",

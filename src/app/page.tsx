@@ -64,8 +64,23 @@ export default async function Home() {
             </div>
 
             <div className="animate-fade-up-delay-2 mt-8 flex flex-wrap gap-2.5">
-              <Link href="/kreator" className="btn-accent">
+              <Link href="/kreator" className="btn-accent gap-2">
                 {t.hero.ctaTiles}
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden
+                  className="shrink-0"
+                >
+                  <path
+                    d="M2.25 9.75L9.75 2.25M9.75 2.25H4.75M9.75 2.25V7.25"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    strokeLinecap="square"
+                  />
+                </svg>
               </Link>
               <a
                 href="#kontakt"
@@ -103,6 +118,9 @@ export default async function Home() {
               label={t.offer.label}
               title={t.offer.title}
               body={t.offer.body}
+              bodyMobileHidden={t.offer.bodyMobileHidden}
+              bodyAccent={t.offer.bodyAccent}
+              uses={t.offer.uses}
               geometryLabel={t.offer.geometryLabel}
               geometryBody={t.offer.geometryBody}
             >
@@ -112,15 +130,31 @@ export default async function Home() {
                 cols={4}
                 shape="square"
                 expandable={false}
-                gapClassName="gap-[0.1875rem] [--offer-gap:0.1875rem] md:gap-1 md:[--offer-gap:0.25rem]"
-                tileSources={[5, 6, 7, 8, 1, 2, 3, 4].map((n) => ({
-                  src: `/offer-geometry/tile-${n}.png`,
+                rotatable
+                gapClassName="gap-2.5"
+                tileSources={[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
+                  src: `/offer-geometry/creator/tile-${n}.jpg`,
                   alt: `${t.offer.imageAlt} ${n}`,
                 }))}
               />
             </OfferMore>
-            <Link href="/kreator" className="btn-accent mt-12">
+            <Link href="/kreator" className="btn-accent mt-12 gap-2">
               {t.offer.creator}
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                aria-hidden
+                className="shrink-0"
+              >
+                <path
+                  d="M2.25 9.75L9.75 2.25M9.75 2.25H4.75M9.75 2.25V7.25"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                  strokeLinecap="square"
+                />
+              </svg>
             </Link>
           </div>
         </section>
@@ -153,7 +187,7 @@ export default async function Home() {
 
             <div className="mt-8 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
               <a href="mailto:hello@ceramess.pl" className="btn-accent min-w-[200px]">
-                hello@ceramess.pl
+                {t.nav.contact}
               </a>
               <a
                 href="https://instagram.com"
@@ -176,6 +210,7 @@ export default async function Home() {
               alt="Ceramess"
               width={179}
               height={25}
+              unoptimized
               className="h-3.5 w-auto md:h-[1.05rem]"
             />
           </Link>

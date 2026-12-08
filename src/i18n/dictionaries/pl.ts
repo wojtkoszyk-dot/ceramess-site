@@ -37,15 +37,25 @@ export const pl: Dictionary = {
   offer: {
     label: "Oferta",
     title: "Co lecimy?",
-    body: "Kafle. Od pomysłu do gotowej formy.\n\nTworzymy autorskie kafle, które łączą geometrię, design i sztukę. Mogą stać się fragmentem ściany, detalem wnętrza, większą instalacją lub samodzielnym obrazem. Nie narzucamy im jednego zastosowania. To Ty decydujesz, czym staną się w Twojej przestrzeni.",
+    body: "Tworzymy autorskie kafle. Od pomysłu do gotowej formy. Wszystko zaczyna się od kwadratu. Nie narzucamy im jednego zastosowania.",
+    bodyMobileHidden: "",
+    bodyAccent: "To Ty decydujesz,\nczym staną się w\nTwojej przestrzeni.",
+    uses: [
+      { label: "ściana" },
+      {
+        label: "obraz",
+        image: "/offer-uses/obraz-sciana.jpg",
+        imageAlt: "Oprawiony kafel Ceramess na ścianie",
+      },
+      { label: "sztuka" },
+    ],
     imageAlt: "Geometryczne kafle Ceramess",
     more: "więcej",
     less: "mniej",
-    geometryLabel:
-      "Nasza geometria\n\nWszystko zaczyna się od kwadratu. Cztery podstawowe formy i ich inwersje.\nOtwórz kreator i decyduj. Nieskończone możliwości.",
+    geometryLabel: "Nasza\ngeometria",
     geometryBody:
       "Twoja przestrzeń. Twoje zasady. Twój design.",
-    creator: "Rozpocznij swój projekt",
+    creator: "Otwórz kreator",
   },
   gallery: {
     label: "Kafle",

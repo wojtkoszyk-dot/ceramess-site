@@ -1,3 +1,9 @@
+export type OfferUse = {
+  label: string;
+  image?: string;
+  imageAlt?: string;
+};
+
 export type Dictionary = {
   meta: {
     title: string;
@@ -35,6 +41,9 @@ export type Dictionary = {
     label: string;
     title: string;
     body: string;
+    bodyMobileHidden: string;
+    bodyAccent: string;
+    uses: OfferUse[];
     imageAlt: string;
     more: string;
     less: string;
