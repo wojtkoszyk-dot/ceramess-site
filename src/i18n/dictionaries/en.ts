@@ -40,6 +40,8 @@ export const en: Dictionary = {
     body: "We make original tiles. From idea to finished form. Everything starts with a square. We don't give them a single use.",
     bodyMobileHidden: "",
     bodyAccent: "You decide,\nwhat they become in\nyour space.",
+    formsNote:
+      "Below are our four basic forms and their inversions. Open the creator and decide.",
     uses: [
       { label: "wall" },
       {

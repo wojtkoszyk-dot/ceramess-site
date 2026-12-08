@@ -43,6 +43,7 @@ export type Dictionary = {
     body: string;
     bodyMobileHidden: string;
     bodyAccent: string;
+    formsNote: string;
     uses: OfferUse[];
     imageAlt: string;
     more: string;

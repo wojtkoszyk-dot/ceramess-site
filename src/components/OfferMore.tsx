@@ -30,6 +30,7 @@ type OfferMoreProps = {
   body: string;
   bodyMobileHidden?: string;
   bodyAccent?: string;
+  formsNote?: string;
   uses?: OfferUse[];
   geometryLabel: string;
   geometryBody: string;
@@ -43,6 +44,7 @@ export function OfferMore({
   body,
   bodyMobileHidden,
   bodyAccent,
+  formsNote,
   uses,
   geometryLabel,
   geometryBody,
@@ -68,6 +70,9 @@ export function OfferMore({
         >
           {bodyAccent}
         </p>
+      ) : null}
+      {formsNote ? (
+        <p className="font-mulish mt-4 max-w-2xl text-sm font-light text-stone">{formsNote}</p>
       ) : null}
       {geometryTitle ? (
         <p className="mt-8 hidden font-display whitespace-pre-line text-[1.6rem] font-bold leading-[1.08] text-dark md:mt-10 md:block md:text-[2.3rem]">

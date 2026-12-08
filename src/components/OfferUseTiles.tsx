@@ -16,7 +16,7 @@ export function OfferUseTiles({ uses }: { uses: OfferUse[] }) {
           return (
             <li
               key={use.label}
-              className="flex aspect-square items-center justify-center rounded-sm bg-dark px-1.5 text-center font-display text-[0.7rem] font-medium leading-tight text-cream sm:text-sm"
+              className="flex aspect-square items-center justify-center rounded-sm bg-[#F3F1E9] px-1.5 text-center font-display text-[0.7rem] font-extralight leading-tight text-dark shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)] sm:text-sm"
             >
               {use.label}
             </li>
@@ -26,17 +26,17 @@ export function OfferUseTiles({ uses }: { uses: OfferUse[] }) {
         const flipped = open === use.label;
 
         return (
-          <li key={use.label} className="aspect-square [perspective:800px]">
+          <li key={use.label} className="relative aspect-square [perspective:800px]">
             <button
               type="button"
               aria-pressed={flipped}
               onClick={() => setOpen(flipped ? null : use.label)}
-              className={`relative h-full w-full cursor-pointer border-0 bg-transparent p-0 [transform-style:preserve-3d] transition-transform duration-700 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`absolute inset-0 cursor-pointer border-0 bg-transparent p-0 [transform-style:preserve-3d] transition-transform duration-700 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 flipped ? "[transform:rotateY(180deg)]" : ""
               }`}
             >
               <span
-                className={`${face} flex items-center justify-center bg-dark px-1.5 text-center font-display text-[0.7rem] font-medium leading-tight text-cream sm:text-sm`}
+                className={`${face} flex items-center justify-center bg-[#F3F1E9] px-1.5 text-center font-display text-[0.7rem] font-extralight leading-tight text-dark shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)] sm:text-sm`}
               >
                 {use.label}
               </span>

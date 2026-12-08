@@ -120,6 +120,7 @@ export default async function Home() {
               body={t.offer.body}
               bodyMobileHidden={t.offer.bodyMobileHidden}
               bodyAccent={t.offer.bodyAccent}
+              formsNote={t.offer.formsNote}
               uses={t.offer.uses}
               geometryLabel={t.offer.geometryLabel}
               geometryBody={t.offer.geometryBody}

@@ -40,6 +40,8 @@ export const pl: Dictionary = {
     body: "Tworzymy autorskie kafle. Od pomysłu do gotowej formy. Wszystko zaczyna się od kwadratu. Nie narzucamy im jednego zastosowania.",
     bodyMobileHidden: "",
     bodyAccent: "To Ty decydujesz,\nczym staną się w\nTwojej przestrzeni.",
+    formsNote:
+      "Poniżej nasze cztery podstawowe formy i ich inwersje. Otwórz kreator i decyduj.",
     uses: [
       { label: "ściana" },
       {
