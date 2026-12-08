@@ -75,6 +75,7 @@ export type Dictionary = {
     body: string;
     emphasis: string;
     newsletter: string;
+    newsletterMobile: string;
     newsletterBody: string;
     newsletterJoin: string;
     newsletterEmail: string;

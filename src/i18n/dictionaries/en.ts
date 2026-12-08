@@ -111,9 +111,10 @@ export const en: Dictionary = {
   contact: {
     label: "Contact",
     title: "Got an\nidea?",
-    body: "If your choice is more than tiles, write to us",
+    body: "If your choice is more than tiles, write to us.",
     emphasis: "more than tiles",
     newsletter: "Join our newsletter!",
+    newsletterMobile: "Join the newsletter!",
     newsletterBody:
       "Every week we share a new inspiration. Join the newsletter and discover a design that will steal your heart.",
     newsletterJoin: "Join",

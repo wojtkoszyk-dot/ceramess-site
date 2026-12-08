@@ -54,10 +54,10 @@ export default async function Home() {
       <Header locale={locale} nav={t.nav} />
 
       <main data-page="home" className="overflow-x-hidden">
-        <section id="hero" className="relative min-h-[calc(100svh-3rem)] md:min-h-[100svh]">
+        <section id="hero" className="relative min-h-[100svh]">
           <HeroExperience imageAlt={t.hero.imageAlt} />
 
-          <div className="relative z-10 mx-auto flex min-h-[calc(100svh-3rem)] max-w-7xl flex-col justify-end px-5 pb-8 pt-20 md:min-h-[100svh] md:px-10 md:pb-14 lg:px-16">
+          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-10 pt-20 md:px-10 md:pb-14 lg:px-16">
             <div className="max-w-2xl">
               <p className="section-label font-mulish animate-fade-up mb-4 !font-extralight">
                 {t.hero.label}
@@ -252,9 +252,10 @@ export default async function Home() {
                 </div>
               </div>
 
-              <div className="mt-12 md:mt-0">
+              <div className="mt-16 md:mt-0">
                 <h3 className="font-display text-left text-base !font-semibold text-white md:text-2xl">
-                  {t.contact.newsletter}
+                  <span className="md:hidden">{t.contact.newsletterMobile}</span>
+                  <span className="hidden md:inline">{t.contact.newsletter}</span>
                 </h3>
                 <p className="font-mulish mt-3 text-left text-sm font-light text-[#F3F1E9]/70">
                   {t.contact.newsletterBody}

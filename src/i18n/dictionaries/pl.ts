@@ -111,9 +111,10 @@ export const pl: Dictionary = {
   contact: {
     label: "Kontakt",
     title: "Masz\npomysł?",
-    body: "Jeśli Twój wybór to więcej niż kafle, napisz do nas",
+    body: "Jeśli Twój wybór to więcej niż kafle, napisz do nas.",
     emphasis: "więcej niż kafle",
     newsletter: "Dołącz do naszego newslettera!",
+    newsletterMobile: "Dołącz do newslettera!",
     newsletterBody:
       "Co tydzień dzielimy się nową inspiracją. Zapisz się do newslettera i odkryj projekt, który skradnie Twoje serce.",
     newsletterJoin: "Dołącz",
