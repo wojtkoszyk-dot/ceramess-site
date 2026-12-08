@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
 type Turn = 0 | 90 | 180 | 270;
 
@@ -109,6 +109,37 @@ function parseCount(value: string) {
   const count = Number(value);
   if (count < MIN_COUNT || count > MAX_COUNT) return null;
   return count;
+}
+
+const PROJECT_KEY = "ceramess-projekt";
+
+function isTurn(value: unknown): value is Turn {
+  return value === 0 || value === 90 || value === 180 || value === 270;
+}
+
+function readProject(): Step | null {
+  try {
+    const raw = window.localStorage.getItem(PROJECT_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw) as Partial<Step>;
+    if (data.tileSize !== 5 && data.tileSize !== 10) return null;
+    if (!Number.isInteger(data.cols) || data.cols! < MIN_COUNT || data.cols! > MAX_COUNT) return null;
+    if (!Number.isInteger(data.rows) || data.rows! < MIN_COUNT || data.rows! > MAX_COUNT) return null;
+    if (!Number.isInteger(data.glazeId) || data.glazeId! < 1 || data.glazeId! > GLAZES.length) return null;
+    if (!Array.isArray(data.cells) || data.cells.length !== data.cols! * data.rows!) return null;
+
+    const cells: Cell[] = [];
+    for (const cell of data.cells) {
+      if (!cell || typeof cell !== "object") return null;
+      const { id, turn } = cell as Cell;
+      if (!Number.isInteger(id) || id < 1 || id > TILES.length || !isTurn(turn)) return null;
+      cells.push({ id, turn });
+    }
+
+    return { cells, cols: data.cols!, rows: data.rows!, tileSize: data.tileSize, glazeId: data.glazeId! };
+  } catch {
+    return null;
+  }
 }
 
 function CountField({
@@ -348,6 +379,7 @@ export function TileCreator({
   pdfAcross,
   imageAlt,
 }: TileCreatorProps) {
+  const [ready, setReady] = useState(false);
   const [tileSize, setTileSize] = useState<TileSize>(5);
   const [colsText, setColsText] = useState("5");
   const [rowsText, setRowsText] = useState("3");
@@ -372,7 +404,38 @@ export function TileCreator({
   const dragRef = useRef<DragState | null>(null);
   const jobRef = useRef(0);
 
+  useLayoutEffect(() => {
+    const saved = readProject();
+    if (saved) {
+      cellsRef.current = saved.cells;
+      shapeRef.current = { cols: saved.cols, rows: saved.rows };
+      tileSizeRef.current = saved.tileSize;
+      glazeRef.current = saved.glazeId;
+      setCells(saved.cells);
+      setCols(saved.cols);
+      setRows(saved.rows);
+      setColsText(String(saved.cols));
+      setRowsText(String(saved.rows));
+      setTileSize(saved.tileSize);
+      setGlazeId(saved.glazeId);
+    }
+    setReady(true);
+  }, []);
+
   useEffect(() => {
+    if (!ready) return;
+    try {
+      localStorage.setItem(
+        PROJECT_KEY,
+        JSON.stringify({ cells, cols, rows, tileSize, glazeId }),
+      );
+    } catch {
+      // Storage can be unavailable in private mode.
+    }
+  }, [ready, cells, cols, rows, tileSize, glazeId]);
+
+  useEffect(() => {
+    if (!ready) return;
     const nextCols = parseCount(colsText);
     const nextRows = parseCount(rowsText);
     if (nextCols == null || nextRows == null) return;
@@ -387,7 +450,7 @@ export function TileCreator({
     setCols(nextCols);
     setRows(nextRows);
     setCells(next);
-  }, [colsText, rowsText]);
+  }, [ready, colsText, rowsText]);
 
   useEffect(() => {
     const src = GLAZES[glazeId - 1];
@@ -680,6 +743,8 @@ export function TileCreator({
       window.removeEventListener("pointercancel", finish);
     };
   }, []);
+
+  if (!ready) return null;
 
   return (
     <div className="mt-6 select-none">

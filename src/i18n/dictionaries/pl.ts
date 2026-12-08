@@ -42,13 +42,21 @@ export const pl: Dictionary = {
     formsNote:
       "Poniżej nasze cztery podstawowe formy i ich inwersje. Otwórz kreator i decyduj.",
     uses: [
-      { label: "ściana" },
+      {
+        label: "ściana",
+        image: "/offer-uses/sciana-kuchnia.jpg",
+        imageAlt: "Kuchnia z kafelkami Ceramess na ścianie",
+      },
       {
         label: "obraz",
-        image: "/offer-uses/obraz-wnetrze.jpg",
-        imageAlt: "Oprawiony kafel Ceramess na ścianie",
+        image: "/offer-uses/obraz-kompozycja.jpg",
+        imageAlt: "Kompozycja kafli Ceramess",
       },
-      { label: "sztuka" },
+      {
+        label: "sztuka",
+        image: "/offer-uses/sztuka-plytki.jpg",
+        imageAlt: "Cztery ręcznie zdobione kafle Ceramess",
+      },
     ],
     imageAlt: "Geometryczne kafle Ceramess",
     more: "więcej",

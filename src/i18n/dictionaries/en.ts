@@ -42,13 +42,21 @@ export const en: Dictionary = {
     formsNote:
       "Below are our four basic forms and their inversions. Open the creator and decide.",
     uses: [
-      { label: "wall" },
+      {
+        label: "wall",
+        image: "/offer-uses/sciana-kuchnia.jpg",
+        imageAlt: "A kitchen with Ceramess tiles on the wall",
+      },
       {
         label: "picture",
-        image: "/offer-uses/obraz-wnetrze.jpg",
-        imageAlt: "A framed Ceramess tile on the wall",
+        image: "/offer-uses/obraz-kompozycja.jpg",
+        imageAlt: "A composition of Ceramess tiles",
       },
-      { label: "art" },
+      {
+        label: "art",
+        image: "/offer-uses/sztuka-plytki.jpg",
+        imageAlt: "Four hand-decorated Ceramess tiles",
+      },
     ],
     imageAlt: "Ceramess geometric tiles",
     more: "more",
