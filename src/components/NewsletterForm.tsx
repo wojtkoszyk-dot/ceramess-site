@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { subscribeToNewsletter } from "@/app/subscribe";
 
 type NewsletterFormProps = {
   joinLabel: string;
@@ -31,18 +32,15 @@ export function NewsletterForm({
     setStatus("sending");
 
     try {
-      const response = await fetch("/api/dolacz", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, privacy }),
-      });
-      if (!response.ok) {
+      const result = await subscribeToNewsletter(email, privacy);
+      if (!result.ok) {
         setStatus("error");
         return;
       }
       form.reset();
       setStatus("success");
-    } catch {
+    } catch (error) {
+      console.error("Newsletter signup failed in the browser", error);
       setStatus("error");
     }
   }
