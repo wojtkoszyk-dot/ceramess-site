@@ -80,6 +80,8 @@ export type Dictionary = {
     newsletterJoin: string;
     newsletterEmail: string;
     newsletterPrivacy: string;
+    newsletterSuccess: string;
+    newsletterError: string;
   };
   footer: {
     copyright: string;

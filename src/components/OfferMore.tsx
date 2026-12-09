@@ -68,7 +68,7 @@ export function OfferMore({
         </p>
       ) : null}
       {formsNote ? (
-        <p className="font-mulish mt-8 max-w-2xl text-sm font-light text-stone md:mt-4">{formsNote}</p>
+        <p className="font-mulish mt-16 max-w-2xl text-sm font-light text-stone md:mt-4">{formsNote}</p>
       ) : null}
       <div className="mt-8 w-full md:w-1/3">{children}</div>
       {geometryBody ? (

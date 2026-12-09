@@ -194,7 +194,7 @@ export default async function Home() {
                   <ContactBody text={t.contact.body} emphasis={t.contact.emphasis} />
                 </p>
                 <div className="mt-8 flex flex-col gap-2.5 md:items-start">
-                  <a href="mailto:hello@ceramess.pl" className="btn-accent w-full gap-2 md:w-auto md:min-w-[200px]">
+                  <a href="mailto:kontakt@ceramess.com" className="btn-accent w-full gap-2 md:w-auto md:min-w-[200px]">
                     <svg
                       width="14"
                       height="14"
@@ -264,6 +264,8 @@ export default async function Home() {
                   joinLabel={t.contact.newsletterJoin}
                   placeholder={t.contact.newsletterEmail}
                   privacyLabel={t.contact.newsletterPrivacy}
+                  successLabel={t.contact.newsletterSuccess}
+                  errorLabel={t.contact.newsletterError}
                 />
               </div>
             </div>

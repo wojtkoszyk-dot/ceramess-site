@@ -1,14 +1,54 @@
 "use client";
 
+import { useState } from "react";
+
 type NewsletterFormProps = {
   joinLabel: string;
   placeholder: string;
   privacyLabel: string;
+  successLabel: string;
+  errorLabel: string;
 };
 
-export function NewsletterForm({ joinLabel, placeholder, privacyLabel }: NewsletterFormProps) {
+export function NewsletterForm({
+  joinLabel,
+  placeholder,
+  privacyLabel,
+  successLabel,
+  errorLabel,
+}: NewsletterFormProps) {
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const email = String(data.get("email") ?? "");
+    const privacy = data.get("privacy") === "on";
+
+    setStatus("sending");
+
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, privacy }),
+      });
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
+      form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
-    <form className="mt-8" onSubmit={(event) => event.preventDefault()}>
+    <form className="mt-8" onSubmit={onSubmit}>
       <div className="flex items-center rounded-full border border-white/25 bg-white/5 py-1 pl-5 pr-1">
         <label className="sr-only" htmlFor="newsletter-email">
           {placeholder}
@@ -24,7 +64,8 @@ export function NewsletterForm({ joinLabel, placeholder, privacyLabel }: Newslet
         />
         <button
           type="submit"
-          className="font-display inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-accent px-7 text-xs font-medium text-white transition-colors hover:bg-[#3f5f9e]"
+          disabled={status === "sending"}
+          className="font-display inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-accent px-7 text-xs font-medium text-white transition-colors hover:bg-[#3f5f9e] disabled:cursor-wait disabled:opacity-70"
         >
           {joinLabel}
         </button>
@@ -38,6 +79,14 @@ export function NewsletterForm({ joinLabel, placeholder, privacyLabel }: Newslet
         />
         <span className="font-mulish text-sm font-light text-[#F3F1E9]/70">{privacyLabel}</span>
       </label>
+      {status === "success" ? (
+        <p className="font-mulish mt-3 text-left text-sm font-light text-white">{successLabel}</p>
+      ) : null}
+      {status === "error" ? (
+        <p role="alert" className="font-mulish mt-3 text-left text-sm font-light text-[#f0c7c7]">
+          {errorLabel}
+        </p>
+      ) : null}
     </form>
   );
 }

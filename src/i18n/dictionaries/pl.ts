@@ -120,6 +120,8 @@ export const pl: Dictionary = {
     newsletterJoin: "Dołącz",
     newsletterEmail: "Adres e-mail",
     newsletterPrivacy: "Akceptuję politykę prywatności",
+    newsletterSuccess: "Dziękujemy. Adres jest na liście.",
+    newsletterError: "Nie udało się zapisać adresu. Spróbuj jeszcze raz.",
   },
   footer: {
     copyright: "made slow",
