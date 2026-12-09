@@ -70,7 +70,7 @@ export function NewsletterForm({
           {joinLabel}
         </button>
       </div>
-      <label className="mt-4 flex items-center justify-start gap-2.5 text-left">
+      <label className="mt-4 flex items-center justify-start gap-2.5 pl-[21px] text-left">
         <input
           type="checkbox"
           name="privacy"
