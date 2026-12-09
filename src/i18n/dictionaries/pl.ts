@@ -24,7 +24,7 @@ export const pl: Dictionary = {
     subtitleLine1: "Połączenie minimalizmu z geometrią. Ręcznie.",
     subtitleLine2: "Zero masówki.",
     ctaTiles: "Kreator",
-    ctaWrite: "Napisz",
+    ctaWrite: "Napisz do nas",
     imageAlt: "Ręcznie malowane płytki ceramiczne w układzie mozaiki",
   },
   about: {

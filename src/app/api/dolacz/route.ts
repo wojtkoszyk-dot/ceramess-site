@@ -5,6 +5,11 @@ type Subscription = {
   privacy?: unknown;
 };
 
+async function brevoError(response: Response) {
+  const body = await response.text().catch(() => "");
+  console.error("Brevo request failed", response.status, body.slice(0, 300));
+}
+
 export async function POST(request: Request) {
   const apiKey = process.env.BREVO_API_KEY;
   const listId = Number(process.env.BREVO_LIST_ID);
@@ -45,6 +50,7 @@ export async function POST(request: Request) {
   });
 
   if (!contactResponse.ok) {
+    await brevoError(contactResponse);
     return Response.json({ ok: false }, { status: 502 });
   }
 
@@ -60,6 +66,7 @@ export async function POST(request: Request) {
   });
 
   if (!mailResponse.ok) {
+    await brevoError(mailResponse);
     return Response.json({ ok: false }, { status: 502 });
   }
 

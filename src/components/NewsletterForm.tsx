@@ -31,7 +31,7 @@ export function NewsletterForm({
     setStatus("sending");
 
     try {
-      const response = await fetch("/api/newsletter", {
+      const response = await fetch("/api/dolacz", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email, privacy }),
