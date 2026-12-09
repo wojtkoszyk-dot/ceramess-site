@@ -45,9 +45,16 @@ function ContactBody({ text, emphasis }: { text: string; emphasis: string }) {
   );
 }
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ zapis?: string | string[] }>;
+}) {
   const locale = await getLocale();
   const t = getDictionary(locale);
+  const params = await searchParams;
+  const zapis = Array.isArray(params.zapis) ? params.zapis[0] : params.zapis;
+  const notice = zapis === "ok" || zapis === "blad" ? zapis : null;
 
   return (
     <>
@@ -266,6 +273,7 @@ export default async function Home() {
                   privacyLabel={t.contact.newsletterPrivacy}
                   successLabel={t.contact.newsletterSuccess}
                   errorLabel={t.contact.newsletterError}
+                  notice={notice}
                 />
               </div>
             </div>
