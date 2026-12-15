@@ -45,6 +45,25 @@ function ContactBody({ text, emphasis }: { text: string; emphasis: string }) {
   );
 }
 
+function HeroTitle({ line1, line2 }: { line1: string; line2: string }) {
+  const spinAt = line1.indexOf("e");
+
+  return (
+    <>
+      {spinAt === -1 ? (
+        line1
+      ) : (
+        <>
+          {line1.slice(0, spinAt)}
+          <span className="ferwor-spin-e">{line1[spinAt]}</span>
+          {line1.slice(spinAt + 1)}
+        </>
+      )}{" "}
+      {line2}
+    </>
+  );
+}
+
 export default async function Home({
   searchParams,
 }: {
@@ -70,7 +89,7 @@ export default async function Home({
                 {t.hero.label}
               </p>
               <h1 className="animate-fade-up-delay-1 font-poppins text-[2.25rem] !font-extrabold !tracking-normal text-dark/80 md:text-6xl lg:text-7xl">
-                {t.hero.titleLine1} {t.hero.titleLine2}
+                <HeroTitle line1={t.hero.titleLine1} line2={t.hero.titleLine2} />
               </h1>
               <p className="animate-fade-up-delay-2 mt-4 font-mulish text-base font-light text-stone">
                 {t.hero.subtitle}
@@ -78,7 +97,7 @@ export default async function Home({
             </div>
 
             <div className="animate-fade-up-delay-2 mt-8 flex w-full flex-col gap-2.5">
-              <Link href="/kreator" className="btn-accent w-full gap-2 !text-base !font-normal !tracking-normal !text-[#e4c9da] shadow-[0_3px_8px_-4px_rgba(30,30,30,0.28)] ![font-family:var(--font-poppins),system-ui,sans-serif]">
+              <Link href="/kreator" className="btn-accent w-full gap-2 !text-base !font-medium !tracking-normal !text-[#e4c9da] shadow-[0_3px_8px_-4px_rgba(30,30,30,0.28)] ![font-family:var(--font-poppins),system-ui,sans-serif]">
                 {t.hero.ctaTiles}
                 <svg
                   width="16"
