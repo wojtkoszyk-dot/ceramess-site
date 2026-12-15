@@ -13,7 +13,7 @@ const righteous = Righteous({
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin", "latin-ext"],
-  weight: ["200", "300", "500", "800", "900"],
+  weight: ["200", "300", "400", "500", "800", "900"],
 });
 
 const mulish = Mulish({
