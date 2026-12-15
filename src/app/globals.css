@@ -87,11 +87,24 @@ h3 {
 
 .section-label::before {
   content: "";
-  width: 1.25rem;
-  height: 2px;
-  background-color: var(--accent);
-  border-radius: 999px;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: #5171b3;
+  border-radius: 1px;
   flex-shrink: 0;
+  animation: ferwor-square-spin 3.2s linear infinite;
+}
+
+@keyframes ferwor-square-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-label::before {
+    animation: none;
+  }
 }
 
 /* Lekka siatka — delikatne tło, nie dominanta */
@@ -180,16 +193,16 @@ h3 {
 
 .ferwor-spin-e {
   display: inline-block;
-  transform-origin: center center;
-  animation: ferwor-spin-e 8s ease-in-out 0.8s infinite;
+  transform-origin: 50% 56.6%;
+  animation: ferwor-spin-e 5.5s ease-in-out infinite;
 }
 
 @keyframes ferwor-spin-e {
   0%,
-  42% {
+  8% {
     transform: rotate(0deg);
   }
-  78%,
+  82%,
   100% {
     transform: rotate(360deg);
   }

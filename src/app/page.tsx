@@ -45,6 +45,14 @@ function ContactBody({ text, emphasis }: { text: string; emphasis: string }) {
   );
 }
 
+const patrycjaWordPlace = [
+  "absolute right-[8%] top-[6%] -rotate-3",
+  "absolute right-[18%] top-[28%] rotate-2",
+  "absolute right-[4%] top-[52%] -rotate-2",
+  "absolute left-[46%] top-[40%]",
+  "absolute right-[10%] top-[70%] rotate-3",
+];
+
 function HeroTitle({ line1, line2 }: { line1: string; line2: string }) {
   const spinAt = line1.indexOf("e");
 
@@ -55,7 +63,9 @@ function HeroTitle({ line1, line2 }: { line1: string; line2: string }) {
       ) : (
         <>
           {line1.slice(0, spinAt)}
-          <span className="ferwor-spin-e">{line1[spinAt]}</span>
+          <span className="ferwor-spin-e" style={{ transformOrigin: "50% 56.6%" }}>
+            {line1[spinAt]}
+          </span>
           {line1.slice(spinAt + 1)}
         </>
       )}{" "}
@@ -79,11 +89,11 @@ export default async function Home({
     <>
       <Header locale={locale} nav={t.nav} />
 
-      <main data-page="home" className="overflow-x-hidden">
-        <section id="hero" className="relative min-h-[100svh]">
+      <main data-page="home" className="overflow-x-hidden bg-white">
+        <section id="hero" className="relative min-h-[calc(100svh+3rem)] bg-white">
           <HeroExperience imageAlt={t.hero.imageAlt} />
 
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-16 pt-20 md:px-10 md:pb-20 lg:px-16">
+          <div className="relative z-10 mx-auto flex min-h-[calc(100svh+3rem)] max-w-7xl flex-col justify-end px-5 pb-16 pt-20 md:px-10 md:pb-20 lg:px-16">
             <div className="max-w-2xl">
               <p className="section-label font-mulish animate-fade-up mb-4 !font-light">
                 {t.hero.label}
@@ -140,7 +150,7 @@ export default async function Home({
           </div>
         </section>
 
-        <section id="o-nas" className="relative bg-[#e4c9da] py-16 md:py-24">
+        <section id="o-nas" className="relative -mt-px bg-white pb-16 pt-0 md:pb-24">
           <div className="mx-auto max-w-7xl px-5 md:px-10 lg:px-16">
             <p className="section-label font-mulish !font-extralight">{t.about.label}</p>
             <h2 className="mt-4 font-poppins text-3xl !font-extrabold !tracking-normal text-dark/80 md:text-5xl">
@@ -157,10 +167,30 @@ export default async function Home({
                   aria-hidden
                   className="aspect-square self-start rounded-sm bg-[#5171b3] shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)]"
                 />
-                <div
-                  aria-hidden
-                  className="mt-6 aspect-square self-start rounded-sm bg-[#5171b3] shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)]"
-                />
+                <div className="relative mt-6 aspect-square self-start overflow-hidden rounded-sm shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)]">
+                  <Image
+                    src="/about-right.jpg"
+                    alt="Patrycja na tle gór"
+                    fill
+                    className="scale-[1.03] object-cover object-[88%_center]"
+                    sizes="190px"
+                  />
+                  <div className="pointer-events-none absolute inset-0 z-10 font-poppins text-[20px] leading-none font-light text-white [text-shadow:0_1px_8px_rgba(20,20,20,0.75)] sm:text-[22px]">
+                    {t.about.patrycjaWords.map((word, index) => (
+                      <span key={word} className={patrycjaWordPlace[index]}>
+                        {word}
+                      </span>
+                    ))}
+                  </div>
+                  <Image
+                    src="/about-right-person.png"
+                    alt=""
+                    fill
+                    aria-hidden
+                    className="pointer-events-none z-20 scale-[1.03] object-cover object-[88%_center]"
+                    sizes="190px"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -229,7 +259,7 @@ export default async function Home({
 
         <section id="kontakt" className="bg-dark py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 text-center md:px-10 lg:px-16 md:text-left">
-            <p className="section-label font-mulish !flex w-full !justify-start !font-extralight !text-[#F3F1E9]/70 [&::before]:!bg-accent">
+            <p className="section-label font-mulish !flex w-full !justify-start !font-extralight !text-[#F3F1E9]/70">
               {t.contact.label}
             </p>
             <div className="mt-4 md:mt-10 md:grid md:grid-cols-2 md:items-start md:gap-x-16">

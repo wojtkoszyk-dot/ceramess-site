@@ -33,6 +33,7 @@ export const pl: Dictionary = {
       "Zaczęło się od pasji do tworzenia, głowy pełnej pomysłów i chęci robienia rzeczy po swojemu. Tak powstał Ferwor – nasza mała przestrzeń na kreatywność, eksperymenty i wszystko to, co piękne.",
       "Mamy nadzieję, że Ty też dasz się wciągnąć w ten ferwor!",
     ],
+    patrycjaWords: ["patrycja –", "sto", "pomysłów", "na", "minutę"],
   },
   offer: {
     label: "Oferta",

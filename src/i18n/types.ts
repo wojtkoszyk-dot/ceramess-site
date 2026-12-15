@@ -32,6 +32,7 @@ export type Dictionary = {
     label: string;
     title: string;
     paragraphs: string[];
+    patrycjaWords: string[];
   };
   offer: {
     label: string;
