@@ -32,12 +32,12 @@ export function OfferUseTiles({ uses }: { uses: OfferUse[] }) {
               }`}
             >
               <span
-                className={`${face} flex items-center justify-center bg-[#F3F1E9] px-1.5 text-center font-display text-[0.7rem] font-extralight leading-tight text-dark sm:text-sm ${tileShadow}`}
+                className={`${face} flex items-center justify-center bg-[#eee4ea] px-2 text-center font-mulish text-lg font-light leading-tight text-dark sm:text-[1.75rem] ${tileShadow}`}
               >
                 {use.label}
               </span>
               <span
-                className={`${face} bg-[#F3F1E9] [transform:rotateY(180deg)] ${tileShadow}`}
+                className={`${face} bg-[#eee4ea] [transform:rotateY(180deg)] ${tileShadow}`}
               >
                 {use.image ? (
                   <img

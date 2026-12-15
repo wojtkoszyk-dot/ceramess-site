@@ -52,7 +52,7 @@ export function OfferMore({
   return (
     <div>
       <p className="section-label font-mulish !font-extralight">{label}</p>
-      <h2 className="font-display mt-4 text-3xl font-bold text-dark md:text-5xl">
+      <h2 className="font-display mt-4 text-3xl font-bold !tracking-[0.025em] text-dark md:text-5xl">
         {title}
       </h2>
       <p className="font-mulish mt-3 max-w-2xl whitespace-pre-line text-sm font-light text-stone">

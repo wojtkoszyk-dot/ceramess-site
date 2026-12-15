@@ -197,7 +197,7 @@ export default async function Home({
                   <ContactBody text={t.contact.body} emphasis={t.contact.emphasis} />
                 </p>
                 <div className="mt-8 flex flex-col gap-2.5 md:items-start">
-                  <a href="mailto:kontakt@ceramess.com" className="btn-accent w-full gap-2 md:w-auto md:min-w-[200px]">
+                  <a href="mailto:kontakt@ceramess.com" className="btn-accent w-full gap-2 !text-sm !tracking-[0.06em] md:w-auto md:min-w-[200px]">
                     <svg
                       width="14"
                       height="14"
@@ -228,7 +228,7 @@ export default async function Home({
                     href="https://www.instagram.com/cera_mess/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-display inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone/30 px-6 text-xs font-medium text-white transition-colors hover:border-accent hover:text-accent md:w-auto md:min-w-[200px]"
+                    className="font-display inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone/30 px-6 !text-sm font-medium !tracking-[0.06em] text-white transition-colors hover:border-accent hover:text-accent md:w-auto md:min-w-[200px]"
                   >
                     <svg
                       width="14"
