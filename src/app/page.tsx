@@ -53,27 +53,6 @@ const patrycjaWordPlace = [
   "absolute right-[10%] top-[70%] rotate-3",
 ];
 
-function HeroTitle({ line1, line2 }: { line1: string; line2: string }) {
-  const spinAt = line1.indexOf("e");
-
-  return (
-    <>
-      {spinAt === -1 ? (
-        line1
-      ) : (
-        <>
-          {line1.slice(0, spinAt)}
-          <span className="ferwor-spin-e" style={{ transformOrigin: "50% 56.6%" }}>
-            {line1[spinAt]}
-          </span>
-          {line1.slice(spinAt + 1)}
-        </>
-      )}{" "}
-      {line2}
-    </>
-  );
-}
-
 export default async function Home({
   searchParams,
 }: {
@@ -99,7 +78,7 @@ export default async function Home({
                 {t.hero.label}
               </p>
               <h1 className="animate-fade-up-delay-1 font-poppins text-[2.25rem] !font-extrabold !tracking-normal text-dark/80 md:text-6xl lg:text-7xl">
-                <HeroTitle line1={t.hero.titleLine1} line2={t.hero.titleLine2} />
+                {t.hero.titleLine1} {t.hero.titleLine2}
               </h1>
               <p className="animate-fade-up-delay-2 mt-4 font-mulish text-base font-light text-stone">
                 {t.hero.subtitle}

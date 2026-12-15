@@ -191,29 +191,6 @@ h3 {
   opacity: 0;
 }
 
-.ferwor-spin-e {
-  display: inline-block;
-  transform-origin: 50% 56.6%;
-  animation: ferwor-spin-e 5.5s ease-in-out infinite;
-}
-
-@keyframes ferwor-spin-e {
-  0%,
-  8% {
-    transform: rotate(0deg);
-  }
-  82%,
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ferwor-spin-e {
-    animation: none;
-  }
-}
-
 .hover-lift {
   transition:
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
