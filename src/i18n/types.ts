@@ -23,8 +23,7 @@ export type Dictionary = {
     label: string;
     titleLine1: string;
     titleLine2: string;
-    subtitleLine1: string;
-    subtitleLine2: string;
+    subtitle: string;
     ctaTiles: string;
     ctaWrite: string;
     imageAlt: string;

@@ -58,11 +58,11 @@ export default async function KreatorPage() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-3 px-5 md:px-10 lg:px-16">
           <Link href="/" className="flex shrink-0 items-center">
             <Image
-              src="/logo-menu.png"
+              src="/logo-ferwor.png"
               alt="ferwor"
-              width={500}
-              height={161}
-              className="h-[26px] w-auto md:h-[30px]"
+              width={466}
+              height={121}
+              className="h-[16px] w-auto md:h-[19px]"
             />
           </Link>
           <p className="text-xs leading-none text-[#eee4ea]">

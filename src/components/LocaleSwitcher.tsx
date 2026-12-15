@@ -35,7 +35,7 @@ export function LocaleSwitcher({ locale }: LocaleSwitcherProps) {
         type="button"
         onClick={() => switchLocale("pl")}
         className={`px-1.5 text-[0.6875rem] font-medium transition-colors ${
-          locale === "pl" ? "text-white" : "text-[#eee4ea] hover:text-white"
+          locale === "pl" ? "text-white" : "text-[#e4c9da] hover:text-white"
         }`}
         aria-pressed={locale === "pl"}
       >
@@ -48,7 +48,7 @@ export function LocaleSwitcher({ locale }: LocaleSwitcherProps) {
         type="button"
         onClick={() => switchLocale("en")}
         className={`px-1.5 text-[0.6875rem] font-medium transition-colors ${
-          locale === "en" ? "text-white" : "text-[#eee4ea] hover:text-white"
+          locale === "en" ? "text-white" : "text-[#e4c9da] hover:text-white"
         }`}
         aria-pressed={locale === "en"}
         disabled={pending}

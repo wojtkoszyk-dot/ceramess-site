@@ -17,11 +17,10 @@ export const pl: Dictionary = {
     closeMenu: "Zamknij menu",
   },
   hero: {
-    label: "Made slowly · design to last",
+    label: "mamy ferwor na punkcie kafli",
     titleLine1: "Ferworuj",
     titleLine2: "z nami!",
-    subtitleLine1: "Kafle z ferworem. Ręcznie robione.",
-    subtitleLine2: "Zero masówki.",
+    subtitle: "Kafle. Ręcznie robione. Zero masówki.",
     ctaTiles: "Kreator",
     ctaWrite: "Napisz do nas",
     imageAlt: "Ręcznie malowane płytki ceramiczne w układzie mozaiki",

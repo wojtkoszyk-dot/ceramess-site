@@ -64,23 +64,21 @@ export default async function Home({
         <section id="hero" className="relative min-h-[100svh]">
           <HeroExperience imageAlt={t.hero.imageAlt} />
 
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-28 pt-20 md:px-10 md:pb-32 lg:px-16">
+          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-16 pt-20 md:px-10 md:pb-20 lg:px-16">
             <div className="max-w-2xl">
               <p className="section-label font-mulish animate-fade-up mb-4 !font-light">
                 {t.hero.label}
               </p>
-              <h1 className="animate-fade-up-delay-1 font-display text-[2.5rem] font-bold !tracking-[0.025em] text-dark/80 md:text-6xl lg:text-7xl">
+              <h1 className="animate-fade-up-delay-1 font-poppins text-[2.25rem] !font-extrabold !tracking-normal text-dark/80 md:text-6xl lg:text-7xl">
                 {t.hero.titleLine1} {t.hero.titleLine2}
               </h1>
-              <p className="animate-fade-up-delay-2 mt-4 max-w-sm font-mulish text-sm font-light text-stone">
-                {t.hero.subtitleLine1}
-                <br />
-                {t.hero.subtitleLine2}
+              <p className="animate-fade-up-delay-2 mt-4 font-mulish text-sm font-light text-stone">
+                {t.hero.subtitle}
               </p>
             </div>
 
             <div className="animate-fade-up-delay-2 mt-8 flex flex-wrap gap-2.5">
-              <Link href="/kreator" className="btn-accent gap-2">
+              <Link href="/kreator" className="btn-accent gap-2 !font-extrabold ![font-family:var(--font-poppins),system-ui,sans-serif]">
                 {t.hero.ctaTiles}
                 <svg
                   width="12"
@@ -108,16 +106,78 @@ export default async function Home({
           </div>
         </section>
 
-        <section id="o-nas" className="relative bg-[#eee4ea] py-16 md:py-24">
+        <section id="o-nas" className="relative bg-[#e4c9da] py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-10 lg:px-16">
             <p className="section-label font-mulish !font-extralight">{t.about.label}</p>
-            <h2 className="font-display mt-4 text-3xl font-bold !tracking-[0.025em] text-dark md:text-5xl">
+            <h2 className="mt-4 font-poppins text-3xl !font-extrabold !tracking-normal text-dark md:text-5xl">
               {t.about.title}
             </h2>
-            <div className="mt-4 max-w-2xl space-y-4 text-sm text-stone">
-              {t.about.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+            <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+              <div className="max-w-2xl space-y-4 text-sm text-stone">
+                {t.about.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              <div className="relative mx-auto h-44 w-64 shrink-0 sm:h-52 sm:w-80 lg:mx-0">
+                <figure className="absolute bottom-0 left-1 w-24 sm:left-2 sm:w-28">
+                  <Image
+                    src="/about-ania.png"
+                    alt="Ania"
+                    width={326}
+                    height={328}
+                    className="h-24 w-auto -rotate-6 sm:h-28"
+                  />
+                  <div className="absolute top-1/2 left-full flex -translate-y-1/2 items-center gap-1.5">
+                    <svg viewBox="0 0 86 52" aria-hidden className="-ml-1 h-11 w-16 text-[#5171b3]">
+                      <path
+                        d="M82 14c-14 2-12 26-26 24-12-2-6-22-18-20-8 1-14 8-22 10"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M24 20 6 28l16 10"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <figcaption className="font-poppins text-sm font-medium text-dark">Ania</figcaption>
+                  </div>
+                </figure>
+                <figure className="absolute top-0 right-1 w-24 sm:right-2 sm:w-28">
+                  <Image
+                    src="/about-pati.png"
+                    alt="Patrycja"
+                    width={326}
+                    height={328}
+                    className="ml-auto h-24 w-auto rotate-6 sm:h-28"
+                  />
+                  <div className="absolute top-1/2 right-full flex -translate-y-1/2 items-center gap-1.5">
+                    <figcaption className="font-poppins text-sm font-medium text-dark">Patrycja</figcaption>
+                    <svg viewBox="0 0 86 52" aria-hidden className="-mr-1 h-11 w-16 text-[#5171b3]">
+                      <path
+                        d="M4 36c12-16 10-26 22-22 8 2 6 16 14 18 10 2 12-14 24-12 6 1 12 4 16 6"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M70 18 82 26 68 32"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </figure>
+              </div>
             </div>
           </div>
         </section>
@@ -282,11 +342,11 @@ export default async function Home({
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-3 px-5 md:px-10 lg:px-16">
           <Link href="/" className="flex shrink-0 items-center">
             <Image
-              src="/logo-menu.png"
+              src="/logo-ferwor.png"
               alt="ferwor"
-              width={500}
-              height={161}
-              className="h-[26px] w-auto md:h-[30px]"
+              width={466}
+              height={121}
+              className="h-[16px] w-auto md:h-[19px]"
             />
           </Link>
           <p className="text-xs leading-none text-[#eee4ea]">

@@ -17,11 +17,10 @@ export const en: Dictionary = {
     closeMenu: "Close menu",
   },
   hero: {
-    label: "Made slowly · design to last",
+    label: "a ferwor for tiles",
     titleLine1: "Ferwor",
     titleLine2: "with us!",
-    subtitleLine1: "Tiles with ferwor. Handmade.",
-    subtitleLine2: "Zero mass production.",
+    subtitle: "Tiles. Handmade. Zero mass production.",
     ctaTiles: "Creator",
     ctaWrite: "Write us",
     imageAlt: "Hand-painted ceramic tiles arranged as a mosaic",
