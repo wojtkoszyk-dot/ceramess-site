@@ -23,7 +23,6 @@ export type Dictionary = {
     label: string;
     titleLine1: string;
     titleLine2: string;
-    titleLine3: string;
     subtitleLine1: string;
     subtitleLine2: string;
     ctaTiles: string;
@@ -33,8 +32,7 @@ export type Dictionary = {
   about: {
     label: string;
     title: string;
-    greeting: string;
-    body: string;
+    paragraphs: string[];
   };
   offer: {
     label: string;
@@ -81,6 +79,7 @@ export type Dictionary = {
     newsletterEmail: string;
     newsletterPrivacy: string;
     newsletterSuccess: string;
+    newsletterAlready: string;
     newsletterError: string;
   };
   footer: {

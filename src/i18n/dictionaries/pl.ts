@@ -18,10 +18,9 @@ export const pl: Dictionary = {
   },
   hero: {
     label: "Made slowly · design to last",
-    titleLine1: "Kafle.",
-    titleLine2: "Handmade.",
-    titleLine3: "Ceramika.",
-    subtitleLine1: "Połączenie minimalizmu z geometrią. Ręcznie.",
+    titleLine1: "Ferworuj",
+    titleLine2: "z nami!",
+    subtitleLine1: "Kafle z ferworem. Ręcznie robione.",
     subtitleLine2: "Zero masówki.",
     ctaTiles: "Kreator",
     ctaWrite: "Napisz do nas",
@@ -29,9 +28,12 @@ export const pl: Dictionary = {
   },
   about: {
     label: "O nas",
-    title: "Dwie przyjaciółki, partnerki w biznesie.",
-    greeting: "Cześć!",
-    body: "Cera_mess to Ania i Patrycja, dwie indywidualistki, które po prostu kochają tworzyć i dzielić się tym z innymi. Nasza marka to minimalizm, prostota i przede wszystkim pasja.",
+    title: "Duet w ferworze",
+    paragraphs: [
+      "Cześć! Tu Ania i Patrycja – dwie przyjaciółki, partnerki w biznesie i twórczynie Ferworu.",
+      "Zaczęło się od pasji do tworzenia, głowy pełnej pomysłów i chęci robienia rzeczy po swojemu. Tak powstał Ferwor – nasza mała przestrzeń na kreatywność, eksperymenty i wszystko to, co piękne.",
+      "Mamy nadzieję, że Ty też dasz się wciągnąć w ten ferwor!",
+    ],
   },
   offer: {
     label: "Oferta",
@@ -116,11 +118,12 @@ export const pl: Dictionary = {
     newsletter: "Dołącz do naszego newslettera!",
     newsletterMobile: "Dołącz do newslettera!",
     newsletterBody:
-      "Co tydzień dzielimy się nową inspiracją. Zapisz się do newslettera i odkryj projekt, który skradnie Twoje serce.",
+      "Raz w miesiącu dzielimy się nową inspiracją. Zapisz się do newslettera i odkryj projekt, który skradnie Twoje serce.",
     newsletterJoin: "Dołącz",
     newsletterEmail: "Adres e-mail",
     newsletterPrivacy: "Akceptuję politykę prywatności",
     newsletterSuccess: "Dziękujemy. Adres jest na liście.",
+    newsletterAlready: "Twój mail jest już zapisany do newslettera.",
     newsletterError: "Nie udało się zapisać adresu. Spróbuj jeszcze raz.",
   },
   footer: {

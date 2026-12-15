@@ -54,7 +54,7 @@ export default async function Home({
   const t = getDictionary(locale);
   const params = await searchParams;
   const zapis = Array.isArray(params.zapis) ? params.zapis[0] : params.zapis;
-  const notice = zapis === "ok" || zapis === "blad" ? zapis : null;
+  const notice = zapis === "ok" || zapis === "blad" || zapis === "jest" ? zapis : null;
 
   return (
     <>
@@ -64,19 +64,15 @@ export default async function Home({
         <section id="hero" className="relative min-h-[100svh]">
           <HeroExperience imageAlt={t.hero.imageAlt} />
 
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-10 pt-20 md:px-10 md:pb-14 lg:px-16">
+          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-28 pt-20 md:px-10 md:pb-32 lg:px-16">
             <div className="max-w-2xl">
-              <p className="section-label font-mulish animate-fade-up mb-4 !font-extralight">
+              <p className="section-label font-mulish animate-fade-up mb-4 !font-light">
                 {t.hero.label}
               </p>
-              <h1 className="animate-fade-up-delay-1 font-display text-[2.5rem] font-bold text-dark/80 md:text-6xl lg:text-7xl">
-                {t.hero.titleLine1}
-                <br />
-                {t.hero.titleLine2}
-                <br />
-                <span className="text-accent">{t.hero.titleLine3}</span>
+              <h1 className="animate-fade-up-delay-1 font-display text-[2.5rem] font-bold !tracking-[0.025em] text-dark/80 md:text-6xl lg:text-7xl">
+                {t.hero.titleLine1} {t.hero.titleLine2}
               </h1>
-              <p className="animate-fade-up-delay-2 mt-4 max-w-sm text-sm text-stone">
+              <p className="animate-fade-up-delay-2 mt-4 max-w-sm font-mulish text-sm font-light text-stone">
                 {t.hero.subtitleLine1}
                 <br />
                 {t.hero.subtitleLine2}
@@ -104,7 +100,7 @@ export default async function Home({
               </Link>
               <a
                 href="#kontakt"
-                className="inline-flex h-11 items-center justify-center rounded-full border border-stone/35 bg-white/50 px-6 font-display text-xs font-medium text-dark backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-stone/35 bg-white/50 px-6 font-mulish text-xs font-medium text-dark backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
               >
                 {t.hero.ctaWrite}
               </a>
@@ -112,17 +108,17 @@ export default async function Home({
           </div>
         </section>
 
-        <section id="o-nas" className="relative bg-[#F3F1E9] py-16 md:py-24">
+        <section id="o-nas" className="relative bg-[#eee4ea] py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-10 lg:px-16">
             <p className="section-label font-mulish !font-extralight">{t.about.label}</p>
-            <h2 className="font-display mt-4 text-3xl font-bold text-dark md:text-5xl">
+            <h2 className="font-display mt-4 text-3xl font-bold !tracking-[0.025em] text-dark md:text-5xl">
               {t.about.title}
             </h2>
-            <p className="mt-4 max-w-md text-sm text-stone">
-              {t.about.greeting}
-              <br />
-              {t.about.body}
-            </p>
+            <div className="mt-4 max-w-2xl space-y-4 text-sm text-stone">
+              {t.about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -194,7 +190,7 @@ export default async function Home({
             </p>
             <div className="mt-4 md:mt-10 md:grid md:grid-cols-2 md:items-start md:gap-x-16">
               <div>
-                <h2 className="font-display text-left text-3xl font-bold text-white md:text-5xl">
+                <h2 className="font-display text-left text-3xl font-bold !tracking-[0.025em] text-white md:text-5xl">
                   <ContactTitle title={t.contact.title} />
                 </h2>
                 <p className="font-mulish mt-3 text-left text-sm font-light text-[#F3F1E9]/70">
@@ -260,7 +256,7 @@ export default async function Home({
               </div>
 
               <div className="mt-16 md:mt-0">
-                <h3 className="font-display text-left text-base !font-semibold text-white md:text-2xl">
+                <h3 className="font-display text-left text-base !font-semibold !tracking-[0.025em] text-white md:text-2xl">
                   <span className="md:hidden">{t.contact.newsletterMobile}</span>
                   <span className="hidden md:inline">{t.contact.newsletter}</span>
                 </h3>
@@ -272,6 +268,7 @@ export default async function Home({
                   placeholder={t.contact.newsletterEmail}
                   privacyLabel={t.contact.newsletterPrivacy}
                   successLabel={t.contact.newsletterSuccess}
+                  alreadyLabel={t.contact.newsletterAlready}
                   errorLabel={t.contact.newsletterError}
                   notice={notice}
                 />
@@ -281,19 +278,18 @@ export default async function Home({
         </section>
       </main>
 
-      <footer className="bg-[#F3F1E9] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1.5 px-5 md:px-10 lg:px-16">
+      <footer className="bg-[#5171b3] pt-6 pb-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-3 px-5 md:px-10 lg:px-16">
           <Link href="/" className="flex shrink-0 items-center">
             <Image
-              src="/logo-footer.png"
-              alt="Ceramess"
-              width={179}
-              height={25}
-              unoptimized
-              className="h-3.5 w-auto md:h-[1.05rem]"
+              src="/logo-menu.png"
+              alt="ferwor"
+              width={500}
+              height={161}
+              className="h-[26px] w-auto md:h-[30px]"
             />
           </Link>
-          <p className="text-xs leading-none text-stone">
+          <p className="text-xs leading-none text-[#eee4ea]">
             © {new Date().getFullYear()} · {t.footer.copyright}
           </p>
         </div>

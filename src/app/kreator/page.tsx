@@ -54,19 +54,18 @@ export default async function KreatorPage() {
         </section>
       </main>
 
-      <footer className="bg-[#F3F1E9] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-1.5 px-5 md:px-10 lg:px-16">
+      <footer className="bg-[#5171b3] pt-6 pb-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-3 px-5 md:px-10 lg:px-16">
           <Link href="/" className="flex shrink-0 items-center">
             <Image
-              src="/logo-footer.png"
-              alt="Ceramess"
-              width={179}
-              height={25}
-              unoptimized
-              className="h-3.5 w-auto md:h-[1.05rem]"
+              src="/logo-menu.png"
+              alt="ferwor"
+              width={500}
+              height={161}
+              className="h-[26px] w-auto md:h-[30px]"
             />
           </Link>
-          <p className="text-xs leading-none text-stone">
+          <p className="text-xs leading-none text-[#eee4ea]">
             © {new Date().getFullYear()} · {t.footer.copyright}
           </p>
         </div>

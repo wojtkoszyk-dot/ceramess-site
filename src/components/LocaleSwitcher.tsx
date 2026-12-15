@@ -27,7 +27,7 @@ export function LocaleSwitcher({ locale }: LocaleSwitcherProps) {
 
   return (
     <div
-      className="flex scale-[0.85] items-center gap-1.5 rounded-full border border-stone/15 px-2 py-1 origin-center"
+      className="flex scale-[0.85] items-center gap-1.5 rounded-full border border-white/30 px-2 py-1 origin-center"
       role="group"
       aria-label="Language"
     >
@@ -35,20 +35,20 @@ export function LocaleSwitcher({ locale }: LocaleSwitcherProps) {
         type="button"
         onClick={() => switchLocale("pl")}
         className={`px-1.5 text-[0.6875rem] font-medium transition-colors ${
-          locale === "pl" ? "text-accent" : "text-stone hover:text-dark"
+          locale === "pl" ? "text-white" : "text-[#eee4ea] hover:text-white"
         }`}
         aria-pressed={locale === "pl"}
       >
         PL
       </button>
-      <span className="text-stone/30" aria-hidden>
+      <span className="text-white/40" aria-hidden>
         |
       </span>
       <button
         type="button"
         onClick={() => switchLocale("en")}
         className={`px-1.5 text-[0.6875rem] font-medium transition-colors ${
-          locale === "en" ? "text-accent" : "text-stone hover:text-dark"
+          locale === "en" ? "text-white" : "text-[#eee4ea] hover:text-white"
         }`}
         aria-pressed={locale === "en"}
         disabled={pending}

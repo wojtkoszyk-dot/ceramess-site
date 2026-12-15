@@ -955,7 +955,7 @@ export function TileCreator({
       <div className="mt-[6.5rem] flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full border-0 bg-accent px-5 font-display text-[0.7rem] font-medium text-white transition hover:-translate-y-px hover:bg-[#3f5f9e] disabled:cursor-default disabled:opacity-60"
+          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full border-0 bg-[#5171b3] px-5 font-display text-[0.7rem] font-medium text-white transition hover:-translate-y-px hover:bg-[#456099] disabled:cursor-default disabled:opacity-60"
           onClick={saveProject}
           disabled={saving}
         >

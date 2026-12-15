@@ -50,7 +50,7 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-unbounded), system-ui, sans-serif;
+  font-family: var(--font-righteous), system-ui, sans-serif;
   line-height: var(--leading-title);
   letter-spacing: -0.03em;
 }
@@ -68,7 +68,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-unbounded), system-ui, sans-serif;
+  font-family: var(--font-righteous), system-ui, sans-serif;
   font-size: 0.625rem;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -79,6 +79,10 @@ h3 {
 
 .font-mulish {
   font-family: var(--font-mulish), system-ui, sans-serif;
+}
+
+.font-poppins {
+  font-family: var(--font-poppins), system-ui, sans-serif;
 }
 
 .section-label::before {
@@ -112,9 +116,9 @@ h3 {
   height: 2.75rem;
   padding-inline: 1.5rem;
   border-radius: 999px;
-  background-color: var(--accent);
+  background-color: #5171b3;
   color: var(--white);
-  font-family: var(--font-unbounded), system-ui, sans-serif;
+  font-family: var(--font-righteous), system-ui, sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -123,7 +127,7 @@ h3 {
 }
 
 .btn-accent:hover {
-  background-color: #3f5f9e;
+  background-color: #456099;
   transform: translateY(-1px);
 }
 
@@ -137,7 +141,7 @@ h3 {
   border: 1px solid rgb(255 255 255 / 0.35);
   background-color: rgb(255 255 255 / 0.1);
   color: var(--white);
-  font-family: var(--font-unbounded), system-ui, sans-serif;
+  font-family: var(--font-righteous), system-ui, sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1;

@@ -18,10 +18,9 @@ export const en: Dictionary = {
   },
   hero: {
     label: "Made slowly · design to last",
-    titleLine1: "Tiles.",
-    titleLine2: "Handmade.",
-    titleLine3: "Ceramics.",
-    subtitleLine1: "Minimalism meets geometry. Handmade.",
+    titleLine1: "Ferwor",
+    titleLine2: "with us!",
+    subtitleLine1: "Tiles with ferwor. Handmade.",
     subtitleLine2: "Zero mass production.",
     ctaTiles: "Creator",
     ctaWrite: "Write us",
@@ -29,9 +28,12 @@ export const en: Dictionary = {
   },
   about: {
     label: "About",
-    title: "Two friends, business partners.",
-    greeting: "Hi!",
-    body: "Cera_mess is Ania and Patrycja, two individuals who simply love to create and share it with others. Our brand is about minimalism, simplicity, and above all passion.",
+    title: "Duet in ferwor",
+    paragraphs: [
+      "Hi! This is Ania and Patrycja – two friends, business partners, and the makers of Ferwor.",
+      "It started with a passion for creating, a head full of ideas, and the wish to make things our own way. That's how Ferwor came to be – our small space for creativity, experiments, and everything beautiful.",
+      "We hope you'll get pulled into this ferwor too!",
+    ],
   },
   offer: {
     label: "Offer",
@@ -116,11 +118,12 @@ export const en: Dictionary = {
     newsletter: "Join our newsletter!",
     newsletterMobile: "Join the newsletter!",
     newsletterBody:
-      "Every week we share a new inspiration. Join the newsletter and discover a design that will steal your heart.",
+      "Once a month we share a new inspiration. Join the newsletter and discover a design that will steal your heart.",
     newsletterJoin: "Join",
     newsletterEmail: "Email address",
     newsletterPrivacy: "I accept the privacy policy",
     newsletterSuccess: "Thank you. The address is on the list.",
+    newsletterAlready: "This email is already signed up for the newsletter.",
     newsletterError: "We could not save the address. Please try again.",
   },
   footer: {

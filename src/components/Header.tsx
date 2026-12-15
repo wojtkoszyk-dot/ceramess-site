@@ -34,19 +34,19 @@ export function Header({ locale, nav }: HeaderProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-[#F3F1E9] text-dark transition-shadow duration-500 ease-out ${
-        scrolled ? "shadow-[0_8px_32px_-12px_rgba(30,30,30,0.08)]" : ""
+      className={`fixed inset-x-0 top-0 z-50 bg-[#5171b3] text-[#eee4ea] transition-shadow duration-500 ease-out ${
+        scrolled ? "shadow-[0_8px_32px_-12px_rgba(20,30,60,0.28)]" : ""
       }`}
     >
       <div className="relative z-20 mx-auto flex h-12 max-w-7xl items-center justify-between px-5 md:h-14 md:px-10 lg:px-16">
         <Link href="/#hero" className="relative z-30 shrink-0 isolate">
           <Image
             src="/logo-menu.png"
-            alt="Ceramess"
-            width={713}
-            height={72}
+            alt="ferwor"
+            width={500}
+            height={161}
             priority
-            className="relative z-30 h-[0.6125rem] w-auto md:h-[0.735rem]"
+            className="relative z-30 h-[26px] w-auto md:h-[30px]"
           />
         </Link>
 
@@ -56,15 +56,18 @@ export function Header({ locale, nav }: HeaderProps) {
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
-              className={`rounded-full px-3.5 py-2 text-xs transition-colors hover:bg-accent-soft hover:text-accent ${
-                pathname === link.href ? "text-accent" : "text-stone"
+              className={`rounded-full px-3.5 py-2 text-xs transition-colors hover:bg-white/15 hover:text-white ${
+                pathname === link.href ? "text-white" : "text-[#eee4ea]"
               }`}
             >
               {link.label}
             </a>
           ))}
           <LocaleSwitcher locale={locale} />
-          <a href="/#kontakt" className="btn-accent ml-2 !h-9 !px-4 !text-[0.6875rem]">
+          <a
+            href="/#kontakt"
+            className="font-display ml-2 inline-flex h-9 items-center justify-center rounded-full bg-[#eee4ea] px-4 text-[0.6875rem] font-medium text-[#5171b3] transition-colors hover:bg-white"
+          >
             {nav.contact}
           </a>
         </nav>
@@ -75,18 +78,18 @@ export function Header({ locale, nav }: HeaderProps) {
             type="button"
             aria-label={open ? nav.closeMenu : nav.openMenu}
             aria-expanded={open}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-stone/15 transition-colors"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 transition-colors"
             onClick={() => setOpen(!open)}
           >
             <span className="relative h-2.5 w-3.5">
               <span
-                className={`absolute left-0 h-px w-full bg-dark transition-all ${open ? "top-1 rotate-45" : "top-0"}`}
+                className={`absolute left-0 h-px w-full bg-[#eee4ea] transition-all ${open ? "top-1 rotate-45" : "top-0"}`}
               />
               <span
-                className={`absolute left-0 top-1 h-px w-full bg-dark transition-all ${open ? "opacity-0" : ""}`}
+                className={`absolute left-0 top-1 h-px w-full bg-[#eee4ea] transition-all ${open ? "opacity-0" : ""}`}
               />
               <span
-                className={`absolute left-0 h-px w-full bg-dark transition-all ${open ? "top-1 -rotate-45" : "top-2.5"}`}
+                className={`absolute left-0 h-px w-full bg-[#eee4ea] transition-all ${open ? "top-1 -rotate-45" : "top-2.5"}`}
               />
             </span>
           </button>
@@ -102,10 +105,10 @@ export function Header({ locale, nav }: HeaderProps) {
                   href={link.href}
                   className={`block rounded-xl px-3 py-2.5 transition-colors ${
                     link.href === "/#kontakt"
-                      ? "font-display text-sm text-accent"
+                      ? "font-display text-sm text-white"
                       : pathname === link.href
-                        ? "text-sm text-accent"
-                        : "text-sm text-dark hover:text-accent"
+                        ? "text-sm text-white"
+                        : "text-sm text-[#eee4ea] hover:text-white"
                   }`}
                   onClick={() => setOpen(false)}
                 >

@@ -72,7 +72,7 @@ export function OfferMore({
       ) : null}
       <div className="mt-8 w-full md:w-1/3">{children}</div>
       {geometryBody ? (
-        <p className="mt-6 whitespace-pre-line font-sans text-sm font-light text-stone md:font-[family-name:var(--font-unbounded)] md:text-2xl md:font-medium md:leading-[1.08] md:tracking-[-0.03em]">
+        <p className="mt-6 whitespace-pre-line font-sans text-sm font-light text-stone md:font-[family-name:var(--font-righteous)] md:text-2xl md:font-medium md:leading-[1.08] md:tracking-[-0.03em]">
           {geometryBody}
         </p>
       ) : null}

@@ -3,8 +3,9 @@ type NewsletterFormProps = {
   placeholder: string;
   privacyLabel: string;
   successLabel: string;
+  alreadyLabel: string;
   errorLabel: string;
-  notice?: "ok" | "blad" | null;
+  notice?: "ok" | "jest" | "blad" | null;
 };
 
 export function NewsletterForm({
@@ -12,6 +13,7 @@ export function NewsletterForm({
   placeholder,
   privacyLabel,
   successLabel,
+  alreadyLabel,
   errorLabel,
   notice = null,
 }: NewsletterFormProps) {
@@ -32,7 +34,7 @@ export function NewsletterForm({
         />
         <button
           type="submit"
-          className="font-display inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-accent px-7 text-xs font-medium text-white transition-colors hover:bg-[#3f5f9e]"
+          className="font-display inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[#5171b3] px-7 text-xs font-medium text-white transition-colors hover:bg-[#456099]"
         >
           {joinLabel}
         </button>
@@ -43,6 +45,9 @@ export function NewsletterForm({
       </label>
       {notice === "ok" ? (
         <p className="font-mulish mt-3 text-left text-sm font-light text-white">{successLabel}</p>
+      ) : null}
+      {notice === "jest" ? (
+        <p className="font-mulish mt-3 text-left text-sm font-light text-white">{alreadyLabel}</p>
       ) : null}
       {notice === "blad" ? (
         <p role="alert" className="font-mulish mt-3 text-left text-sm font-light text-[#f0c7c7]">

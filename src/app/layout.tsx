@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import { Mulish, Unbounded } from "next/font/google";
+import { Mulish, Poppins, Righteous } from "next/font/google";
 import { CreatorTransition } from "@/components/CreatorTransition";
 import { getLocale } from "@/i18n/get-locale";
 import "./globals.css";
 
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+const righteous = Righteous({
+  variable: "--font-righteous",
   subsets: ["latin", "latin-ext"],
-  weight: ["200", "500", "600", "700"],
+  weight: "400",
+});
+
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin", "latin-ext"],
+  weight: ["200", "300", "500"],
 });
 
 const mulish = Mulish({
@@ -30,7 +36,7 @@ export default async function RootLayout({
   const locale = await getLocale();
 
   return (
-    <html lang={locale} className={`${unbounded.variable} ${mulish.variable}`}>
+    <html lang={locale} className={`${righteous.variable} ${poppins.variable} ${mulish.variable}`}>
       <body className="font-body antialiased">
         <CreatorTransition />
         {children}
