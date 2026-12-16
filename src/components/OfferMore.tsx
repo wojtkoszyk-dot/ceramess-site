@@ -61,7 +61,7 @@ export function OfferMore({
       {uses && uses.length > 0 ? <OfferUseTiles uses={uses} /> : null}
       {bodyAccent ? (
         <p
-          className="mt-12 max-w-2xl font-poppins text-2xl font-black text-accent md:text-3xl lg:max-w-none lg:text-[34px]"
+          className="mt-12 max-w-2xl font-poppins text-[26px] font-black text-accent md:text-3xl lg:max-w-none lg:text-[34px]"
           style={{ lineHeight: 1.18 }}
         >
           {bodyAccent.split("\n").map((line, index) => (

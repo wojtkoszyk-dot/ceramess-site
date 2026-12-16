@@ -129,23 +129,23 @@ export default async function Home({
                   </p>
                 ))}
               </div>
-              <div className="-mx-5 grid w-[calc(100%+2.5rem)] shrink-0 grid-cols-2 gap-2.5 overflow-visible md:-mx-10 md:w-[calc(100%+5rem)] lg:mx-0 lg:w-full lg:max-w-lg">
+              <div className="grid w-full shrink-0 grid-cols-1 gap-8 overflow-visible md:-mx-10 md:w-[calc(100%+5rem)] md:grid-cols-2 md:gap-2.5 lg:mx-0 lg:w-full lg:max-w-lg">
                 <div className="self-start overflow-visible">
                   <Image
                     src="/about-ania-card.png"
                     alt="Ania. Artystka, mama na codzień"
                     width={722}
                     height={600}
-                    className="h-auto w-full [filter:drop-shadow(0_3px_0_rgba(30,30,30,0.22))] lg:ml-[-20.7%] lg:w-[120.7%] lg:max-w-none"
+                    className="h-auto w-full [filter:drop-shadow(0_2px_0_rgba(30,30,30,0.4))] lg:ml-[-20.7%] lg:w-[120.7%] lg:max-w-none"
                   />
                 </div>
-                <div className="mt-6 self-start overflow-visible">
+                <div className="self-start overflow-visible md:mt-6">
                   <Image
                     src="/about-pati-card.png"
                     alt="Pati. Też mama, góry to jej drugi dom"
                     width={770}
                     height={600}
-                    className="h-auto w-full [filter:drop-shadow(0_3px_0_rgba(30,30,30,0.22))] lg:w-[128.8%] lg:max-w-none"
+                    className="h-auto w-full [filter:drop-shadow(0_2px_0_rgba(30,30,30,0.4))] lg:w-[128.8%] lg:max-w-none"
                   />
                 </div>
               </div>
