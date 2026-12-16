@@ -107,27 +107,6 @@ h3 {
   }
 }
 
-.bulb-ray {
-  animation: bulb-ray-twinkle 1.4s ease-in-out infinite;
-}
-
-@keyframes bulb-ray-twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.18;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bulb-ray {
-    animation: none;
-  }
-}
-
 /* Lekka siatka — delikatne tło, nie dominanta */
 .bg-tile-grid {
   background-image:

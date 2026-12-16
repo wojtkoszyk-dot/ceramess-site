@@ -33,8 +33,6 @@ export const pl: Dictionary = {
       "Zaczęło się od pasji do tworzenia, głowy pełnej pomysłów i chęci robienia rzeczy po swojemu. Tak powstał Ferwor – nasza mała przestrzeń na kreatywność, eksperymenty i wszystko to, co piękne.",
       "Mamy nadzieję, że Ty też dasz się wciągnąć w ten ferwor!",
     ],
-    aniaWords: ["ania –", "artystka"],
-    patrycjaWords: ["patrycja –", "sto", "na", "pomysłów", "minutę"],
   },
   offer: {
     label: "Oferta",
@@ -47,16 +45,19 @@ export const pl: Dictionary = {
     uses: [
       {
         label: "ściana",
+        icon: "/offer-icons/sciana.png?v=3",
         image: "/offer-uses/sciana-kuchnia.jpg",
         imageAlt: "Kuchnia z kafelkami Ceramess na ścianie",
       },
       {
         label: "obraz",
+        icon: "/offer-icons/obraz.png?v=3",
         image: "/offer-uses/obraz-kompozycja.jpg",
         imageAlt: "Kompozycja kafli Ceramess",
       },
       {
         label: "sztuka",
+        icon: "/offer-icons/sztuka.png?v=3",
         image: "/offer-uses/sztuka-plytki.jpg",
         imageAlt: "Cztery ręcznie zdobione kafle Ceramess",
       },

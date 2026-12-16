@@ -1,5 +1,6 @@
 export type OfferUse = {
   label: string;
+  icon: string;
   image?: string;
   imageAlt?: string;
 };
@@ -32,8 +33,6 @@ export type Dictionary = {
     label: string;
     title: string;
     paragraphs: string[];
-    aniaWords: string[];
-    patrycjaWords: string[];
   };
   offer: {
     label: string;

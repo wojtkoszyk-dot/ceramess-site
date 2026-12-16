@@ -6,13 +6,14 @@ import type { Locale } from "@/i18n/config";
 
 type LocaleSwitcherProps = {
   locale: Locale;
+  size?: "compact" | "desktop";
 };
 
 function setLocaleCookie(locale: Locale) {
   document.cookie = `locale=${locale};path=/;max-age=31536000;sameSite=lax`;
 }
 
-export function LocaleSwitcher({ locale }: LocaleSwitcherProps) {
+export function LocaleSwitcher({ locale, size = "compact" }: LocaleSwitcherProps) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
@@ -34,9 +35,9 @@ export function LocaleSwitcher({ locale }: LocaleSwitcherProps) {
       <button
         type="button"
         onClick={() => switchLocale("pl")}
-        className={`px-1.5 text-[0.6875rem] font-medium transition-colors ${
-          locale === "pl" ? "text-white" : "text-[#e4c9da] hover:text-white"
-        }`}
+        className={`px-1.5 font-medium transition-colors ${
+          size === "desktop" ? "text-xs" : "text-[0.6875rem]"
+        } ${locale === "pl" ? "text-white" : "text-[#e4c9da] hover:text-white"}`}
         aria-pressed={locale === "pl"}
       >
         PL
@@ -47,9 +48,9 @@ export function LocaleSwitcher({ locale }: LocaleSwitcherProps) {
       <button
         type="button"
         onClick={() => switchLocale("en")}
-        className={`px-1.5 text-[0.6875rem] font-medium transition-colors ${
-          locale === "en" ? "text-white" : "text-[#e4c9da] hover:text-white"
-        }`}
+        className={`px-1.5 font-medium transition-colors ${
+          size === "desktop" ? "text-xs" : "text-[0.6875rem]"
+        } ${locale === "en" ? "text-white" : "text-[#e4c9da] hover:text-white"}`}
         aria-pressed={locale === "en"}
         disabled={pending}
       >

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { Dictionary } from "@/i18n/types";
 
 type ProcessStepsProps = {
@@ -15,15 +15,32 @@ type Drag = {
   axis: "x" | "y" | null;
 };
 
+const DESKTOP_QUERY = "(min-width: 1024px)";
+const DESKTOP_VISIBLE = 3;
+
 export function ProcessSteps({ steps }: ProcessStepsProps) {
   const [index, setIndex] = useState(0);
   const [offset, setOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [visible, setVisible] = useState(1);
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<Drag | null>(null);
+  const pageCount = Math.max(1, steps.length - visible + 1);
+
+  useEffect(() => {
+    const media = window.matchMedia(DESKTOP_QUERY);
+    const apply = () => setVisible(media.matches ? DESKTOP_VISIBLE : 1);
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    setIndex((current) => Math.min(current, pageCount - 1));
+  }, [pageCount]);
 
   const goTo = (next: number) => {
-    setIndex(Math.max(0, Math.min(steps.length - 1, next)));
+    setIndex(Math.max(0, Math.min(pageCount - 1, next)));
   };
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -57,7 +74,7 @@ export function ProcessSteps({ steps }: ProcessStepsProps) {
       }
     }
 
-    const atEdge = (index === 0 && dx > 0) || (index === steps.length - 1 && dx < 0);
+    const atEdge = (index === 0 && dx > 0) || (index === pageCount - 1 && dx < 0);
     const limited = atEdge ? dx * 0.3 : dx;
     drag.dx = limited;
     setDragging(true);
@@ -84,7 +101,7 @@ export function ProcessSteps({ steps }: ProcessStepsProps) {
     <div className="mb-[2em] mt-[calc(3.5rem+2em)] text-[1.875rem] leading-[1.08] md:text-5xl lg:mt-[calc(4rem+2em)]">
       <div
         ref={viewportRef}
-        className="touch-pan-y cursor-grab overflow-hidden select-none active:cursor-grabbing"
+        className="touch-pan-y cursor-grab select-none overflow-hidden pt-5 active:cursor-grabbing"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={finishDrag}
@@ -94,54 +111,34 @@ export function ProcessSteps({ steps }: ProcessStepsProps) {
           className={`flex ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             dragging ? "transition-none" : "transition-transform duration-700"
           }`}
-          style={{ transform: `translateX(calc(-${index * 100}% + ${offset}px))` }}
+          style={{ transform: `translateX(calc(-${index * (100 / visible)}% + ${offset}px))` }}
         >
           {steps.map((step, stepIndex) => (
             <li
               key={step.num}
-              aria-hidden={stepIndex !== index}
-              className="relative w-full shrink-0 px-4 text-center"
+              aria-hidden={stepIndex < index || stepIndex >= index + visible}
+              className="relative w-full shrink-0 px-4 text-center lg:w-1/3"
             >
               {step.num === "01" ? (
-                <svg
-                  aria-hidden
-                  viewBox="0 0 72 72"
+                <img
+                  src="/process-idea.png?v=4"
+                  alt=""
                   className="pointer-events-none absolute left-1/2 top-0 w-[4.025rem] -translate-x-[calc(100%+3.4rem)] -translate-y-1.5 -rotate-[18deg] md:w-[5.075rem]"
-                >
-                  <g stroke="#e4c9da" strokeWidth="2.6" strokeLinecap="round">
-                    {[
-                      "M6 34h7",
-                      "M14.5 14.5l5 5",
-                      "M36 4v7",
-                      "M57.5 14.5l-5 5",
-                      "M59 34h7",
-                      "M56 52.5l-4.2-4.6",
-                      "M16 52.5l4.2-4.6",
-                    ].map((d) => (
-                      <path
-                        key={d}
-                        d={d}
-                        className="bulb-ray"
-                      />
-                    ))}
-                  </g>
-                  <path
-                    fill="#e4c9da"
-                    d="M36 15.5c-7.4 0-13.4 5.8-13.4 13.1 0 4.6 2.4 8 4.8 10.2 1.5 1.4 2.4 2.8 2.4 4.5V45h12.4v-1.7c0-1.7.9-3.1 2.4-4.5 2.4-2.2 4.8-5.6 4.8-10.2 0-7.3-6-13.1-13.4-13.1Z"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#fff"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M30.6 35.4c0-5.2 2.4-5.2 2.4 0s2.4 5.2 2.4 0 2.4-5.2 2.4 0 2.4 5.2 2.4 0M36 35.4V41.4"
-                  />
-                  <path
-                    fill="#e4c9da"
-                    d="M29.4 46.2h13.2v2.3c0 .7-.5 1.2-1.1 1.2H30.5c-.6 0-1.1-.5-1.1-1.2v-2.3Zm1.3 5h10.6v2.2c0 .6-.4 1-.9 1h-8.8c-.5 0-.9-.4-.9-1V51.2Zm1.3 4.5h8v1.9c0 .9-.8 1.7-2.1 1.7h-3.8c-1.3 0-2.1-.8-2.1-1.7v-1.9Z"
-                  />
-                </svg>
+                />
+              ) : null}
+              {step.num === "02" ? (
+                <img
+                  src="/process-project.png?v=3"
+                  alt=""
+                  className="pointer-events-none absolute left-1/2 top-0 w-[4.025rem] translate-x-[4rem] -translate-y-1.5 rotate-[15deg] md:w-[5.075rem]"
+                />
+              ) : null}
+              {step.num === "04" ? (
+                <img
+                  src="/process-ready.png?v=6"
+                  alt=""
+                  className="pointer-events-none absolute left-1/2 top-0 w-[4.025rem] translate-x-[4.26rem] -translate-y-1.5 rotate-[15deg] md:w-[5.075rem]"
+                />
               ) : null}
               <span className="block font-poppins text-[6rem] font-extrabold leading-none text-accent lg:text-[6.5rem]">
                 {step.num}
@@ -158,15 +155,20 @@ export function ProcessSteps({ steps }: ProcessStepsProps) {
       </div>
 
       <div className="mt-6 flex items-center justify-center gap-1">
-        {steps.map((step, stepIndex) => {
-          const active = stepIndex === index;
+        {Array.from({ length: pageCount }, (_, pageIndex) => {
+          const active = pageIndex === index;
+          const shown = steps.slice(pageIndex, pageIndex + visible);
+          const label =
+            shown.length === 1
+              ? `${shown[0].num} ${shown[0].keyword}`
+              : shown.map((step) => `${step.num} ${step.keyword}`).join(", ");
           return (
             <button
-              key={step.num}
+              key={pageIndex}
               type="button"
               aria-current={active ? "true" : undefined}
-              aria-label={`${step.num} ${step.keyword}`}
-              onClick={() => goTo(stepIndex)}
+              aria-label={label}
+              onClick={() => goTo(pageIndex)}
               className="flex size-8 items-center justify-center"
             >
               <span

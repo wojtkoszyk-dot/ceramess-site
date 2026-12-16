@@ -32,19 +32,6 @@ function ContactTitle({ title }: { title: string }) {
   );
 }
 
-const aniaWordPlace = [
-  "absolute left-[3%] top-[3%] -rotate-2",
-  "absolute left-[2%] top-[16%] rotate-1",
-];
-
-const patrycjaWordPlace = [
-  "absolute right-[8%] top-[6%] -rotate-3",
-  "absolute right-[18%] top-[28%] rotate-2",
-  "absolute right-[4%] top-[52%] -rotate-2",
-  "absolute left-[40%] top-[40%]",
-  "absolute right-[10%] top-[70%] rotate-3",
-];
-
 export default async function Home({
   searchParams,
 }: {
@@ -142,45 +129,23 @@ export default async function Home({
                   </p>
                 ))}
               </div>
-              <div className="grid w-full max-w-sm shrink-0 grid-cols-2 gap-2.5">
-                <div className="relative aspect-square self-start overflow-hidden rounded-lg bg-[#5171b3] shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)]">
+              <div className="-mx-5 grid w-[calc(100%+2.5rem)] shrink-0 grid-cols-2 gap-2.5 overflow-visible md:-mx-10 md:w-[calc(100%+5rem)] lg:mx-0 lg:w-full lg:max-w-lg">
+                <div className="self-start overflow-visible">
                   <Image
-                    src="/about-left.jpg"
-                    alt="Ania"
-                    fill
-                    className="object-cover"
-                    sizes="190px"
+                    src="/about-ania-card.png"
+                    alt="Ania. Artystka, mama na codzień"
+                    width={722}
+                    height={600}
+                    className="h-auto w-full [filter:drop-shadow(0_3px_0_rgba(30,30,30,0.22))] lg:ml-[-20.7%] lg:w-[120.7%] lg:max-w-none"
                   />
-                  <div className="pointer-events-none absolute inset-0 z-10 font-poppins text-[19.5px] leading-none font-black text-[#5171b3] [text-shadow:0_1px_8px_rgba(20,20,20,0.75)] sm:text-[21.5px]">
-                    {t.about.aniaWords.map((word, index) => (
-                      <span key={word} className={aniaWordPlace[index]}>
-                        {word}
-                      </span>
-                    ))}
-                  </div>
                 </div>
-                <div className="relative mt-6 aspect-square self-start overflow-hidden rounded-lg shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)]">
+                <div className="mt-6 self-start overflow-visible">
                   <Image
-                    src="/about-right.jpg"
-                    alt="Patrycja na tle gór"
-                    fill
-                    className="object-cover object-[22%_center]"
-                    sizes="190px"
-                  />
-                  <div className="pointer-events-none absolute inset-0 z-10 font-poppins text-[19.5px] leading-none font-black text-[#e4c9da] [text-shadow:0_1px_8px_rgba(20,20,20,0.75)] sm:text-[21.5px]">
-                    {t.about.patrycjaWords.map((word, index) => (
-                      <span key={word} className={patrycjaWordPlace[index]}>
-                        {word}
-                      </span>
-                    ))}
-                  </div>
-                  <Image
-                    src="/about-right-person.png"
-                    alt=""
-                    fill
-                    aria-hidden
-                    className="pointer-events-none z-20 object-cover object-[22%_center]"
-                    sizes="190px"
+                    src="/about-pati-card.png"
+                    alt="Pati. Też mama, góry to jej drugi dom"
+                    width={770}
+                    height={600}
+                    className="h-auto w-full [filter:drop-shadow(0_3px_0_rgba(30,30,30,0.22))] lg:w-[128.8%] lg:max-w-none"
                   />
                 </div>
               </div>
@@ -214,7 +179,7 @@ export default async function Home({
                 }))}
               />
             </OfferMore>
-            <Link href="/kreator" className="btn-accent mt-12 w-full gap-2 !text-sm !font-medium !tracking-normal ![font-family:var(--font-poppins),system-ui,sans-serif]">
+            <Link href="/kreator" className="btn-accent mt-12 w-full gap-2 !text-sm !font-medium !tracking-normal ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-[200px]">
               {t.offer.creator}
               <svg
                 width="12"

@@ -55,16 +55,22 @@ export function OfferMore({
       <h2 className="mt-4 font-poppins text-3xl !font-extrabold !tracking-normal text-dark/80 md:text-5xl">
         {title}
       </h2>
-      <p className="mt-3 max-w-2xl whitespace-pre-line font-mulish text-[16px] font-light text-stone">
+      <p className="mt-3 max-w-2xl whitespace-pre-line font-mulish text-[16px] font-light text-stone md:max-w-[684px]">
         <OfferBody body={bodyWithoutAccent(body, bodyAccent)} mobileHidden={bodyMobileHidden} />
       </p>
       {uses && uses.length > 0 ? <OfferUseTiles uses={uses} /> : null}
       {bodyAccent ? (
         <p
-          className="mt-12 max-w-2xl whitespace-pre-line font-poppins text-2xl font-black text-accent md:text-3xl"
-          style={{ lineHeight: 1.02 }}
+          className="mt-12 max-w-2xl font-poppins text-2xl font-black text-accent md:text-3xl lg:max-w-none lg:text-[34px]"
+          style={{ lineHeight: 1.18 }}
         >
-          {bodyAccent}
+          {bodyAccent.split("\n").map((line, index) => (
+            <span key={line}>
+              {index > 0 ? <br className="lg:hidden" /> : null}
+              {index > 0 ? <span className="hidden lg:inline"> </span> : null}
+              {line}
+            </span>
+          ))}
         </p>
       ) : null}
       {formsNote ? (

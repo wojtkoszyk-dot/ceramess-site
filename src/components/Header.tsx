@@ -56,17 +56,17 @@ export function Header({ locale, nav }: HeaderProps) {
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
-              className={`rounded-full px-3.5 py-2 text-xs transition-colors hover:bg-white/15 hover:text-white ${
+              className={`rounded-full px-3.5 py-2 text-sm transition-colors hover:bg-white/15 hover:text-white ${
                 pathname === link.href ? "text-white" : "text-[#e4c9da]"
               }`}
             >
               {link.label}
             </a>
           ))}
-          <LocaleSwitcher locale={locale} />
+          <LocaleSwitcher locale={locale} size="desktop" />
           <a
             href="/#kontakt"
-            className="font-display ml-2 inline-flex h-9 items-center justify-center rounded-full bg-[#e4c9da] px-4 text-[0.6875rem] font-medium text-[#5171b3] transition-colors hover:bg-white"
+            className="ml-2 inline-flex h-9 items-center justify-center rounded-full bg-[#e4c9da] px-4 text-xs !font-medium !tracking-normal text-[#5171b3] transition-colors hover:bg-white ![font-family:var(--font-poppins),system-ui,sans-serif]"
           >
             {nav.contact}
           </a>

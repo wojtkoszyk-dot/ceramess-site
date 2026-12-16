@@ -33,8 +33,6 @@ export const en: Dictionary = {
       "It started with a passion for creating, a head full of ideas, and the wish to make things our own way. That's how Ferwor came to be – our small space for creativity, experiments, and everything beautiful.",
       "We hope you'll get pulled into this ferwor too!",
     ],
-    aniaWords: ["ania –", "artist"],
-    patrycjaWords: ["patrycja –", "a hundred", "ideas", "a", "minute"],
   },
   offer: {
     label: "Offer",
@@ -47,16 +45,19 @@ export const en: Dictionary = {
     uses: [
       {
         label: "wall",
+        icon: "/offer-icons/sciana.png?v=3",
         image: "/offer-uses/sciana-kuchnia.jpg",
         imageAlt: "A kitchen with Ceramess tiles on the wall",
       },
       {
         label: "picture",
+        icon: "/offer-icons/obraz.png?v=3",
         image: "/offer-uses/obraz-kompozycja.jpg",
         imageAlt: "A composition of Ceramess tiles",
       },
       {
         label: "art",
+        icon: "/offer-icons/sztuka.png?v=3",
         image: "/offer-uses/sztuka-plytki.jpg",
         imageAlt: "Four hand-decorated Ceramess tiles",
       },
