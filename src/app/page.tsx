@@ -32,6 +32,11 @@ function ContactTitle({ title }: { title: string }) {
   );
 }
 
+const aniaWordPlace = [
+  "absolute left-[3%] top-[3%] -rotate-2",
+  "absolute left-[2%] top-[16%] rotate-1",
+];
+
 const patrycjaWordPlace = [
   "absolute right-[8%] top-[6%] -rotate-3",
   "absolute right-[18%] top-[28%] rotate-2",
@@ -146,6 +151,13 @@ export default async function Home({
                     className="object-cover"
                     sizes="190px"
                   />
+                  <div className="pointer-events-none absolute inset-0 z-10 font-poppins text-[19.5px] leading-none font-black text-[#5171b3] [text-shadow:0_1px_8px_rgba(20,20,20,0.75)] sm:text-[21.5px]">
+                    {t.about.aniaWords.map((word, index) => (
+                      <span key={word} className={aniaWordPlace[index]}>
+                        {word}
+                      </span>
+                    ))}
+                  </div>
                 </div>
                 <div className="relative mt-6 aspect-square self-start overflow-hidden rounded-lg shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)]">
                   <Image
@@ -155,7 +167,7 @@ export default async function Home({
                     className="object-cover object-[22%_center]"
                     sizes="190px"
                   />
-                  <div className="pointer-events-none absolute inset-0 z-10 font-poppins text-[20px] leading-none font-medium text-[#e4c9da] [text-shadow:0_1px_8px_rgba(20,20,20,0.75)] sm:text-[22px]">
+                  <div className="pointer-events-none absolute inset-0 z-10 font-poppins text-[19.5px] leading-none font-black text-[#e4c9da] [text-shadow:0_1px_8px_rgba(20,20,20,0.75)] sm:text-[21.5px]">
                     {t.about.patrycjaWords.map((word, index) => (
                       <span key={word} className={patrycjaWordPlace[index]}>
                         {word}
