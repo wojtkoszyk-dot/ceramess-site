@@ -36,7 +36,7 @@ const patrycjaWordPlace = [
   "absolute right-[8%] top-[6%] -rotate-3",
   "absolute right-[18%] top-[28%] rotate-2",
   "absolute right-[4%] top-[52%] -rotate-2",
-  "absolute left-[46%] top-[40%]",
+  "absolute left-[40%] top-[40%]",
   "absolute right-[10%] top-[70%] rotate-3",
 ];
 
@@ -152,10 +152,10 @@ export default async function Home({
                     src="/about-right.jpg"
                     alt="Patrycja na tle gór"
                     fill
-                    className="scale-[1.03] object-cover object-[88%_center]"
+                    className="object-cover object-[22%_center]"
                     sizes="190px"
                   />
-                  <div className="pointer-events-none absolute inset-0 z-10 font-poppins text-[20px] leading-none font-light text-white [text-shadow:0_1px_8px_rgba(20,20,20,0.75)] sm:text-[22px]">
+                  <div className="pointer-events-none absolute inset-0 z-10 font-poppins text-[20px] leading-none font-medium text-[#e4c9da] [text-shadow:0_1px_8px_rgba(20,20,20,0.75)] sm:text-[22px]">
                     {t.about.patrycjaWords.map((word, index) => (
                       <span key={word} className={patrycjaWordPlace[index]}>
                         {word}
@@ -167,7 +167,7 @@ export default async function Home({
                     alt=""
                     fill
                     aria-hidden
-                    className="pointer-events-none z-20 scale-[1.03] object-cover object-[88%_center]"
+                    className="pointer-events-none z-20 object-cover object-[22%_center]"
                     sizes="190px"
                   />
                 </div>

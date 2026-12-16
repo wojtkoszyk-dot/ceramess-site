@@ -1,25 +1,100 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import type { Dictionary } from "@/i18n/types";
 
 type ProcessStepsProps = {
   steps: Dictionary["process"]["steps"];
 };
 
+type Drag = {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  dx: number;
+  axis: "x" | "y" | null;
+};
+
 export function ProcessSteps({ steps }: ProcessStepsProps) {
   const [index, setIndex] = useState(0);
+  const [offset, setOffset] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<Drag | null>(null);
 
   const goTo = (next: number) => {
     setIndex(Math.max(0, Math.min(steps.length - 1, next)));
   };
 
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      dx: 0,
+      axis: null,
+    };
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || event.pointerId !== drag.pointerId) return;
+
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    if (drag.axis === null) {
+      if (Math.hypot(dx, dy) < 8) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (drag.axis === "y") {
+        dragRef.current = null;
+        return;
+      }
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // The pointer can end before capture, and the drag still follows the element.
+      }
+    }
+
+    const atEdge = (index === 0 && dx > 0) || (index === steps.length - 1 && dx < 0);
+    const limited = atEdge ? dx * 0.3 : dx;
+    drag.dx = limited;
+    setDragging(true);
+    setOffset(limited);
+  };
+
+  const finishDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    dragRef.current = null;
+
+    if (drag.axis === "x") {
+      const width = viewportRef.current?.clientWidth ?? 1;
+      const threshold = Math.min(64, width * 0.16);
+      if (drag.dx <= -threshold) goTo(index + 1);
+      else if (drag.dx >= threshold) goTo(index - 1);
+    }
+
+    setDragging(false);
+    setOffset(0);
+  };
+
   return (
     <div className="mb-[2em] mt-[calc(3.5rem+2em)] text-[1.875rem] leading-[1.08] md:text-5xl lg:mt-[calc(4rem+2em)]">
-      <div className="overflow-hidden">
+      <div
+        ref={viewportRef}
+        className="touch-pan-y cursor-grab overflow-hidden select-none active:cursor-grabbing"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+      >
         <ol
-          className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-          style={{ transform: `translateX(-${index * 100}%)` }}
+          className={`flex ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            dragging ? "transition-none" : "transition-transform duration-700"
+          }`}
+          style={{ transform: `translateX(calc(-${index * 100}% + ${offset}px))` }}
         >
           {steps.map((step, stepIndex) => (
             <li
