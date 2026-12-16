@@ -86,7 +86,6 @@ export const en: Dictionary = {
   process: {
     label: "Process",
     title: "Behind the Tiles",
-    body: "See how we work. From idea to finished tile. Every stage matters.",
     steps: [
       {
         num: "01",
@@ -114,7 +113,6 @@ export const en: Dictionary = {
     label: "Contact",
     title: "Got an\nidea?",
     body: "If your choice is more than tiles, write to us.",
-    emphasis: "more than tiles",
     newsletter: "Join our newsletter!",
     newsletterMobile: "Join the newsletter!",
     newsletterBody:

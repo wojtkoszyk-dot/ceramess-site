@@ -34,7 +34,7 @@ export function NewsletterForm({
         />
         <button
           type="submit"
-          className="font-mulish inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[#5171b3] px-7 text-xs font-medium text-white transition-colors hover:bg-[#456099]"
+          className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[#5171b3] px-7 text-xs !font-medium !tracking-normal text-white transition-colors hover:bg-[#456099] ![font-family:var(--font-poppins),system-ui,sans-serif]"
         >
           {joinLabel}
         </button>

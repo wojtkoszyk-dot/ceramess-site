@@ -60,7 +60,6 @@ export type Dictionary = {
   process: {
     label: string;
     title: string;
-    body: string;
     steps: Array<{
       num: string;
       keyword: string;
@@ -71,7 +70,6 @@ export type Dictionary = {
     label: string;
     title: string;
     body: string;
-    emphasis: string;
     newsletter: string;
     newsletterMobile: string;
     newsletterBody: string;

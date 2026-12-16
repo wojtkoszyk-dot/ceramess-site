@@ -32,19 +32,6 @@ function ContactTitle({ title }: { title: string }) {
   );
 }
 
-function ContactBody({ text, emphasis }: { text: string; emphasis: string }) {
-  const index = text.indexOf(emphasis);
-  if (index === -1) return text;
-
-  return (
-    <>
-      {text.slice(0, index)}
-      <span className="font-medium">{emphasis}</span>
-      {text.slice(index + emphasis.length)}
-    </>
-  );
-}
-
 const patrycjaWordPlace = [
   "absolute right-[8%] top-[6%] -rotate-3",
   "absolute right-[18%] top-[28%] rotate-2",
@@ -85,12 +72,12 @@ export default async function Home({
               </p>
             </div>
 
-            <div className="animate-fade-up-delay-2 mt-8 flex w-full flex-col gap-2.5">
-              <Link href="/kreator" className="btn-accent w-full gap-2 !text-base !font-medium !tracking-normal !text-[#e4c9da] shadow-[0_3px_8px_-4px_rgba(30,30,30,0.28)] ![font-family:var(--font-poppins),system-ui,sans-serif]">
+            <div className="animate-fade-up-delay-2 mt-8 flex w-full flex-col gap-2.5 md:items-start">
+              <Link href="/kreator" className="btn-accent w-full gap-2 !text-sm !font-medium !tracking-normal !text-[#e4c9da] shadow-[0_3px_8px_-4px_rgba(30,30,30,0.28)] ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-auto md:min-w-[200px]">
                 {t.hero.ctaTiles}
                 <svg
-                  width="16"
-                  height="16"
+                  width="14"
+                  height="14"
                   viewBox="0 0 12 12"
                   fill="none"
                   aria-hidden
@@ -106,12 +93,12 @@ export default async function Home({
               </Link>
               <a
                 href="#kontakt"
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-transparent bg-[#e4c9da] px-6 text-base !font-normal text-[#5171b3] shadow-[0_3px_8px_-4px_rgba(30,30,30,0.28)] transition-colors hover:bg-white ![font-family:var(--font-poppins),system-ui,sans-serif]"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-transparent bg-[#e4c9da] px-6 !text-sm !font-normal text-[#5171b3] shadow-[0_3px_8px_-4px_rgba(30,30,30,0.28)] transition-colors hover:bg-white ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-auto md:min-w-[200px]"
               >
                 {t.hero.ctaWrite}
                 <svg
-                  width="16"
-                  height="16"
+                  width="14"
+                  height="14"
                   viewBox="0 0 12 12"
                   fill="none"
                   aria-hidden
@@ -131,22 +118,36 @@ export default async function Home({
 
         <section id="o-nas" className="relative -mt-px bg-white pb-16 pt-0 md:pb-24">
           <div className="mx-auto max-w-7xl px-5 md:px-10 lg:px-16">
-            <p className="section-label font-mulish !font-extralight">{t.about.label}</p>
+            <p className="section-label font-mulish !font-light">{t.about.label}</p>
             <h2 className="mt-4 font-poppins text-3xl !font-extrabold !tracking-normal text-dark/80 md:text-5xl">
               {t.about.title}
             </h2>
             <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
               <div className="max-w-2xl space-y-4 text-base text-stone">
-                {t.about.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                {t.about.paragraphs.map((paragraph, index) => (
+                  <p
+                    key={paragraph}
+                    className={
+                      index === t.about.paragraphs.length - 1
+                        ? "font-mulish font-bold text-[#5171b3]"
+                        : undefined
+                    }
+                  >
+                    {paragraph}
+                  </p>
                 ))}
               </div>
               <div className="grid w-full max-w-sm shrink-0 grid-cols-2 gap-2.5">
-                <div
-                  aria-hidden
-                  className="aspect-square self-start rounded-sm bg-[#5171b3] shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)]"
-                />
-                <div className="relative mt-6 aspect-square self-start overflow-hidden rounded-sm shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)]">
+                <div className="relative aspect-square self-start overflow-hidden rounded-lg bg-[#5171b3] shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)]">
+                  <Image
+                    src="/about-left.jpg"
+                    alt="Ania"
+                    fill
+                    className="object-cover"
+                    sizes="190px"
+                  />
+                </div>
+                <div className="relative mt-6 aspect-square self-start overflow-hidden rounded-lg shadow-[0_8px_20px_-8px_rgba(30,30,30,0.35)]">
                   <Image
                     src="/about-right.jpg"
                     alt="Patrycja na tle gór"
@@ -201,7 +202,7 @@ export default async function Home({
                 }))}
               />
             </OfferMore>
-            <Link href="/kreator" className="btn-accent mt-12 gap-2">
+            <Link href="/kreator" className="btn-accent mt-12 w-full gap-2 !text-sm !font-medium !tracking-normal ![font-family:var(--font-poppins),system-ui,sans-serif]">
               {t.offer.creator}
               <svg
                 width="12"
@@ -224,13 +225,10 @@ export default async function Home({
 
         <section id="proces" className="bg-white py-16 md:py-24">
           <div className="mx-auto flex max-w-7xl flex-col px-5 md:px-10 lg:px-16">
-            <p className="section-label font-mulish !font-extralight">{t.process.label}</p>
-            <h2 className="font-display mt-4 text-3xl font-bold text-dark md:text-5xl">
+            <p className="section-label font-mulish !font-light">{t.process.label}</p>
+            <h2 className="mt-4 font-poppins text-3xl !font-extrabold !tracking-normal text-dark/80 md:text-5xl">
               {t.process.title}
             </h2>
-            <p className="font-mulish mt-3 max-w-2xl text-sm font-light text-stone">
-              {t.process.body}
-            </p>
 
             <ProcessSteps steps={t.process.steps} />
           </div>
@@ -238,19 +236,19 @@ export default async function Home({
 
         <section id="kontakt" className="bg-dark py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 text-center md:px-10 lg:px-16 md:text-left">
-            <p className="section-label font-mulish !flex w-full !justify-start !font-extralight !text-[#F3F1E9]/70">
+            <p className="section-label font-mulish !flex w-full !justify-start !font-light !text-[#F3F1E9]/70">
               {t.contact.label}
             </p>
             <div className="mt-4 md:mt-10 md:grid md:grid-cols-2 md:items-start md:gap-x-16">
               <div>
-                <h2 className="font-display text-left text-3xl font-bold !tracking-[0.025em] text-white md:text-5xl">
+                <h2 className="font-poppins text-left text-3xl !font-extrabold !tracking-normal text-white md:text-5xl">
                   <ContactTitle title={t.contact.title} />
                 </h2>
-                <p className="font-mulish mt-3 text-left text-sm font-light text-[#F3F1E9]/70">
-                  <ContactBody text={t.contact.body} emphasis={t.contact.emphasis} />
+                <p className="font-mulish mt-3 text-left text-base font-light text-[#F3F1E9]/70">
+                  {t.contact.body}
                 </p>
                 <div className="mt-8 flex flex-col gap-2.5 md:items-start">
-                  <a href="mailto:kontakt@ceramess.com" className="btn-accent w-full gap-2 !text-sm !tracking-[0.06em] md:w-auto md:min-w-[200px]">
+                  <a href="mailto:kontakt@ceramess.com" className="btn-accent w-full gap-2 !text-sm !font-medium !tracking-normal ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-auto md:min-w-[200px]">
                     <svg
                       width="14"
                       height="14"
@@ -281,7 +279,7 @@ export default async function Home({
                     href="https://www.instagram.com/cera_mess/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-display inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone/30 px-6 !text-sm font-medium !tracking-[0.06em] text-white transition-colors hover:border-accent hover:text-accent md:w-auto md:min-w-[200px]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone/30 px-6 !text-sm !font-medium !tracking-normal text-white transition-colors hover:border-accent hover:text-accent ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-auto md:min-w-[200px]"
                   >
                     <svg
                       width="14"
@@ -309,11 +307,11 @@ export default async function Home({
               </div>
 
               <div className="mt-16 md:mt-0">
-                <h3 className="font-display text-left text-base !font-semibold !tracking-[0.025em] text-white md:text-2xl">
+                <h3 className="font-poppins text-left text-base !font-medium !tracking-normal text-white md:text-2xl">
                   <span className="md:hidden">{t.contact.newsletterMobile}</span>
                   <span className="hidden md:inline">{t.contact.newsletter}</span>
                 </h3>
-                <p className="font-mulish mt-3 text-left text-sm font-light text-[#F3F1E9]/70">
+                <p className="font-mulish mt-3 text-left text-base font-light text-[#F3F1E9]/70">
                   {t.contact.newsletterBody}
                 </p>
                 <NewsletterForm

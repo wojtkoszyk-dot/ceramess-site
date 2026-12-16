@@ -85,23 +85,22 @@ export const pl: Dictionary = {
   },
   process: {
     label: "Proces",
-    title: "Jak powstają Twoje kafle",
-    body: "Zobacz, jak pracujemy. Od pomysłu do gotowego kafla. Każdy etap ma znaczenie.",
+    title: "Tak tworzymy",
     steps: [
       {
         num: "01",
         keyword: "Pomysł",
-        desc: "Zaczynamy od Twojego pomysłu.",
+        desc: "Zaczynamy od Twojego pomysłu, a my dokładamy swoje doświadczenie",
       },
       {
         num: "02",
         keyword: "Projekt",
-        desc: "Wspólnie tworzymy kompozycję. Ty wybierasz geometrię, układ i kolor.",
+        desc: "Wspólnie tworzymy kompozycję. Ty wybierasz geometrię, układ i kolor, a my chętnie podpowiadamy",
       },
       {
         num: "03",
         keyword: "Realizacja",
-        desc: "Ręcznie tworzymy kafle, nadając Twojej idei realną formę.",
+        desc: "Ręcznie tworzymy kafle, nadając Twojej idei realną formę",
       },
       {
         num: "04",
@@ -114,7 +113,6 @@ export const pl: Dictionary = {
     label: "Kontakt",
     title: "Masz\npomysł?",
     body: "Jeśli Twój wybór to więcej niż kafle, napisz do nas.",
-    emphasis: "więcej niż kafle",
     newsletter: "Dołącz do naszego newslettera!",
     newsletterMobile: "Dołącz do newslettera!",
     newsletterBody:

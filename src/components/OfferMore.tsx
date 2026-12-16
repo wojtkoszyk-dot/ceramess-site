@@ -51,28 +51,28 @@ export function OfferMore({
 }: OfferMoreProps) {
   return (
     <div>
-      <p className="section-label font-mulish !font-extralight">{label}</p>
-      <h2 className="font-display mt-4 text-3xl font-bold !tracking-[0.025em] text-dark md:text-5xl">
+      <p className="section-label font-mulish !font-light">{label}</p>
+      <h2 className="mt-4 font-poppins text-3xl !font-extrabold !tracking-normal text-dark/80 md:text-5xl">
         {title}
       </h2>
-      <p className="font-mulish mt-3 max-w-2xl whitespace-pre-line text-sm font-light text-stone">
+      <p className="mt-3 max-w-2xl whitespace-pre-line font-mulish text-[16px] font-light text-stone">
         <OfferBody body={bodyWithoutAccent(body, bodyAccent)} mobileHidden={bodyMobileHidden} />
       </p>
       {uses && uses.length > 0 ? <OfferUseTiles uses={uses} /> : null}
       {bodyAccent ? (
         <p
-          className="font-display mt-12 max-w-2xl whitespace-pre-line text-2xl font-medium text-accent md:text-3xl"
+          className="mt-12 max-w-2xl whitespace-pre-line font-poppins text-2xl font-black text-accent md:text-3xl"
           style={{ lineHeight: 1.02 }}
         >
           {bodyAccent}
         </p>
       ) : null}
       {formsNote ? (
-        <p className="font-mulish mt-16 max-w-2xl text-sm font-light text-stone md:mt-4">{formsNote}</p>
+        <p className="mt-16 max-w-2xl font-mulish text-[16px] font-light text-stone md:mt-4">{formsNote}</p>
       ) : null}
       <div className="mt-8 w-full md:w-1/3">{children}</div>
       {geometryBody ? (
-        <p className="mt-6 whitespace-pre-line font-sans text-sm font-light text-stone md:font-[family-name:var(--font-righteous)] md:text-2xl md:font-medium md:leading-[1.08] md:tracking-[-0.03em]">
+        <p className="mt-6 whitespace-pre-line font-mulish text-[16px] font-light text-stone">
           {geometryBody}
         </p>
       ) : null}
