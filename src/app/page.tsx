@@ -65,7 +65,7 @@ export default async function Home({
             </div>
 
             <div className="animate-fade-up-delay-2 mt-8 flex w-full flex-col gap-2.5 md:items-start">
-              <Link href="/kreator" className="btn-accent w-full gap-2 !text-sm !font-medium !tracking-normal !text-[#e4c9da] shadow-[0_3px_8px_-4px_rgba(30,30,30,0.28)] ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-auto md:min-w-[200px]">
+              <Link href="/kreator" className="btn-accent w-full gap-2 !text-sm !font-medium !tracking-normal shadow-[0_3px_8px_-4px_rgba(30,30,30,0.28)] ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-auto md:min-w-[200px]">
                 {t.hero.ctaTiles}
                 <svg
                   width="14"
@@ -114,8 +114,8 @@ export default async function Home({
             <h2 className="mt-4 font-poppins text-3xl !font-extrabold !tracking-normal text-dark/80 md:text-5xl">
               {t.about.title}
             </h2>
-            <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-              <div className="max-w-2xl space-y-4 text-base text-stone">
+            <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-12">
+              <div className="min-w-0 max-w-2xl flex-[1.15] space-y-4 text-base text-stone">
                 {t.about.paragraphs.map((paragraph, index) => (
                   <p
                     key={paragraph}
@@ -129,25 +129,14 @@ export default async function Home({
                   </p>
                 ))}
               </div>
-              <div className="grid w-full shrink-0 grid-cols-1 gap-8 overflow-visible md:-mx-10 md:w-[calc(100%+5rem)] md:grid-cols-2 md:gap-2.5 lg:mx-0 lg:w-full lg:max-w-lg">
-                <div className="self-start overflow-visible">
-                  <Image
-                    src="/about-ania-card.png"
-                    alt="Ania. Artystka, mama na codzień"
-                    width={722}
-                    height={600}
-                    className="h-auto w-full [filter:drop-shadow(0_2px_0_rgba(30,30,30,0.4))] lg:ml-[-20.7%] lg:w-[120.7%] lg:max-w-none"
-                  />
-                </div>
-                <div className="self-start overflow-visible md:mt-6">
-                  <Image
-                    src="/about-pati-card.png"
-                    alt="Pati. Też mama, góry to jej drugi dom"
-                    width={770}
-                    height={600}
-                    className="h-auto w-full [filter:drop-shadow(0_2px_0_rgba(30,30,30,0.4))] lg:w-[128.8%] lg:max-w-none"
-                  />
-                </div>
+              <div className="min-w-0 flex-1">
+                <Image
+                  src="/about-duet.png"
+                  alt="Cześć! Tu Ania i tutaj Pati."
+                  width={1872}
+                  height={874}
+                  className="h-auto w-full"
+                />
               </div>
             </div>
           </div>
@@ -256,7 +245,7 @@ export default async function Home({
                     href="https://www.instagram.com/cera_mess/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone/30 px-6 !text-sm !font-medium !tracking-normal text-white transition-colors hover:border-accent hover:text-accent ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-auto md:min-w-[200px]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#e4c9da] px-6 !text-sm !font-medium !tracking-normal text-[#5171b3] transition-colors hover:bg-white ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-auto md:min-w-[200px]"
                   >
                     <svg
                       width="14"
