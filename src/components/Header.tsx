@@ -38,7 +38,7 @@ export function Header({ locale, nav }: HeaderProps) {
         scrolled ? "shadow-[0_8px_32px_-12px_rgba(20,30,60,0.28)]" : ""
       }`}
     >
-      <div className="relative z-20 mx-auto flex h-12 max-w-7xl items-center justify-between px-5 md:h-14 md:px-10 lg:px-16">
+      <div className="relative z-20 mx-auto flex h-[57.6px] max-w-7xl items-center justify-between px-5 md:h-14 md:px-10 lg:px-16">
         <Link href="/#hero" className="relative z-30 shrink-0 isolate">
           <Image
             src="/logo-ferwor.png"
@@ -46,7 +46,7 @@ export function Header({ locale, nav }: HeaderProps) {
             width={466}
             height={121}
             priority
-            className="relative z-30 h-[16px] w-auto md:h-[19px]"
+            className="relative z-30 h-[19.2px] w-auto md:h-[19px]"
           />
         </Link>
 
@@ -56,9 +56,7 @@ export function Header({ locale, nav }: HeaderProps) {
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
-              className={`rounded-full px-3.5 py-2 text-sm transition-colors hover:bg-white/15 hover:text-white ${
-                pathname === link.href ? "text-white" : "text-[#e4c9da]"
-              }`}
+              className="rounded-full px-3.5 py-2 text-sm text-[#e4c9da] transition-colors hover:bg-white/15 hover:text-white"
             >
               {link.label}
             </a>
@@ -72,24 +70,24 @@ export function Header({ locale, nav }: HeaderProps) {
           </a>
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-[9.6px] md:hidden">
           <LocaleSwitcher locale={locale} />
           <button
             type="button"
             aria-label={open ? nav.closeMenu : nav.openMenu}
             aria-expanded={open}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 transition-colors"
+            className="flex h-[38.4px] w-[38.4px] items-center justify-center rounded-full border border-white/30 transition-colors"
             onClick={() => setOpen(!open)}
           >
-            <span className="relative h-2.5 w-3.5">
+            <span className="relative h-3 w-[16.8px]">
               <span
-                className={`absolute left-0 h-px w-full bg-[#e4c9da] transition-all ${open ? "top-1 rotate-45" : "top-0"}`}
+                className={`absolute left-0 h-[1.2px] w-full bg-[#e4c9da] transition-all ${open ? "top-[4.8px] rotate-45" : "top-0"}`}
               />
               <span
-                className={`absolute left-0 top-1 h-px w-full bg-[#e4c9da] transition-all ${open ? "opacity-0" : ""}`}
+                className={`absolute left-0 top-[4.8px] h-[1.2px] w-full bg-[#e4c9da] transition-all ${open ? "opacity-0" : ""}`}
               />
               <span
-                className={`absolute left-0 h-px w-full bg-[#e4c9da] transition-all ${open ? "top-1 -rotate-45" : "top-2.5"}`}
+                className={`absolute left-0 h-[1.2px] w-full bg-[#e4c9da] transition-all ${open ? "top-[4.8px] -rotate-45" : "top-3"}`}
               />
             </span>
           </button>
@@ -106,9 +104,7 @@ export function Header({ locale, nav }: HeaderProps) {
                   className={`nav-mobile-link block rounded-xl px-3 py-2.5 font-mulish text-[16px] transition-colors hover:bg-[#456099] ${
                     link.href === "/#kontakt"
                       ? "font-bold text-white"
-                      : pathname === link.href
-                        ? "font-light text-white"
-                        : "font-light text-[#e4c9da] hover:text-white"
+                      : "font-light text-[#e4c9da] hover:text-white"
                   }`}
                   onClick={() => setOpen(false)}
                 >

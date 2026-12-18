@@ -28,16 +28,17 @@ export function LocaleSwitcher({ locale, size = "compact" }: LocaleSwitcherProps
 
   return (
     <div
-      className="flex scale-[0.85] items-center gap-1.5 rounded-full border border-white/30 px-2 py-1 origin-center"
+      className="flex origin-center items-center gap-1.5 rounded-full border border-white/30 px-2 py-1"
+      style={{ transform: size === "desktop" ? "scale(0.85)" : "scale(1.02)" }}
       role="group"
       aria-label="Language"
     >
       <button
         type="button"
         onClick={() => switchLocale("pl")}
-        className={`px-1.5 font-medium transition-colors ${
+        className={`px-1.5 transition-colors ${
           size === "desktop" ? "text-xs" : "text-[0.6875rem]"
-        } ${locale === "pl" ? "text-white" : "text-[#e4c9da] hover:text-white"}`}
+        } ${locale === "pl" ? "font-bold text-white" : "font-medium text-[#e4c9da] hover:text-white"}`}
         aria-pressed={locale === "pl"}
       >
         PL
@@ -48,9 +49,9 @@ export function LocaleSwitcher({ locale, size = "compact" }: LocaleSwitcherProps
       <button
         type="button"
         onClick={() => switchLocale("en")}
-        className={`px-1.5 font-medium transition-colors ${
+        className={`px-1.5 transition-colors ${
           size === "desktop" ? "text-xs" : "text-[0.6875rem]"
-        } ${locale === "en" ? "text-white" : "text-[#e4c9da] hover:text-white"}`}
+        } ${locale === "en" ? "font-bold text-white" : "font-medium text-[#e4c9da] hover:text-white"}`}
         aria-pressed={locale === "en"}
         disabled={pending}
       >
