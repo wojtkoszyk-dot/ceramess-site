@@ -163,21 +163,27 @@ export default async function Home({
               geometryBody={t.offer.geometryBody}
             >
               <div className="flex flex-col gap-8">
-                <figure className="flex w-full items-center gap-4">
-                  <figcaption className="w-[7.5rem] shrink-0 text-left font-poppins text-base font-light text-dark/80">
-                    {t.offer.formsBase}
+                <figure className="flex w-full items-center gap-10">
+                  <figcaption className="w-[7.5rem] shrink-0">
+                    <span className="flex h-10 w-full cursor-default select-none items-center justify-center rounded-full border border-[#5171b3] font-poppins text-sm font-light text-[#5171b3]">
+                      {t.offer.formsBase}
+                    </span>
                   </figcaption>
                   <OfferFormTiles />
                 </figure>
-                <figure className="flex w-full items-center gap-4">
-                  <figcaption className="w-[7.5rem] shrink-0 text-left font-poppins text-base font-light text-dark/80">
-                    {t.offer.formsInverse}
+                <figure className="flex w-full items-center gap-10">
+                  <figcaption className="w-[7.5rem] shrink-0">
+                    <span className="flex h-10 w-full cursor-default select-none items-center justify-center rounded-full border border-[#5171b3] font-poppins text-sm font-light text-[#5171b3]">
+                      {t.offer.formsInverse}
+                    </span>
                   </figcaption>
                   <OfferFormTiles variant="inverse" />
                 </figure>
-                <figure className="flex w-full items-center gap-4">
-                  <figcaption className="w-[7.5rem] shrink-0 text-left font-poppins text-base font-light text-dark/80">
-                    {t.offer.formsComplement}
+                <figure className="flex w-full items-center gap-10">
+                  <figcaption className="w-[7.5rem] shrink-0">
+                    <span className="flex h-10 w-full cursor-default select-none items-center justify-center rounded-full border border-[#5171b3] font-poppins text-sm font-light text-[#5171b3]">
+                      {t.offer.formsComplement}
+                    </span>
                   </figcaption>
                   <OfferFormTiles variant="complement" />
                 </figure>

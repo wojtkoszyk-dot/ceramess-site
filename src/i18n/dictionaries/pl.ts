@@ -41,7 +41,7 @@ export const pl: Dictionary = {
     bodyMobileHidden: "",
     bodyAccent: "To Ty decydujesz,\nczym staną się w\nTwojej przestrzeni.",
     formsNote:
-      "Poznaj nasze formy i stwórz z nich własną kompozycję. Otwórz kreator i decyduj.",
+      "Trzy formy, mnóstwo możliwości. Łącz je po swojemu i twórz własne kompozycje.",
     uses: [
       {
         label: "ściana",
