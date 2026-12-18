@@ -95,12 +95,15 @@ export type Dictionary = {
     across: string;
     down: string;
     color: string;
+    colorBase: string;
+    colorComplement: string;
     design: string;
     hint: string;
     yours: string;
     shuffle: string;
     undo: string;
     save: string;
+    home: string;
     clear: string;
     pdfSize: string;
     pdfGlaze: string;

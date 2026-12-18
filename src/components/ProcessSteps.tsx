@@ -121,23 +121,30 @@ export function ProcessSteps({ steps }: ProcessStepsProps) {
             >
               {step.num === "01" ? (
                 <img
-                  src="/process-idea.png?v=4"
+                  src="/process-idea.png?v=9"
                   alt=""
-                  className="pointer-events-none absolute left-1/2 top-0 w-[4.025rem] -translate-x-[calc(100%+3.4rem)] -translate-y-1.5 -rotate-[18deg] md:w-[5.075rem]"
+                  className="pointer-events-none absolute left-1/2 top-0 w-[2.58rem] -translate-x-[calc(100%+3.9rem)] -translate-y-1.5 md:w-[3.25rem] lg:-translate-x-[calc(100%+4.16rem)]"
                 />
               ) : null}
               {step.num === "02" ? (
                 <img
-                  src="/process-project.png?v=3"
+                  src="/process-project.png?v=8"
                   alt=""
-                  className="pointer-events-none absolute left-1/2 top-0 w-[4.025rem] translate-x-[4rem] -translate-y-1.5 rotate-[15deg] md:w-[5.075rem]"
+                  className="pointer-events-none absolute left-1/2 top-0 w-[2.58rem] -translate-x-[calc(100%+4.48rem)] -translate-y-1.5 md:w-[3.25rem] lg:-translate-x-[calc(100%+4.79rem)]"
+                />
+              ) : null}
+              {step.num === "03" ? (
+                <img
+                  src="/process-realize.png?v=2"
+                  alt=""
+                  className="pointer-events-none absolute left-1/2 top-0 w-[2.58rem] -translate-x-[calc(100%+4.6rem)] -translate-y-1.5 md:w-[3.25rem] lg:-translate-x-[calc(100%+4.92rem)]"
                 />
               ) : null}
               {step.num === "04" ? (
                 <img
-                  src="/process-ready.png?v=6"
+                  src="/process-ready.png?v=7"
                   alt=""
-                  className="pointer-events-none absolute left-1/2 top-0 w-[4.025rem] translate-x-[4.26rem] -translate-y-1.5 rotate-[15deg] md:w-[5.075rem]"
+                  className="pointer-events-none absolute left-1/2 top-0 w-[4.025rem] -translate-x-[calc(100%+4.12rem)] -translate-y-1.5 md:w-[5.075rem] md:-translate-x-[calc(100%+3.93rem)] lg:-translate-x-[calc(100%+4.27rem)]"
                 />
               ) : null}
               <span className="block font-poppins text-[6rem] font-extrabold leading-none text-accent lg:text-[6.5rem]">

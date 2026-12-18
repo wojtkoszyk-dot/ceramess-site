@@ -144,6 +144,10 @@ h3 {
   transform: translateY(-1px);
 }
 
+.nav-mobile-link:hover {
+  background-color: #456099;
+}
+
 .btn-outline {
   display: inline-flex;
   align-items: center;

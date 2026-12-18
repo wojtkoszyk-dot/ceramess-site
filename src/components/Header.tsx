@@ -103,12 +103,12 @@ export function Header({ locale, nav }: HeaderProps) {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className={`block rounded-xl px-3 py-2.5 transition-colors ${
+                  className={`nav-mobile-link block rounded-xl px-3 py-2.5 font-mulish text-[16px] transition-colors hover:bg-[#456099] ${
                     link.href === "/#kontakt"
-                      ? "font-display text-sm text-white"
+                      ? "font-bold text-white"
                       : pathname === link.href
-                        ? "text-sm text-white"
-                        : "text-sm text-[#e4c9da] hover:text-white"
+                        ? "font-light text-white"
+                        : "font-light text-[#e4c9da] hover:text-white"
                   }`}
                   onClick={() => setOpen(false)}
                 >

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import Link from "next/link";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 
 type Turn = 0 | 90 | 180 | 270;
 
@@ -29,6 +30,7 @@ type Step = {
   rows: number;
   tileSize: TileSize;
   glazeId: number;
+  lightGlazeId: number;
 };
 
 type TileCreatorProps = {
@@ -39,12 +41,15 @@ type TileCreatorProps = {
   across: string;
   down: string;
   color: string;
+  colorBase: string;
+  colorComplement: string;
   design: string;
   hint: string;
   yours: string;
   shuffle: string;
   undo: string;
   save: string;
+  home: string;
   clear: string;
   pdfSize: string;
   pdfGlaze: string;
@@ -54,8 +59,11 @@ type TileCreatorProps = {
 };
 
 const TILES = [1, 2, 3, 4, 5, 6, 7, 8];
+const PALETTE = [...TILES, 9, 10];
+const PALETTE_ORDER = [...TILES, 10, 9];
 const BLANK_TILE = 8;
 const GLAZES = ["/kreator/szkliwo-1.jpg", "/kreator/szkliwo-2.jpg", "/kreator/szkliwo-3.jpg", "/kreator/szkliwo-4.jpg", "/kreator/szkliwo-5.jpg", "/kreator/szkliwo-6.jpg"];
+const PLAIN_GLAZE = GLAZES.length + 1;
 const MIN_COUNT = 1;
 const MAX_COUNT = 16;
 const CREAM = [240, 238, 226] as const;
@@ -125,18 +133,34 @@ function readProject(): Step | null {
     if (data.tileSize !== 5 && data.tileSize !== 10) return null;
     if (!Number.isInteger(data.cols) || data.cols! < MIN_COUNT || data.cols! > MAX_COUNT) return null;
     if (!Number.isInteger(data.rows) || data.rows! < MIN_COUNT || data.rows! > MAX_COUNT) return null;
-    if (!Number.isInteger(data.glazeId) || data.glazeId! < 1 || data.glazeId! > GLAZES.length) return null;
+    if (!Number.isInteger(data.glazeId) || data.glazeId! < 1 || data.glazeId! > PLAIN_GLAZE) return null;
+    if (
+      data.lightGlazeId != null &&
+      (!Number.isInteger(data.lightGlazeId) || data.lightGlazeId < 1 || data.lightGlazeId > PLAIN_GLAZE)
+    ) {
+      return null;
+    }
     if (!Array.isArray(data.cells) || data.cells.length !== data.cols! * data.rows!) return null;
 
     const cells: Cell[] = [];
     for (const cell of data.cells) {
       if (!cell || typeof cell !== "object") return null;
       const { id, turn } = cell as Cell;
-      if (!Number.isInteger(id) || id < 1 || id > TILES.length || !isTurn(turn)) return null;
+      if (!Number.isInteger(id) || id < 1 || id > PALETTE.length || !isTurn(turn)) return null;
       cells.push({ id, turn });
     }
 
-    return { cells, cols: data.cols!, rows: data.rows!, tileSize: data.tileSize, glazeId: data.glazeId! };
+    const lightGlazeId = data.lightGlazeId ?? PLAIN_GLAZE;
+    const glazeId = data.glazeId === PLAIN_GLAZE ? 1 : data.glazeId!;
+
+    return {
+      cells,
+      cols: data.cols!,
+      rows: data.rows!,
+      tileSize: data.tileSize,
+      glazeId,
+      lightGlazeId,
+    };
   } catch {
     return null;
   }
@@ -168,7 +192,7 @@ function CountField({
           aria-label={`${label} −`}
           disabled={count <= MIN_COUNT}
           onClick={() => step(-1)}
-          className="h-full w-8 cursor-pointer rounded-l-full border-0 bg-transparent font-display text-base text-dark disabled:cursor-default disabled:text-stone/30"
+          className="h-full w-8 cursor-pointer rounded-l-full border-0 bg-transparent font-poppins text-sm font-medium tracking-normal text-dark disabled:cursor-default disabled:text-stone/30"
         >
           −
         </button>
@@ -183,14 +207,14 @@ function CountField({
           onBlur={() => {
             if (parseCount(value) == null) onChange(String(current));
           }}
-          className="h-full w-full [appearance:textfield] border-0 bg-transparent text-center font-display text-sm text-dark outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="h-full w-full [appearance:textfield] border-0 bg-transparent text-center font-poppins text-sm font-medium tracking-normal text-dark outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         <button
           type="button"
           aria-label={`${label} +`}
           disabled={count >= MAX_COUNT}
           onClick={() => step(1)}
-          className="h-full w-8 cursor-pointer rounded-r-full border-0 bg-transparent font-display text-base text-dark disabled:cursor-default disabled:text-stone/30"
+          className="h-full w-8 cursor-pointer rounded-r-full border-0 bg-transparent font-poppins text-sm font-medium tracking-normal text-dark disabled:cursor-default disabled:text-stone/30"
         >
           +
         </button>
@@ -209,7 +233,7 @@ function darkness(red: number, green: number, blue: number) {
 async function loadOriginals() {
   const originals: ImageData[] = [];
 
-  for (const id of TILES) {
+  for (const id of PALETTE) {
     const image = new Image();
     image.src = `/offer-geometry/tile-${id}.png`;
     await image.decode();
@@ -238,13 +262,41 @@ async function loadImageData(src: string) {
   return context.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-function recolorWithGlaze(originals: ImageData[], glaze: ImageData) {
-  const glazeCanvas = document.createElement("canvas");
-  glazeCanvas.width = glaze.width;
-  glazeCanvas.height = glaze.height;
-  const glazeContext = glazeCanvas.getContext("2d");
-  if (!glazeContext) return originals.map(() => "");
-  glazeContext.putImageData(glaze, 0, 0);
+function solidGlaze() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 8;
+  canvas.height = 8;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return new ImageData(8, 8);
+  context.fillStyle = `rgb(${CREAM[0]}, ${CREAM[1]}, ${CREAM[2]})`;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  return context.getImageData(0, 0, canvas.width, canvas.height);
+}
+
+function scaledGlaze(glaze: ImageData, size: number) {
+  const sourceCanvas = document.createElement("canvas");
+  sourceCanvas.width = glaze.width;
+  sourceCanvas.height = glaze.height;
+  const sourceContext = sourceCanvas.getContext("2d");
+  if (!sourceContext) return null;
+  sourceContext.putImageData(glaze, 0, 0);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return null;
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = "high";
+  context.drawImage(sourceCanvas, 0, 0, size, size);
+  return context.getImageData(0, 0, size, size).data;
+}
+
+function recolorWithGlaze(originals: ImageData[], dark: ImageData, light: ImageData) {
+  const size = 640;
+  const darkPixels = scaledGlaze(dark, size);
+  const lightPixels = scaledGlaze(light, size);
+  if (!darkPixels || !lightPixels) return originals.map(() => "");
 
   return originals.map((source) => {
     const sourceCanvas = document.createElement("canvas");
@@ -254,7 +306,6 @@ function recolorWithGlaze(originals: ImageData[], glaze: ImageData) {
     if (!sourceContext) return "";
     sourceContext.putImageData(source, 0, 0);
 
-    const size = 640;
     const maskCanvas = document.createElement("canvas");
     maskCanvas.width = size;
     maskCanvas.height = size;
@@ -268,19 +319,17 @@ function recolorWithGlaze(originals: ImageData[], glaze: ImageData) {
     const canvas = document.createElement("canvas");
     canvas.width = size;
     canvas.height = size;
-    const context = canvas.getContext("2d", { willReadFrequently: true });
+    const context = canvas.getContext("2d");
     if (!context) return "";
-    context.imageSmoothingEnabled = true;
-    context.imageSmoothingQuality = "high";
-    context.drawImage(glazeCanvas, 0, 0, size, size);
-    const colored = context.getImageData(0, 0, size, size);
+    const colored = context.createImageData(size, size);
     const pixels = colored.data;
 
     for (let index = 0; index < pixels.length; index += 4) {
       const mix = darkness(mask[index], mask[index + 1], mask[index + 2]);
-      pixels[index] = CREAM[0] + mix * (pixels[index] - CREAM[0]);
-      pixels[index + 1] = CREAM[1] + mix * (pixels[index + 1] - CREAM[1]);
-      pixels[index + 2] = CREAM[2] + mix * (pixels[index + 2] - CREAM[2]);
+      pixels[index] = lightPixels[index] + mix * (darkPixels[index] - lightPixels[index]);
+      pixels[index + 1] = lightPixels[index + 1] + mix * (darkPixels[index + 1] - lightPixels[index + 1]);
+      pixels[index + 2] = lightPixels[index + 2] + mix * (darkPixels[index + 2] - lightPixels[index + 2]);
+      pixels[index + 3] = 255;
     }
 
     context.putImageData(colored, 0, 0);
@@ -366,12 +415,15 @@ export function TileCreator({
   across,
   down,
   color,
+  colorBase,
+  colorComplement,
   design,
   hint,
   yours,
   shuffle,
   undo: undoLabel,
   save,
+  home,
   clear,
   pdfSize,
   pdfGlaze,
@@ -387,6 +439,7 @@ export function TileCreator({
   const [rows, setRows] = useState(3);
   const [cells, setCells] = useState<Cell[]>(() => fill(5, 3));
   const [glazeId, setGlazeId] = useState(1);
+  const [lightGlazeId, setLightGlazeId] = useState(PLAIN_GLAZE);
   const [canUndo, setCanUndo] = useState(false);
   const [saving, setSaving] = useState(false);
   const [colored, setColored] = useState<string[]>([]);
@@ -397,6 +450,7 @@ export function TileCreator({
   const cellsRef = useRef(cells);
   const tileSizeRef = useRef(tileSize);
   const glazeRef = useRef(glazeId);
+  const lightGlazeRef = useRef(lightGlazeId);
   const pastRef = useRef<Step[]>([]);
   const pushPastRef = useRef<() => void>(() => {});
   const applyRef = useRef<(updater: (current: Cell[]) => Cell[]) => void>(() => {});
@@ -411,6 +465,7 @@ export function TileCreator({
       shapeRef.current = { cols: saved.cols, rows: saved.rows };
       tileSizeRef.current = saved.tileSize;
       glazeRef.current = saved.glazeId;
+      lightGlazeRef.current = saved.lightGlazeId;
       setCells(saved.cells);
       setCols(saved.cols);
       setRows(saved.rows);
@@ -418,6 +473,7 @@ export function TileCreator({
       setRowsText(String(saved.rows));
       setTileSize(saved.tileSize);
       setGlazeId(saved.glazeId);
+      setLightGlazeId(saved.lightGlazeId);
     }
     setReady(true);
   }, []);
@@ -427,12 +483,12 @@ export function TileCreator({
     try {
       localStorage.setItem(
         PROJECT_KEY,
-        JSON.stringify({ cells, cols, rows, tileSize, glazeId }),
+        JSON.stringify({ cells, cols, rows, tileSize, glazeId, lightGlazeId }),
       );
     } catch {
       // Storage can be unavailable in private mode.
     }
-  }, [ready, cells, cols, rows, tileSize, glazeId]);
+  }, [ready, cells, cols, rows, tileSize, glazeId, lightGlazeId]);
 
   useEffect(() => {
     if (!ready) return;
@@ -453,8 +509,10 @@ export function TileCreator({
   }, [ready, colsText, rowsText]);
 
   useEffect(() => {
-    const src = GLAZES[glazeId - 1];
-    if (!src) {
+    const darkSrc = GLAZES[glazeId - 1];
+    const lightPlain = lightGlazeId === PLAIN_GLAZE;
+    const lightSrc = lightPlain ? "" : GLAZES[lightGlazeId - 1];
+    if (!darkSrc || (!lightPlain && !lightSrc)) {
       setColored([]);
       return;
     }
@@ -464,19 +522,21 @@ export function TileCreator({
 
     (async () => {
       if (!originalsRef.current) originalsRef.current = await loadOriginals();
-      const glaze = await loadImageData(src);
-      if (cancel || job !== jobRef.current || !originalsRef.current || !glaze) return;
-      setColored(recolorWithGlaze(originalsRef.current, glaze));
+      const dark = await loadImageData(darkSrc);
+      const light = lightPlain ? solidGlaze() : await loadImageData(lightSrc);
+      if (cancel || job !== jobRef.current || !originalsRef.current || !dark || !light) return;
+      setColored(recolorWithGlaze(originalsRef.current, dark, light));
     })();
 
     return () => {
       cancel = true;
     };
-  }, [glazeId]);
+  }, [glazeId, lightGlazeId]);
 
   cellsRef.current = cells;
   tileSizeRef.current = tileSize;
   glazeRef.current = glazeId;
+  lightGlazeRef.current = lightGlazeId;
 
   function snapshot(): Step {
     return {
@@ -485,6 +545,7 @@ export function TileCreator({
       rows: shapeRef.current.rows,
       tileSize: tileSizeRef.current,
       glazeId: glazeRef.current,
+      lightGlazeId: lightGlazeRef.current,
     };
   }
 
@@ -499,6 +560,7 @@ export function TileCreator({
     shapeRef.current = { cols: step.cols, rows: step.rows };
     tileSizeRef.current = step.tileSize;
     glazeRef.current = step.glazeId;
+    lightGlazeRef.current = step.lightGlazeId;
     setCells(cellsRef.current);
     setCols(step.cols);
     setRows(step.rows);
@@ -506,6 +568,7 @@ export function TileCreator({
     setRowsText(String(step.rows));
     setTileSize(step.tileSize);
     setGlazeId(step.glazeId);
+    setLightGlazeId(step.lightGlazeId);
   }
 
   function commitCells(next: Cell[]) {
@@ -533,6 +596,13 @@ export function TileCreator({
     setGlazeId(id);
   }
 
+  function chooseLightGlaze(id: number) {
+    if (id === lightGlazeRef.current) return;
+    pushPast();
+    lightGlazeRef.current = id;
+    setLightGlazeId(id);
+  }
+
   function chooseTileSize(value: TileSize) {
     if (value === tileSizeRef.current) return;
     pushPast();
@@ -544,7 +614,7 @@ export function TileCreator({
   applyRef.current = (updater) => commitCells(updater(cellsRef.current));
 
   function projectSrc(id: number) {
-    if (colored.length < TILES.length) return `/offer-geometry/tile-${id}.png`;
+    if (colored.length < PALETTE.length) return `/offer-geometry/tile-${id}.png`;
     return colored[id - 1];
   }
 
@@ -592,7 +662,7 @@ export function TileCreator({
         textY += 46;
       });
 
-      const glazeSrc = GLAZES[glazeId - 1];
+      const glazeSrc = glazeId === PLAIN_GLAZE ? "" : GLAZES[glazeId - 1];
       const images = new Map<number, HTMLImageElement>();
       await Promise.all(
         [...new Set(cells.map((cell) => cell.id))].map(async (id) => {
@@ -600,10 +670,15 @@ export function TileCreator({
         }),
       );
       const glazeImage = glazeSrc ? await loadImage(glazeSrc) : null;
-      if (glazeImage) {
-        const swatch = 34;
-        const numberWidth = context.measureText(String(glazeId)).width;
-        context.drawImage(glazeImage, valueX + numberWidth + 16, 188 + 46 - 2, swatch, swatch);
+      const swatch = 34;
+      const numberWidth = context.measureText(String(glazeId)).width;
+      const swatchX = valueX + numberWidth + 16;
+      const swatchY = 188 + 46 - 2;
+      if (glazeId === PLAIN_GLAZE) {
+        context.fillStyle = `rgb(${CREAM[0]}, ${CREAM[1]}, ${CREAM[2]})`;
+        context.fillRect(swatchX, swatchY, swatch, swatch);
+      } else if (glazeImage) {
+        context.drawImage(glazeImage, swatchX, swatchY, swatch, swatch);
       }
 
       const gap = 8;
@@ -748,7 +823,7 @@ export function TileCreator({
 
   return (
     <div className="mt-6 select-none">
-      <p className="font-mulish text-sm font-light text-stone">{sizeLabel}</p>
+      <p className="font-mulish text-[16px] font-light text-stone">{sizeLabel}</p>
       <div className="mt-4 flex flex-wrap gap-2.5">
         {(
           [
@@ -763,8 +838,8 @@ export function TileCreator({
             onClick={() => chooseTileSize(value)}
             className={
               tileSize === value
-                ? "btn-accent cursor-pointer border-0"
-                : "inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-stone/35 bg-white px-6 font-display text-xs font-medium text-dark transition-colors hover:border-accent hover:text-accent"
+                ? "btn-accent cursor-pointer border-0 !text-sm !font-medium !tracking-normal ![font-family:var(--font-poppins),system-ui,sans-serif]"
+                : "inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-stone/35 bg-white px-6 !text-sm !font-medium !tracking-normal text-dark transition-colors ![font-family:var(--font-poppins),system-ui,sans-serif] hover:border-accent hover:text-accent"
             }
           >
             {label}
@@ -773,7 +848,7 @@ export function TileCreator({
       </div>
 
       <div className="mt-14">
-        <p className="font-mulish text-sm font-light text-stone">{gridSize}</p>
+        <p className="font-mulish text-[16px] font-light text-stone">{gridSize}</p>
         <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:gap-10">
           <CountField
             label={down}
@@ -791,7 +866,7 @@ export function TileCreator({
       </div>
 
       <div className="mt-14">
-        <p className="font-mulish text-sm font-light text-stone">{color}</p>
+        <p className="font-mulish text-[16px] font-light text-stone">{colorBase}</p>
         <div className="mt-4 flex flex-wrap gap-1">
           {GLAZES.map((src, index) => {
             const id = index + 1;
@@ -812,36 +887,75 @@ export function TileCreator({
             );
           })}
         </div>
+        <p className="font-mulish mt-10 text-[16px] font-light text-stone">{colorComplement}</p>
+        <div className="mt-4 flex flex-wrap gap-1">
+          <button
+            type="button"
+            aria-pressed={lightGlazeId === PLAIN_GLAZE}
+            aria-label={`${color} 2`}
+            onClick={() => chooseLightGlaze(PLAIN_GLAZE)}
+            className={`size-8 cursor-pointer border-0 bg-[#F0EEE2] p-0 sm:size-9 ${
+              lightGlazeId === PLAIN_GLAZE ? "ring-2 ring-accent ring-offset-2 ring-offset-white" : ""
+            }`}
+          />
+          {[3, 6].map((id) => {
+            const src = GLAZES[id - 1];
+            const selected = lightGlazeId === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={selected}
+                aria-label={`${color} 2 ${id}`}
+                onClick={() => chooseLightGlaze(id)}
+                className={`size-8 cursor-pointer overflow-hidden border-0 bg-[#F3F1E9] p-0 sm:size-9 ${
+                  selected ? "ring-2 ring-accent ring-offset-2 ring-offset-white" : ""
+                }`}
+              >
+                {src ? <img src={src} alt="" className="h-full w-full object-cover" /> : null}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="mt-14">
-        <p className="font-mulish text-sm font-bold text-stone">{design}</p>
-        <p className="font-mulish mt-4 max-w-xl text-sm font-light leading-relaxed text-stone">{hint}</p>
+        <p className="font-poppins text-[18px] font-bold text-stone">{design}</p>
+        <p className="font-mulish mt-4 max-w-xl text-[16px] font-light leading-relaxed text-stone">{hint}</p>
       </div>
 
-      <div className="mx-auto mt-8 grid w-52 grid-cols-4 gap-2.5 sm:w-64">
-        {TILES.map((id) => (
-          <button
-            key={id}
-            type="button"
-            aria-label={`${imageAlt} ${id}`}
-            onPointerDown={(event) => beginDrag(event, { kind: "palette", id }, id, 0)}
-            className="aspect-square cursor-grab touch-none overflow-hidden border-0 bg-[#F3F1E9] p-0 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:cursor-grabbing active:shadow-sm"
-          >
-            <img src={projectSrc(id)} alt="" draggable={false} className="pointer-events-none h-full w-full object-cover" />
-          </button>
-        ))}
-      </div>
-
-      <p className="font-mulish mt-10 text-sm font-light text-stone">{yours}</p>
       <div
-        className="mt-4 grid gap-1"
-        style={{
-          gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-          width: "100%",
-          maxWidth: `${cols * 9.25}rem`,
-        }}
+        className="w-full lg:w-[min(100%,var(--grid-w))]"
+        style={{ "--grid-w": `${cols * 9.25}rem` } as CSSProperties}
       >
+        <div
+          className={`mt-8 grid w-52 grid-cols-4 gap-2.5 sm:w-64 ${
+            cols <= 2
+              ? ""
+              : "mx-auto lg:relative lg:left-1/2 lg:mx-0 lg:-translate-x-1/2"
+          }`}
+        >
+          {PALETTE_ORDER.map((id) => (
+            <button
+              key={id}
+              type="button"
+              aria-label={`${imageAlt} ${id}`}
+              onPointerDown={(event) => beginDrag(event, { kind: "palette", id }, id, 0)}
+              className="aspect-square cursor-grab touch-none overflow-hidden border-0 bg-[#F3F1E9] p-0 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:cursor-grabbing active:shadow-sm"
+            >
+              <img src={projectSrc(id)} alt="" draggable={false} className="pointer-events-none h-full w-full object-cover" />
+            </button>
+          ))}
+        </div>
+
+        <p className="font-mulish mt-10 text-[16px] font-light text-stone">{yours}</p>
+        <div
+          className="mt-4 grid w-full gap-1"
+          style={{
+            gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+            maxWidth: `${cols * 9.25}rem`,
+          }}
+        >
         {cells.map((cell, index) => (
           <button
             key={index}
@@ -868,12 +982,16 @@ export function TileCreator({
           </button>
         ))}
       </div>
+      </div>
 
-      <div className="mt-4 flex w-full flex-wrap items-center gap-2.5">
+      <div
+        className={`mt-4 flex items-center gap-2.5 ${cols === 1 ? "w-max" : "w-[min(100%,var(--grid-w))]"}`}
+        style={{ "--grid-w": `${cols * 9.25}rem` } as CSSProperties}
+      >
         <button
           type="button"
           onClick={shuffleGrid}
-          className="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-stone/25 bg-transparent px-3 font-mulish text-[0.7rem] font-light text-stone transition-colors hover:border-dark hover:text-dark"
+          className="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-stone/25 bg-transparent px-3 text-xs !font-medium !tracking-normal ![font-family:var(--font-poppins),system-ui,sans-serif] text-stone transition-colors hover:border-dark hover:text-dark"
         >
           {shuffle}
           <svg
@@ -916,7 +1034,7 @@ export function TileCreator({
           type="button"
           onClick={undo}
           disabled={!canUndo}
-          className="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-stone/25 bg-transparent px-3 font-mulish text-[0.7rem] font-light text-stone transition-colors hover:border-dark hover:text-dark disabled:cursor-default disabled:border-stone/15 disabled:text-stone/35 disabled:hover:border-stone/15 disabled:hover:text-stone/35"
+          className="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-stone/25 bg-transparent px-3 text-xs !font-medium !tracking-normal ![font-family:var(--font-poppins),system-ui,sans-serif] text-stone transition-colors hover:border-dark hover:text-dark disabled:cursor-default disabled:border-stone/15 disabled:text-stone/35 disabled:hover:border-stone/15 disabled:hover:text-stone/35"
         >
           {undoLabel}
           <svg
@@ -946,21 +1064,77 @@ export function TileCreator({
         <button
           type="button"
           onClick={resetProject}
-          className="ml-auto inline-flex h-8 cursor-pointer items-center justify-center rounded-sm border border-stone/25 bg-transparent px-3 font-mulish text-[0.7rem] font-light text-stone transition-colors hover:border-dark hover:text-dark"
+          className={`${cols === 1 ? "ml-2.5" : "ml-auto"} inline-flex h-8 cursor-pointer items-center justify-center rounded-sm border border-stone/25 bg-transparent px-3 text-xs !font-medium !tracking-normal ![font-family:var(--font-poppins),system-ui,sans-serif] text-stone transition-colors hover:border-dark hover:text-dark`}
         >
           {clear}
         </button>
       </div>
 
-      <div className="mt-[6.5rem] flex flex-wrap items-center gap-2.5">
+      <div className="mt-[6.5rem] flex w-full flex-col items-stretch gap-2.5 md:grid md:w-max md:grid-cols-1">
         <button
           type="button"
-          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full border-0 bg-[#5171b3] px-5 font-display text-[0.7rem] font-medium text-white transition hover:-translate-y-px hover:bg-[#456099] disabled:cursor-default disabled:opacity-60"
+          className="btn-accent w-full cursor-pointer gap-2 border-0 !text-sm !font-medium !tracking-normal shadow-[0_3px_8px_-4px_rgba(30,30,30,0.28)] ![font-family:var(--font-poppins),system-ui,sans-serif] disabled:cursor-default disabled:opacity-60"
           onClick={saveProject}
           disabled={saving}
         >
           {save}
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            aria-hidden
+            className="shrink-0"
+          >
+            <path
+              d="M2.25 1.75h7.1L12.25 4.65V12.25H2.25V1.75Z"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinejoin="miter"
+            />
+            <path
+              d="M4.5 1.75V5.25h4.25V1.75"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinejoin="miter"
+            />
+            <path
+              d="M4.5 12.25V8.25h5V12.25"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinejoin="miter"
+            />
+          </svg>
         </button>
+        <Link
+          href="/"
+          className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#5171b3] bg-white px-6 !text-sm !font-medium !tracking-normal text-[#5171b3] shadow-[0_3px_8px_-4px_rgba(30,30,30,0.28)] ![font-family:var(--font-poppins),system-ui,sans-serif]"
+        >
+          {home}
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden
+            className="shrink-0"
+          >
+            <path
+              d="M6.15 6.35 4.15 8.35 6.15 10.35"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+            <path
+              d="M4.45 8.35h6.05a2.7 2.7 0 1 0 0-5.4H8.1"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+          </svg>
+        </Link>
       </div>
 
       {ghost ? (

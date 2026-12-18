@@ -20,7 +20,7 @@ export function OfferUseTiles({ uses }: { uses: OfferUse[] }) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
 
   return (
-    <ul className="mt-[4.5rem] grid w-full max-w-2xl grid-cols-3 gap-4 pb-6 lg:mt-[6rem] lg:max-w-none lg:pb-12">
+    <ul className="mt-[6rem] grid w-full max-w-2xl grid-cols-3 gap-4 pb-[3rem] lg:mt-[9rem] lg:max-w-none lg:pb-[6rem]">
       {uses.map((use) => {
         const key = flipKeyFor(use.icon);
         const shown = key ? open[key] === true : false;
