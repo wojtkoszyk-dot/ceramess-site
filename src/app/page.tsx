@@ -114,27 +114,47 @@ export default async function Home({
             <h2 className="mt-4 font-poppins text-3xl !font-extrabold !tracking-normal text-dark/80 md:text-5xl">
               {t.about.title}
             </h2>
-            <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-12">
-              <div className="min-w-0 max-w-2xl flex-[1.15] space-y-4 text-base text-stone">
-                {t.about.paragraphs.map((paragraph, index) => (
-                  <p
-                    key={paragraph}
-                    className={
-                      index === t.about.paragraphs.length - 1
-                        ? "font-mulish font-bold text-[#5171b3]"
-                        : undefined
-                    }
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-              <div className="min-w-0 flex-1">
+            <div className="mt-8 flex flex-col lg:flex-row lg:items-center lg:gap-12">
+              <div className="min-w-0 max-w-2xl text-base text-stone lg:flex-[1.15]">
+                <p>{t.about.paragraphs[0]}</p>
                 <Image
-                  src="/about-duet.png"
-                  alt="Cześć! Tu Ania i tutaj Pati."
-                  width={1872}
-                  height={874}
+                  src="/about-ania-pati-2.png"
+                  alt="Ania i Pati."
+                  width={1404}
+                  height={536}
+                  className="my-10 h-auto w-full md:hidden"
+                />
+                {t.about.paragraphs.slice(1).map((paragraph, index, rest) =>
+                  index === rest.length - 1 ? (
+                    <p
+                      key={paragraph}
+                      className="relative mt-7 font-poppins text-[18px] font-bold text-[#5171b3]"
+                    >
+                      <img
+                        src="/about-star.png"
+                        alt=""
+                        className="star-twinkle pointer-events-none absolute -top-4 left-[22%] h-3 w-3 -rotate-[14deg]"
+                      />
+                      {paragraph}
+                      <img
+                        src="/about-star.png"
+                        alt=""
+                        className="star-twinkle star-twinkle-late ml-1.5 inline-block h-3 w-3 origin-center translate-x-1 translate-y-1 rotate-[18deg] align-[-3px]"
+                      />
+                    </p>
+                  ) : (
+                    <p key={paragraph} className="mt-4">
+                      {paragraph}
+                    </p>
+                  ),
+                )}
+              </div>
+              <div className="mt-10 hidden min-w-0 md:block lg:mt-0 lg:flex-1">
+                <Image
+                  src="/about-ania-pati-2.png"
+                  alt="Ania i Pati."
+                  width={1404}
+                  height={536}
                   className="h-auto w-full"
                 />
               </div>

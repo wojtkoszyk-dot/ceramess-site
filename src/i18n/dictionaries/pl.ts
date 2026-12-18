@@ -30,7 +30,7 @@ export const pl: Dictionary = {
     title: "Duet w ferworze",
     paragraphs: [
       "Cześć! Tu Ania i Patrycja – dwie przyjaciółki, partnerki w biznesie i twórczynie Ferworu.",
-      "Zaczęło się od pasji do tworzenia, głowy pełnej pomysłów i chęci robienia rzeczy po swojemu. Tak powstał Ferwor – nasza mała przestrzeń na kreatywność, eksperymenty i wszystko to, co piękne.",
+      "Jak to w życiu – codzienność szybko wypełnia się obowiązkami, a na własną kreatywność często brakuje miejsca - no i nalazłyśmy na to własny sposób. Tak powstał Ferwor – nasza mała przestrzeń na twórcze pomysły, eksperymenty i wszystko to, co piękne.",
       "Mamy nadzieję, że Ty też dasz się wciągnąć w ten ferwor!",
     ],
   },

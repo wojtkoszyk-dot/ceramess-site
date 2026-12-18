@@ -32,7 +32,8 @@ html {
 
   .animate-fade-up,
   .animate-fade-up-delay-1,
-  .animate-fade-up-delay-2 {
+  .animate-fade-up-delay-2,
+  .star-twinkle {
     animation: none;
     opacity: 1;
   }
@@ -189,6 +190,27 @@ h3 {
 .animate-fade-up-delay-2 {
   animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
   opacity: 0;
+}
+
+@keyframes star-twinkle {
+  0%,
+  72%,
+  100% {
+    opacity: 0.28;
+    filter: brightness(0.85) drop-shadow(0 0 0 rgb(81 113 179 / 0));
+  }
+  86% {
+    opacity: 1;
+    filter: brightness(1.55) drop-shadow(0 0 4px rgb(81 113 179 / 0.85));
+  }
+}
+
+.star-twinkle {
+  animation: star-twinkle 5.2s ease-in-out infinite both;
+}
+
+.star-twinkle-late {
+  animation-delay: 2.6s;
 }
 
 .hover-lift {
