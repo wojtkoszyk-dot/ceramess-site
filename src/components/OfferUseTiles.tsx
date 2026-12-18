@@ -31,7 +31,7 @@ export function OfferUseTiles({ uses }: { uses: OfferUse[] }) {
             {graphic ? (
               <div className="grid w-full place-items-center [perspective:800px]">
                 <div
-                  className={`relative w-[55%] transition-transform duration-700 ease-in-out [transform-style:preserve-3d] motion-reduce:transition-none lg:w-[38.5%] ${shown ? "[transform:rotateY(180deg)]" : ""}`}
+                  className={`relative w-[55%] transition-transform duration-700 ease-in-out [transform-style:preserve-3d] motion-reduce:transition-none lg:w-[38.5%] ${shown ? "max-lg:[transform:rotateY(180deg)_scale(1.7)] lg:[transform:rotateY(180deg)_scale(1.35)]" : ""}`}
                 >
                   <img
                     src={use.icon}
