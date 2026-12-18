@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { HeroExperience } from "@/components/HeroExperience";
 import { OfferMore } from "@/components/OfferMore";
-import { OfferFormTiles } from "@/components/OfferFormTiles";
+import { OfferFormTiles, OfferTileComposition } from "@/components/OfferFormTiles";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { getLocale } from "@/i18n/get-locale";
@@ -181,6 +181,7 @@ export default async function Home({
                   </figcaption>
                   <OfferFormTiles variant="complement" />
                 </figure>
+                <OfferTileComposition />
               </div>
             </OfferMore>
             <Link href="/kreator" className="btn-accent mt-12 w-full gap-2 !text-sm !font-medium !tracking-normal ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-[200px]">
