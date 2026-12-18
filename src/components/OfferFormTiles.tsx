@@ -125,40 +125,43 @@ type MosaicTile =
   | { shape: Kind; invert: boolean; rotate: Rotate }
   | { shape: "bowl"; invert?: boolean; rotate: Rotate };
 
-const BOARDS: MosaicTile[][] = [
-  [
-    { shape: "peak", invert: false, rotate: 0 },
-    { shape: "bowl", rotate: 0 },
-    { shape: "half", invert: true, rotate: 90 },
-    { shape: "slope", invert: false, rotate: 90 },
-    { shape: "plain", invert: true, rotate: 0 },
-    { shape: "bowl", invert: true, rotate: 270 },
-    { shape: "half", invert: false, rotate: 0 },
-    { shape: "peak", invert: true, rotate: 180 },
-    { shape: "slope", invert: true, rotate: 270 },
-  ],
-  [
-    { shape: "bowl", invert: true, rotate: 90 },
-    { shape: "slope", invert: false, rotate: 0 },
-    { shape: "plain", invert: false, rotate: 0 },
-    { shape: "peak", invert: false, rotate: 90 },
-    { shape: "half", invert: false, rotate: 180 },
-    { shape: "bowl", rotate: 270 },
-    { shape: "plain", invert: true, rotate: 0 },
-    { shape: "slope", invert: true, rotate: 180 },
-    { shape: "peak", invert: true, rotate: 270 },
-  ],
-  [
-    { shape: "half", invert: false, rotate: 90 },
-    { shape: "bowl", rotate: 180 },
-    { shape: "peak", invert: false, rotate: 180 },
-    { shape: "bowl", invert: true, rotate: 0 },
-    { shape: "slope", invert: false, rotate: 270 },
-    { shape: "plain", invert: true, rotate: 0 },
-    { shape: "peak", invert: true, rotate: 90 },
-    { shape: "half", invert: true, rotate: 0 },
-    { shape: "bowl", invert: true, rotate: 180 },
-  ],
+const MOSAIC: MosaicTile[] = [
+  { shape: "peak", invert: false, rotate: 0 },
+  { shape: "bowl", rotate: 0 },
+  { shape: "half", invert: true, rotate: 90 },
+  { shape: "slope", invert: false, rotate: 90 },
+  { shape: "plain", invert: true, rotate: 0 },
+  { shape: "bowl", invert: true, rotate: 270 },
+  { shape: "peak", invert: true, rotate: 180 },
+  { shape: "slope", invert: true, rotate: 270 },
+  { shape: "half", invert: false, rotate: 0 },
+  { shape: "bowl", invert: true, rotate: 90 },
+  { shape: "slope", invert: false, rotate: 0 },
+  { shape: "plain", invert: false, rotate: 0 },
+  { shape: "peak", invert: false, rotate: 90 },
+  { shape: "half", invert: false, rotate: 180 },
+  { shape: "bowl", rotate: 270 },
+  { shape: "slope", invert: true, rotate: 180 },
+  { shape: "plain", invert: true, rotate: 0 },
+  { shape: "peak", invert: true, rotate: 270 },
+  { shape: "half", invert: false, rotate: 90 },
+  { shape: "peak", invert: false, rotate: 180 },
+  { shape: "bowl", rotate: 180 },
+  { shape: "slope", invert: false, rotate: 270 },
+  { shape: "bowl", invert: true, rotate: 0 },
+  { shape: "plain", invert: false, rotate: 0 },
+  { shape: "peak", invert: true, rotate: 90 },
+  { shape: "half", invert: true, rotate: 0 },
+  { shape: "bowl", invert: true, rotate: 180 },
+  { shape: "slope", invert: true, rotate: 0 },
+  { shape: "plain", invert: true, rotate: 0 },
+  { shape: "half", invert: true, rotate: 180 },
+  { shape: "bowl", invert: true, rotate: 90 },
+  { shape: "peak", invert: false, rotate: 0 },
+  { shape: "slope", invert: false, rotate: 180 },
+  { shape: "bowl", rotate: 0 },
+  { shape: "peak", invert: true, rotate: 0 },
+  { shape: "plain", invert: false, rotate: 0 },
 ];
 
 function MosaicCell({ tile }: { tile: MosaicTile }) {
@@ -189,16 +192,12 @@ function MosaicCell({ tile }: { tile: MosaicTile }) {
 export function OfferTileComposition() {
   return (
     <div
-      className="mt-12 flex w-full gap-5 sm:gap-10"
+      className="mt-12 grid w-full grid-cols-9 gap-0.5"
       role="img"
-      aria-label="Trzy kompozycje kafli z bazy, inwersji i dopełnienia"
+      aria-label="Kompozycja kafli z bazy, inwersji i dopełnienia"
     >
-      {BOARDS.map((board, boardIndex) => (
-        <div key={boardIndex} className="grid min-w-0 flex-1 grid-cols-3 gap-0.5">
-          {board.map((tile, index) => (
-            <MosaicCell key={index} tile={tile} />
-          ))}
-        </div>
+      {MOSAIC.map((tile, index) => (
+        <MosaicCell key={index} tile={tile} />
       ))}
     </div>
   );
