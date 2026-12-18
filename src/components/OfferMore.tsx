@@ -76,9 +76,9 @@ export function OfferMore({
       {formsNote ? (
         <p className="mt-16 max-w-2xl font-mulish text-[16px] font-light text-stone md:mt-4">{formsNote}</p>
       ) : null}
-      <div className="mt-8 w-full md:w-1/3">{children}</div>
+      <div className="mt-8 w-full">{children}</div>
       {geometryBody ? (
-        <p className="mt-6 whitespace-pre-line font-mulish text-[16px] font-light text-stone">
+        <p className="mt-12 whitespace-pre-line font-mulish text-[16px] font-light text-stone">
           {geometryBody}
         </p>
       ) : null}

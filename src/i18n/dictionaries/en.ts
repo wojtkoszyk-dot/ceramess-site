@@ -63,6 +63,9 @@ export const en: Dictionary = {
       },
     ],
     imageAlt: "Ceramess geometric tiles",
+    formsBase: "base",
+    formsInverse: "inversion",
+    formsComplement: "complement",
     more: "more",
     less: "less",
     geometryBody:

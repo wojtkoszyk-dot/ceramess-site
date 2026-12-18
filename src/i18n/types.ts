@@ -43,6 +43,9 @@ export type Dictionary = {
     formsNote: string;
     uses: OfferUse[];
     imageAlt: string;
+    formsBase: string;
+    formsInverse: string;
+    formsComplement: string;
     more: string;
     less: string;
     geometryBody: string;

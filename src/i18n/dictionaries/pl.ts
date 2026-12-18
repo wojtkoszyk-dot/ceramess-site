@@ -30,7 +30,7 @@ export const pl: Dictionary = {
     title: "Duet w ferworze",
     paragraphs: [
       "Cześć! Tu Ania i Patrycja – dwie przyjaciółki, partnerki w biznesie i twórczynie Ferworu.",
-      "Jak to w życiu – codzienność szybko wypełnia się obowiązkami, a na własną kreatywność często brakuje miejsca - no i nalazłyśmy na to własny sposób. Tak powstał Ferwor – nasza mała przestrzeń na twórcze pomysły, eksperymenty i wszystko to, co piękne.",
+      "Jak to w życiu – codzienność szybko wypełnia się obowiązkami, a na własną kreatywność często brakuje miejsca. No i znalazłyśmy na to własny sposób! Tak powstał Ferwor – nasza mała przestrzeń na twórcze pomysły, eksperymenty i wszystko to, co piękne.",
       "Mamy nadzieję, że Ty też dasz się wciągnąć w ten ferwor!",
     ],
   },
@@ -63,6 +63,9 @@ export const pl: Dictionary = {
       },
     ],
     imageAlt: "Geometryczne kafle Ceramess",
+    formsBase: "baza",
+    formsInverse: "inwersja",
+    formsComplement: "dopełnienie",
     more: "więcej",
     less: "mniej",
     geometryBody:

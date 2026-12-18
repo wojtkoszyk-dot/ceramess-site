@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { HeroExperience } from "@/components/HeroExperience";
 import { OfferMore } from "@/components/OfferMore";
-import { OfferTileGrid } from "@/components/OfferTileGrid";
+import { OfferFormTiles } from "@/components/OfferFormTiles";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { getLocale } from "@/i18n/get-locale";
@@ -124,30 +124,18 @@ export default async function Home({
                   height={536}
                   className="my-10 h-auto w-full md:hidden"
                 />
-                {t.about.paragraphs.slice(1).map((paragraph, index, rest) =>
-                  index === rest.length - 1 ? (
-                    <p
-                      key={paragraph}
-                      className="relative mt-7 font-poppins text-[18px] font-bold text-[#5171b3]"
-                    >
-                      <img
-                        src="/about-star.png"
-                        alt=""
-                        className="star-twinkle pointer-events-none absolute -top-4 left-[22%] h-3 w-3 -rotate-[14deg]"
-                      />
-                      {paragraph}
-                      <img
-                        src="/about-star.png"
-                        alt=""
-                        className="star-twinkle star-twinkle-late ml-1.5 inline-block h-3 w-3 origin-center translate-x-1 translate-y-1 rotate-[18deg] align-[-3px]"
-                      />
-                    </p>
-                  ) : (
-                    <p key={paragraph} className="mt-4">
-                      {paragraph}
-                    </p>
-                  ),
-                )}
+                {t.about.paragraphs.slice(1).map((paragraph, index, rest) => (
+                  <p
+                    key={paragraph}
+                    className={
+                      index === rest.length - 1
+                        ? "mt-4 font-poppins text-[18px] font-bold text-[#5171b3]"
+                        : "mt-4"
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </div>
               <div className="mt-10 hidden min-w-0 md:block lg:mt-0 lg:flex-1">
                 <Image
@@ -174,19 +162,26 @@ export default async function Home({
               uses={t.offer.uses}
               geometryBody={t.offer.geometryBody}
             >
-              <OfferTileGrid
-                imageAlt={t.offer.imageAlt}
-                rows={2}
-                cols={4}
-                shape="square"
-                expandable={false}
-                rotatable
-                gapClassName="gap-2.5"
-                tileSources={[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
-                  src: `/offer-geometry/creator/tile-${n}.jpg`,
-                  alt: `${t.offer.imageAlt} ${n}`,
-                }))}
-              />
+              <div className="flex flex-col gap-8">
+                <figure className="flex w-full items-center gap-4">
+                  <figcaption className="w-[7.5rem] shrink-0 text-left font-poppins text-base font-light text-dark/80">
+                    {t.offer.formsBase}
+                  </figcaption>
+                  <OfferFormTiles />
+                </figure>
+                <figure className="flex w-full items-center gap-4">
+                  <figcaption className="w-[7.5rem] shrink-0 text-left font-poppins text-base font-light text-dark/80">
+                    {t.offer.formsInverse}
+                  </figcaption>
+                  <OfferFormTiles variant="inverse" />
+                </figure>
+                <figure className="flex w-full items-center gap-4">
+                  <figcaption className="w-[7.5rem] shrink-0 text-left font-poppins text-base font-light text-dark/80">
+                    {t.offer.formsComplement}
+                  </figcaption>
+                  <OfferFormTiles variant="complement" />
+                </figure>
+              </div>
             </OfferMore>
             <Link href="/kreator" className="btn-accent mt-12 w-full gap-2 !text-sm !font-medium !tracking-normal ![font-family:var(--font-poppins),system-ui,sans-serif] md:w-[200px]">
               {t.offer.creator}
