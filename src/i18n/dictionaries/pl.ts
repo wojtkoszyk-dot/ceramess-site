@@ -41,7 +41,7 @@ export const pl: Dictionary = {
     bodyMobileHidden: "",
     bodyAccent: "To Ty decydujesz,\nczym staną się w\nTwojej przestrzeni.",
     formsNote:
-      "Poniżej nasze cztery podstawowe formy i ich inwersje. Otwórz kreator i decyduj.",
+      "Poznaj nasze formy i stwórz z nich własną kompozycję. Otwórz kreator i decyduj.",
     uses: [
       {
         label: "ściana",
